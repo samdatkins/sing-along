@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Machine-specific Yarn installation state
+/.yarn/install-state.gz
