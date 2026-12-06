@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:22 AS frontend
+FROM node:24 AS frontend
 RUN mkdir /code
 WORKDIR /code
 
@@ -8,7 +8,7 @@ WORKDIR /code/frontend-build/
 ENV NODE_OPTIONS=--max-old-space-size=1536
 RUN npm install -g corepack
 RUN corepack cache clean
-RUN corepack enable && yarn install && GENERATE_SOURCEMAP=false yarn build
+RUN corepack enable && yarn install --immutable && yarn build
 
 FROM python:3.14-slim-bookworm
 ARG YOUR_ENV

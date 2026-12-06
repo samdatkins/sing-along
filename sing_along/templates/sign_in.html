@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in · Live Playlist</title>
+  </head>
+  <body>
+    <main>
+      <h1>Live Playlist</h1>
+      <form method="post" action="{% url 'social:begin' 'auth0' %}">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.GET.next|default:'/' }}">
+        <button type="submit">Sign in</button>
+      </form>
+    </main>
+  </body>
+</html>

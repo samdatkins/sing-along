@@ -10,78 +10,45 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@emotion/react": "^11.10.5",
     "@emotion/styled": "^11.10.5",
-    "@testing-library/jest-dom": "^5.16.5",
-    "@testing-library/react": "^13.4.0",
-    "@testing-library/user-event": "^13.5.0",
     "@tombatossals/chords-db": "^0.5.1",
-    "@types/jest": "29.2.x",
-    "@types/node": "^16.18.3",
     "@types/react": "^18.0.25",
     "@types/react-dom": "^18.0.9",
-    "axios": "^1.15.2",
+    "axios": "^1.22.0",
     "dayjs": "^1.11.8",
     "framer-motion": "^7.6.15",
     "react": "^18.2.0",
     "react-async-hook": "^4.0.0",
-    "react-cookies": "^0.1.1",
     "react-countdown": "^2.3.5",
     "react-dom": "^18.2.0",
     "react-icons": "^4.7.1",
     "react-qr-code": "^2.0.8",
-    "react-router-dom": "^6.4.4",
-    "react-scripts": "5.0.1",
+    "react-router-dom": "^7.18.7",
     "react-snowfall": "^1.2.1",
     "react-spotify-embed": "^2.0.3",
     "reconnecting-websocket": "^4.4.0",
-    "typescript": "^4.9.3",
     "usehooks-ts": "^2.9.1",
     "vexchords": "^1.2.0",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
-  },
-  "proxy": "http://localhost:8080/",
-  "resolutions": {
-    "jest": "29.2.x",
-    "express": "4.19.2",
-    "lodash": "4.18.1",
-    "node-forge": "1.4.0",
-    "flatted": "3.4.2",
-    "picomatch": "2.3.2",
-    "tar": "7.5.13",
-    "yaml": "1.10.3",
-    "postcss": "8.5.10",
-    "@babel/plugin-transform-modules-systemjs": "7.29.4",
-    "ip-address": "10.1.1",
-    "svgo": "2.8.2"
+    "start": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
-    "@faker-js/faker": "^7.6.0",
-    "@types/react-cookies": "^0.1.0",
-    "jest-environment-jsdom": "^29.3.1",
-    "prettier": "2.8.1"
+    "@types/node": "^24.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "prettier": "2.8.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   },
-  "packageManager": "yarn@4.5.1+sha512.341db9396b6e289fecc30cd7ab3af65060e05ebff4b3b47547b278b9e67b08f485ecd8c79006b405446262142c7a38154445ef7f17c1d5d1de7d90bf9ce7054d"
+  "packageManager": "yarn@4.5.1+sha512.341db9396b6e289fecc30cd7ab3af65060e05ebff4b3b47547b278b9e67b08f485ecd8c79006b405446262142c7a38154445ef7f17c1d5d1de7d90bf9ce7054d",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "resolutions": {
+    "tar": "^8.1.4"
+  }
 }

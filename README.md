@@ -3,7 +3,7 @@
 ## Mac Installation
 
 - Backend
-  - Use **Python 3.10+** (the project targets **3.14** with **Django 5.2.8+**). Check with `python3 --version`.
+  - Use **Python 3.11.5+** (the project targets **3.14** with **Django 5.2.20+**). Check with `python3 --version`.
     - With **pyenv**: install e.g. `pyenv install 3.14` and `pyenv local 3.14` in the repo.
   - Install a container runtime ([Docker Desktop](https://www.docker.com/products/docker-desktop) or [OrbStack](https://orbstack.dev/), etc.)
   - Install pipx: `brew install pipx`
@@ -12,8 +12,8 @@
     - If prompted, add pipx’s bin dir to `PATH` (often `~/.local/bin`) in `~/.zshrc` and restart the shell.
   - Run `poetry config virtualenvs.in-project true`
 - Frontend
-  - Install Node: `brew install node`
-  - Install Yarn: `npm install --global yarn`
+  - Install Node 24 LTS: `brew install node@24`
+  - Enable the pinned Yarn version: `npm install --global corepack && corepack enable`
 
 ## Loading seed data
 
@@ -40,6 +40,23 @@
   - Run `yarn install && yarn start`.
   - To view the web application, go to `localhost:3000` in a browser.
   - Note: To login to auth0, you'll need to access `localhost:8080` first.
+
+## Dependency maintenance
+
+Use `poetry update` and `yarn up -R '**'` (from `frontend/`) to refresh the lockfiles.
+Run the backend Docker suite and frontend `yarn test`, `yarn build`, and
+`yarn npm audit --all --recursive` before landing an update.
+For Python, install `poetry-plugin-export` and `pip-audit` in your tooling environment,
+then run the audit with the same Python version as production:
+
+```sh
+poetry export --all-groups -f requirements.txt -o /tmp/sing-along-requirements.txt
+pip-audit -r /tmp/sing-along-requirements.txt --no-deps --disable-pip
+```
+
+The authentication upgrade requires the new CSRF-protected sign-in form. Deploy
+application workers together and run migrations before accepting traffic; users
+with an in-progress login must restart it. The production entrypoint runs migrations.
 
 ## Upgrade history (Django / Python)
 
@@ -71,7 +88,7 @@ sudo apt install -y gcc make zlib1g-dev libreadline-dev libreadline8 sqlite3 lib
 
 ### Base Backend Setup
 
-Install **Python** (**3.10+**; **3.14** is supported with Django **5.2.8+**).
+Install **Python** (**3.11.5+**; **3.14** is supported with Django **5.2.20+**).
 
 ```bash
 asdf plugin add python

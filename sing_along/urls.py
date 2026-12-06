@@ -22,6 +22,7 @@ from django.views.generic import RedirectView, TemplateView
 from sing_along import views
 
 urlpatterns = [
+    path("sign-in/", TemplateView.as_view(template_name="sign_in.html"), name="sign-in"),
     path("", include("social_django.urls")),
     path(
         "",

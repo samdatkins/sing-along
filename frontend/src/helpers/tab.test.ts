@@ -1,12 +1,11 @@
 import { MIN_FONT_SCALE } from "../models";
 import { splitTabIntoColumns } from "./tab";
-import { faker } from "@faker-js/faker";
 
 describe("Tab splitter", () => {
   it("creates columns no bigger than max size", () => {
     const maxLength = 10;
     const columns = splitTabIntoColumns(
-      faker.lorem.sentences(300).split("."),
+      Array.from({ length: 300 }, (_, index) => `Lyric line ${index}`),
       10,
       MIN_FONT_SCALE
     );

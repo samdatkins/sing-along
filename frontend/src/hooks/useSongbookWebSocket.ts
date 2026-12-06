@@ -22,7 +22,7 @@ export function useSongbookWebSocket<T>({
     // In development, CRA's proxy doesn't forward WebSocket upgrades reliably,
     // so connect directly to the backend server.
     const host =
-      process.env.NODE_ENV === "development"
+      import.meta.env.DEV
         ? "localhost:8080"
         : window.location.host;
     const url = `${protocol}//${host}/ws/songbook/${sessionKey}/`;
