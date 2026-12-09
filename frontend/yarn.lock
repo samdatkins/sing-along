@@ -5,6 +5,86 @@ __metadata:
   version: 8
   cacheKey: 10c0
 
+"@ark-ui/react@npm:5.40.0":
+  version: 5.40.0
+  resolution: "@ark-ui/react@npm:5.40.0"
+  dependencies:
+    "@internationalized/date": "npm:3.12.4"
+    "@zag-js/accordion": "npm:1.47.0"
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/angle-slider": "npm:1.47.0"
+    "@zag-js/async-list": "npm:1.47.0"
+    "@zag-js/auto-resize": "npm:1.47.0"
+    "@zag-js/avatar": "npm:1.47.0"
+    "@zag-js/carousel": "npm:1.47.0"
+    "@zag-js/cascade-select": "npm:1.47.0"
+    "@zag-js/checkbox": "npm:1.47.0"
+    "@zag-js/clipboard": "npm:1.47.0"
+    "@zag-js/collapsible": "npm:1.47.0"
+    "@zag-js/collection": "npm:1.47.0"
+    "@zag-js/color-picker": "npm:1.47.0"
+    "@zag-js/color-utils": "npm:1.47.0"
+    "@zag-js/combobox": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/date-input": "npm:1.47.0"
+    "@zag-js/date-picker": "npm:1.47.0"
+    "@zag-js/date-utils": "npm:1.47.0"
+    "@zag-js/dialog": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/drawer": "npm:1.47.0"
+    "@zag-js/editable": "npm:1.47.0"
+    "@zag-js/file-upload": "npm:1.47.0"
+    "@zag-js/file-utils": "npm:1.47.0"
+    "@zag-js/floating-panel": "npm:1.47.0"
+    "@zag-js/focus-trap": "npm:1.47.0"
+    "@zag-js/focus-visible": "npm:1.47.0"
+    "@zag-js/highlight-word": "npm:1.47.0"
+    "@zag-js/hotkeys": "npm:1.47.0"
+    "@zag-js/hover-card": "npm:1.47.0"
+    "@zag-js/i18n-utils": "npm:1.47.0"
+    "@zag-js/image-cropper": "npm:1.47.0"
+    "@zag-js/json-tree-utils": "npm:1.47.0"
+    "@zag-js/listbox": "npm:1.47.0"
+    "@zag-js/marquee": "npm:1.47.0"
+    "@zag-js/menu": "npm:1.47.0"
+    "@zag-js/navigation-menu": "npm:1.47.0"
+    "@zag-js/number-input": "npm:1.47.0"
+    "@zag-js/pagination": "npm:1.47.0"
+    "@zag-js/password-input": "npm:1.47.0"
+    "@zag-js/pin-input": "npm:1.47.0"
+    "@zag-js/popover": "npm:1.47.0"
+    "@zag-js/presence": "npm:1.47.0"
+    "@zag-js/progress": "npm:1.47.0"
+    "@zag-js/qr-code": "npm:1.47.0"
+    "@zag-js/radio-group": "npm:1.47.0"
+    "@zag-js/rating-group": "npm:1.47.0"
+    "@zag-js/react": "npm:1.47.0"
+    "@zag-js/scroll-area": "npm:1.47.0"
+    "@zag-js/select": "npm:1.47.0"
+    "@zag-js/signature-pad": "npm:1.47.0"
+    "@zag-js/slider": "npm:1.47.0"
+    "@zag-js/splitter": "npm:1.47.0"
+    "@zag-js/steps": "npm:1.47.0"
+    "@zag-js/switch": "npm:1.47.0"
+    "@zag-js/tabs": "npm:1.47.0"
+    "@zag-js/tags-input": "npm:1.47.0"
+    "@zag-js/timer": "npm:1.47.0"
+    "@zag-js/toast": "npm:1.47.0"
+    "@zag-js/toc": "npm:1.47.0"
+    "@zag-js/toggle": "npm:1.47.0"
+    "@zag-js/toggle-group": "npm:1.47.0"
+    "@zag-js/tooltip": "npm:1.47.0"
+    "@zag-js/tour": "npm:1.47.0"
+    "@zag-js/tree-view": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  peerDependencies:
+    react: ">=18.0.0"
+    react-dom: ">=18.0.0"
+  checksum: 10c0/2e1ec8a28689f0e767ca5b23fa6835171ccb0f2ac773ff4288213107ecb97846a2f52124ed2258fbb571b88992fda5cdd0816449c7359c8f93fb16c19d38ad0c
+  languageName: node
+  linkType: hard
+
 "@babel/code-frame@npm:^7.0.0, @babel/code-frame@npm:^7.29.17":
   version: 7.29.17
   resolution: "@babel/code-frame@npm:7.29.17"
@@ -71,7 +151,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/runtime@npm:^7.0.0, @babel/runtime@npm:^7.12.13, @babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.18.3":
+"@babel/runtime@npm:^7.12.5, @babel/runtime@npm:^7.18.3":
   version: 7.29.17
   resolution: "@babel/runtime@npm:7.29.17"
   checksum: 10c0/c56bdfd05d0316cc801f289dcae66d610e27993c5fc79f37e94d2a99c3b43312473fdc7e9f595b6e1201eb5d7398c8c614bd3bb7ff8c696ab0b5c7ecbeebcab2
@@ -114,27 +194,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@chakra-ui/anatomy@npm:2.3.6":
-  version: 2.3.6
-  resolution: "@chakra-ui/anatomy@npm:2.3.6"
-  checksum: 10c0/36a6ffb4014d19e2db5893b43a3ca24868791a51dcb7c8ef872a81da97513a6b58162d66caf7271eb467d48b3582bd44ef3670668637709560317a59ff0ad219
-  languageName: node
-  linkType: hard
-
-"@chakra-ui/hooks@npm:2.4.6":
-  version: 2.4.6
-  resolution: "@chakra-ui/hooks@npm:2.4.6"
-  dependencies:
-    "@chakra-ui/utils": "npm:2.2.6"
-    "@zag-js/element-size": "npm:0.31.1"
-    copy-to-clipboard: "npm:3.3.3"
-    framesync: "npm:6.1.2"
-  peerDependencies:
-    react: ">=18"
-  checksum: 10c0/f9c6dd818e18ad90d818e6743e4eaf4d178d58e6114c0ad695a974da7d3dd9e2fbce4ed7781e858d8ed798cf49300914a4b62343bb71000113d0622060782b99
-  languageName: node
-  linkType: hard
-
 "@chakra-ui/icons@npm:^2.0.13":
   version: 2.2.6
   resolution: "@chakra-ui/icons@npm:2.2.6"
@@ -145,75 +204,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@chakra-ui/react@npm:^2.7.*":
-  version: 2.10.10
-  resolution: "@chakra-ui/react@npm:2.10.10"
+"@chakra-ui/react@npm:^3.38.*":
+  version: 3.38.0
+  resolution: "@chakra-ui/react@npm:3.38.0"
   dependencies:
-    "@chakra-ui/hooks": "npm:2.4.6"
-    "@chakra-ui/styled-system": "npm:2.12.5"
-    "@chakra-ui/theme": "npm:3.4.10"
-    "@chakra-ui/utils": "npm:2.2.6"
-    "@popperjs/core": "npm:^2.11.8"
-    "@zag-js/focus-visible": "npm:^0.31.1"
-    aria-hidden: "npm:^1.2.3"
-    react-fast-compare: "npm:3.2.2"
-    react-focus-lock: "npm:^2.9.6"
-    react-remove-scroll: "npm:^2.5.7"
+    "@ark-ui/react": "npm:5.40.0"
+    "@emotion/is-prop-valid": "npm:^1.4.0"
+    "@emotion/serialize": "npm:^1.3.3"
+    "@emotion/use-insertion-effect-with-fallbacks": "npm:^1.2.0"
+    "@emotion/utils": "npm:^1.4.2"
+    "@pandacss/is-valid-prop": "npm:^1.4.2"
+    csstype: "npm:^3.2.3"
   peerDependencies:
     "@emotion/react": ">=11"
-    "@emotion/styled": ">=11"
-    framer-motion: ">=4.0.0"
     react: ">=18"
     react-dom: ">=18"
-  checksum: 10c0/580e81983e43b5da852ccc994c5b8e3a33ba4bd3e5063cd86123a19ab94b362e194be1712755a608508184868498372f4b3289b76996f6694a706ad8fac11648
-  languageName: node
-  linkType: hard
-
-"@chakra-ui/styled-system@npm:2.12.5":
-  version: 2.12.5
-  resolution: "@chakra-ui/styled-system@npm:2.12.5"
-  dependencies:
-    "@chakra-ui/utils": "npm:2.2.6"
-    csstype: "npm:^3.1.2"
-  checksum: 10c0/f3aacb4a691087f9e4fd578a5f7e5b19bbf6cda92a252c81322b744d98d928efd21c07fea9344e8298b21de34fbe22ab9ad8ccb9b9bbfd0fd713755e8a87f03f
-  languageName: node
-  linkType: hard
-
-"@chakra-ui/theme-tools@npm:2.2.10":
-  version: 2.2.10
-  resolution: "@chakra-ui/theme-tools@npm:2.2.10"
-  dependencies:
-    "@chakra-ui/anatomy": "npm:2.3.6"
-    "@chakra-ui/utils": "npm:2.2.6"
-    color2k: "npm:^2.0.2"
-  peerDependencies:
-    "@chakra-ui/styled-system": ">=2.0.0"
-  checksum: 10c0/865c8cde129edac970aaf86b4703444056573e4cbe17a38d440a07f8631cac7e372712aac24378aaafd6b3386febb24b4b135c31bc09f11fe6b99721327216dd
-  languageName: node
-  linkType: hard
-
-"@chakra-ui/theme@npm:3.4.10":
-  version: 3.4.10
-  resolution: "@chakra-ui/theme@npm:3.4.10"
-  dependencies:
-    "@chakra-ui/anatomy": "npm:2.3.6"
-    "@chakra-ui/theme-tools": "npm:2.2.10"
-    "@chakra-ui/utils": "npm:2.2.6"
-  peerDependencies:
-    "@chakra-ui/styled-system": ">=2.8.0"
-  checksum: 10c0/cceceb98c39d60e29f43e26c9f6b1e8e32c17929bc5c61c753ef8fe76e60a880736aa0e1ca58217e1c7dbe0926b6052c6a5f5ec99b63382cb9b81ac540c0175d
-  languageName: node
-  linkType: hard
-
-"@chakra-ui/utils@npm:2.2.6":
-  version: 2.2.6
-  resolution: "@chakra-ui/utils@npm:2.2.6"
-  dependencies:
-    "@types/lodash.mergewith": "npm:4.6.9"
-    lodash.mergewith: "npm:4.6.2"
-  peerDependencies:
-    react: ">=16.8.0"
-  checksum: 10c0/27e8ff29d971d034e58f1a580d3ca878d694f65a3b0155228789b345f442b94e75516d35ff043b866a510171c3c07f3753fc97e1afc73442e442adf44c3cae03
+  checksum: 10c0/94e60256517cd0df0cc496107b06e61d708b032d20974aeb6c0cb362f27d3dcb3cd57949299cda1696385d9970bec3f5b40752de5dfc1cdf889c420771d01ffa
   languageName: node
   linkType: hard
 
@@ -305,28 +311,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@emotion/is-prop-valid@npm:^0.8.2":
-  version: 0.8.8
-  resolution: "@emotion/is-prop-valid@npm:0.8.8"
-  dependencies:
-    "@emotion/memoize": "npm:0.7.4"
-  checksum: 10c0/f6be625f067c7fa56a12a4edaf090715616dc4fc7803c87212831f38c969350107b9709b1be54100e53153b18d9fa068eb4bf4f9ac66a37a8edf1bac9b64e279
-  languageName: node
-  linkType: hard
-
-"@emotion/is-prop-valid@npm:^1.3.0":
+"@emotion/is-prop-valid@npm:^1.3.0, @emotion/is-prop-valid@npm:^1.4.0":
   version: 1.4.0
   resolution: "@emotion/is-prop-valid@npm:1.4.0"
   dependencies:
     "@emotion/memoize": "npm:^0.9.0"
   checksum: 10c0/5f857814ec7d8c7e727727346dfb001af6b1fb31d621a3ce9c3edf944a484d8b0d619546c30899ae3ade2f317c76390ba4394449728e9bf628312defc2c41ac3
-  languageName: node
-  linkType: hard
-
-"@emotion/memoize@npm:0.7.4":
-  version: 0.7.4
-  resolution: "@emotion/memoize@npm:0.7.4"
-  checksum: 10c0/b2376548fc147b43afd1ff005a80a1a025bd7eb4fb759fdb23e96e5ff290ee8ba16628a332848d600fb91c3cdc319eee5395fa33d8875e5d5a8c4ce18cddc18e
   languageName: node
   linkType: hard
 
@@ -428,6 +418,50 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@floating-ui/core@npm:^1.8.0":
+  version: 1.8.0
+  resolution: "@floating-ui/core@npm:1.8.0"
+  dependencies:
+    "@floating-ui/utils": "npm:^0.2.12"
+  checksum: 10c0/cece958f6fab0f8cd7740cd57988c4f8bc5356dca39dd4c093433d44c91952c3a02c7a54d93d7ed6c078b6544d531a29f66621d2839c8bfbb4467dca6aed7df0
+  languageName: node
+  linkType: hard
+
+"@floating-ui/dom@npm:^1.7.6":
+  version: 1.8.0
+  resolution: "@floating-ui/dom@npm:1.8.0"
+  dependencies:
+    "@floating-ui/core": "npm:^1.8.0"
+    "@floating-ui/utils": "npm:^0.2.12"
+  checksum: 10c0/c32b2de7a596b69cfffa909c7028825e14f6319be1b45da529f8943c89fe16b75a49c214e800c87ded3f172353d3b99163d50072f11410488e756961b7b629cc
+  languageName: node
+  linkType: hard
+
+"@floating-ui/utils@npm:^0.2.12":
+  version: 0.2.12
+  resolution: "@floating-ui/utils@npm:0.2.12"
+  checksum: 10c0/bb910b90d56991a62011afaf5f8e0c4b7fb6dab69403f4dd17fbd6eb25560b28d533dff9791f270b4f459852e9006a1077b5d73cbedb5e34d9424afc6a828314
+  languageName: node
+  linkType: hard
+
+"@internationalized/date@npm:3.12.4":
+  version: 3.12.4
+  resolution: "@internationalized/date@npm:3.12.4"
+  dependencies:
+    "@swc/helpers": "npm:^0.5.0"
+  checksum: 10c0/150ea8543cf8ac215a076138aaf86e845c26469ea49734e11cdae19d21a8e03f3824a622f9422211540c281feda5ccf6edfd30d98e89cd15c1c305aa1101e9c8
+  languageName: node
+  linkType: hard
+
+"@internationalized/number@npm:3.6.9":
+  version: 3.6.9
+  resolution: "@internationalized/number@npm:3.6.9"
+  dependencies:
+    "@swc/helpers": "npm:^0.5.0"
+  checksum: 10c0/4cb61a4b2159c5f087aad602ed1a1b3cd52c06a7bf8a7eff0cb802312c58e27345954bb35ef841bab834f426e761d9060aebd9b6065522f90a6837e31faa3e2e
+  languageName: node
+  linkType: hard
+
 "@jridgewell/gen-mapping@npm:^0.3.12":
   version: 0.3.13
   resolution: "@jridgewell/gen-mapping@npm:0.3.13"
@@ -462,71 +496,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@motionone/animation@npm:^10.18.0":
-  version: 10.18.0
-  resolution: "@motionone/animation@npm:10.18.0"
-  dependencies:
-    "@motionone/easing": "npm:^10.18.0"
-    "@motionone/types": "npm:^10.17.1"
-    "@motionone/utils": "npm:^10.18.0"
-    tslib: "npm:^2.3.1"
-  checksum: 10c0/83c01ab8ecf5fae221e5012116c4c49d4473ba88ba22197e1d8c1e39364c5c6b9c5271e57ae716fd21f92314d15c63788c48d0a30872ee8d72337e1d98b46834
-  languageName: node
-  linkType: hard
-
-"@motionone/dom@npm:^10.15.3":
-  version: 10.18.0
-  resolution: "@motionone/dom@npm:10.18.0"
-  dependencies:
-    "@motionone/animation": "npm:^10.18.0"
-    "@motionone/generators": "npm:^10.18.0"
-    "@motionone/types": "npm:^10.17.1"
-    "@motionone/utils": "npm:^10.18.0"
-    hey-listen: "npm:^1.0.8"
-    tslib: "npm:^2.3.1"
-  checksum: 10c0/3bd4b1015e88464c9effc170c23bc63bbc910cbb9ca84986ec19ca82e0e13335e63a1f0d12e265fbe93616fe864fc2aec4e952d51e07932894e148de6fac2111
-  languageName: node
-  linkType: hard
-
-"@motionone/easing@npm:^10.18.0":
-  version: 10.18.0
-  resolution: "@motionone/easing@npm:10.18.0"
-  dependencies:
-    "@motionone/utils": "npm:^10.18.0"
-    tslib: "npm:^2.3.1"
-  checksum: 10c0/0adf9b7086b0f569d28886890cc0725a489285f2debfcaf27c1c15dfef5736c9f4207cfda14c71b3275f8163777320cb7ff48ad263c7f4ccd31e12a5afc1a952
-  languageName: node
-  linkType: hard
-
-"@motionone/generators@npm:^10.18.0":
-  version: 10.18.0
-  resolution: "@motionone/generators@npm:10.18.0"
-  dependencies:
-    "@motionone/types": "npm:^10.17.1"
-    "@motionone/utils": "npm:^10.18.0"
-    tslib: "npm:^2.3.1"
-  checksum: 10c0/7ed7dda5ac58cd3e8dd347b5539d242d96e02ee16fef921c8d14295a806e6bc429a15291461ec078977bd5f6162677225addd707ca79f808e65bc3599c45c0e9
-  languageName: node
-  linkType: hard
-
-"@motionone/types@npm:^10.17.1":
-  version: 10.17.1
-  resolution: "@motionone/types@npm:10.17.1"
-  checksum: 10c0/f7b16cd4f0feda0beac10173afa6de7384722f9f24767f78b7aa90f15b8a89d584073a64387b015a8e015a962fa4b47a8ce23621f47708a08676b12bb0d43bbb
-  languageName: node
-  linkType: hard
-
-"@motionone/utils@npm:^10.18.0":
-  version: 10.18.0
-  resolution: "@motionone/utils@npm:10.18.0"
-  dependencies:
-    "@motionone/types": "npm:^10.17.1"
-    hey-listen: "npm:^1.0.8"
-    tslib: "npm:^2.3.1"
-  checksum: 10c0/db57dbb6a131fab36dc1eb4e1f3a4575ca97563221663adce54c138de1e1a9eaf4a4a51ddf99fdab0341112159e0190b35cdeddfdbd08ba3ad1e35886a5324bb
-  languageName: node
-  linkType: hard
-
 "@oxc-project/types@npm:0.160.0, @oxc-project/types@npm:=0.160.0":
   version: 0.160.0
   resolution: "@oxc-project/types@npm:0.160.0"
@@ -534,10 +503,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@popperjs/core@npm:^2.11.8":
-  version: 2.11.8
-  resolution: "@popperjs/core@npm:2.11.8"
-  checksum: 10c0/4681e682abc006d25eb380d0cf3efc7557043f53b6aea7a5057d0d1e7df849a00e281cd8ea79c902a35a414d7919621fc2ba293ecec05f413598e0b23d5a1e63
+"@pandacss/is-valid-prop@npm:^1.4.2":
+  version: 1.12.3
+  resolution: "@pandacss/is-valid-prop@npm:1.12.3"
+  checksum: 10c0/b155a937b1f22bd01118046afefbe78ce97c9bc891a2cd4c5b734d038e30ebda516a9616c8e7273e1dc8029074901a8168597439de98cdb091ec4f793a767115
   languageName: node
   linkType: hard
 
@@ -669,6 +638,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@swc/helpers@npm:^0.5.0":
+  version: 0.5.24
+  resolution: "@swc/helpers@npm:0.5.24"
+  checksum: 10c0/f982741dae2aa3bf0aad07d547d57bfca31beb2dae34c0008317c08ddf4e0e61fc6778d78b5e0f675e8be9a66520254aedadba75aede0953d720208b9b25e76c
+  languageName: node
+  linkType: hard
+
 "@tombatossals/chords-db@npm:^0.5.1":
   version: 0.5.1
   resolution: "@tombatossals/chords-db@npm:0.5.1"
@@ -700,28 +676,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/lodash.mergewith@npm:4.6.9":
-  version: 4.6.9
-  resolution: "@types/lodash.mergewith@npm:4.6.9"
+"@types/node@npm:^26.6.11":
+  version: 26.6.11
+  resolution: "@types/node@npm:26.6.11"
   dependencies:
-    "@types/lodash": "npm:*"
-  checksum: 10c0/d245cb8c66f88251a6251f93eaec9e876f8c967ef7dac67d7da75eec2a8049e37342478dbe5ae163a566c233b2a1ecd494b180ccaa8603bef58d4ca6a803d2cf
-  languageName: node
-  linkType: hard
-
-"@types/lodash@npm:*":
-  version: 4.17.28
-  resolution: "@types/lodash@npm:4.17.28"
-  checksum: 10c0/f1f4277e33628bb1cadb88dfff8086ce2ef89d4b8755a3f63319ccc34b8fed006c9b4aa0b9d5ebcde1eb687cc041f502dd62313512b8c5a5518a1a07a71c3d46
-  languageName: node
-  linkType: hard
-
-"@types/node@npm:^24.0.0":
-  version: 24.19.4
-  resolution: "@types/node@npm:24.19.4"
-  dependencies:
-    undici-types: "npm:>=7.24.0 <7.24.7"
-  checksum: 10c0/3fce002ce5d6baa78be1b03f24ef676a12d14ef22a600ad07e78308d10ae62fb10d8ac18a67bcdcdd631a6f1de2129cb9e0c1d2badab85e36fc075d319191d99
+    undici-types: "npm:~8.9.0"
+  checksum: 10c0/9771f1140557ee98f65de05fdc50a4da8d0e602bbbedf206b41f679f95fb52c9a39d854ad813dc3e4f1fb9a4c22f1b4d324607eb299670c515d3ab093701e815
   languageName: node
   linkType: hard
 
@@ -732,29 +692,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/prop-types@npm:*":
-  version: 15.7.15
-  resolution: "@types/prop-types@npm:15.7.15"
-  checksum: 10c0/b59aad1ad19bf1733cf524fd4e618196c6c7690f48ee70a327eb450a42aab8e8a063fbe59ca0a5701aebe2d92d582292c0fb845ea57474f6a15f6994b0e260b2
-  languageName: node
-  linkType: hard
-
-"@types/react-dom@npm:^18.0.9":
-  version: 18.3.7
-  resolution: "@types/react-dom@npm:18.3.7"
+"@types/react-dom@npm:^19.3.0":
+  version: 19.3.0
+  resolution: "@types/react-dom@npm:19.3.0"
   peerDependencies:
-    "@types/react": ^18.0.0
-  checksum: 10c0/8bd309e2c3d1604a28a736a24f96cbadf6c05d5288cfef8883b74f4054c961b6b3a5e997fd5686e492be903c8f3380dba5ec017eff3906b1256529cd2d39603e
+    "@types/react": ^19.3.0
+  checksum: 10c0/ce0066d28b62bc6afdd17ca84756b8fbe0f6ffc0c8b1e60739abc30e81510da2edbc1007e6ab3d974d30f5a8c25bb0f7de8d7ce09736c909fe84c0f9aed0b946
   languageName: node
   linkType: hard
 
-"@types/react@npm:^18.0.25":
-  version: 18.3.32
-  resolution: "@types/react@npm:18.3.32"
+"@types/react@npm:^19.3.3":
+  version: 19.3.3
+  resolution: "@types/react@npm:19.3.3"
   dependencies:
-    "@types/prop-types": "npm:*"
     csstype: "npm:^3.2.2"
-  checksum: 10c0/4ac8a939934a6e342a3bf071347b1ed48d0bd05ec0d97824cb08a8a8a63a3a7bbf3198e0b4a1c797508e5e065bebdf70d4eecdb49367cc2b254cf25924e87858
+  checksum: 10c0/b435951e715578f769df747431bcdd95e07b93238008365622b76d46e3ec76235c869d3007b2ea9063c30f05c35dc3baa2d9833bf09c3faf1e548f0e028f79ec
   languageName: node
   linkType: hard
 
@@ -806,26 +758,968 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@zag-js/dom-query@npm:0.31.1":
-  version: 0.31.1
-  resolution: "@zag-js/dom-query@npm:0.31.1"
-  checksum: 10c0/a7346f832ec1a005a5c516ef822f32b6a06ebdf95b5aed37630b268767c4f6f2bd59d1cbb8bf80dca51daddc5b13f2c0131e3b37a981f86f1cd13f30c6409f60
-  languageName: node
-  linkType: hard
-
-"@zag-js/element-size@npm:0.31.1":
-  version: 0.31.1
-  resolution: "@zag-js/element-size@npm:0.31.1"
-  checksum: 10c0/cb81bad07ab3d8176a81fe24e55e61c88473a93875264133aa0a4c4f790585885fce5bd771c0b8f8970952ef4a5c67e0c03f698fd21db55707298c3ed8f93fed
-  languageName: node
-  linkType: hard
-
-"@zag-js/focus-visible@npm:^0.31.1":
-  version: 0.31.1
-  resolution: "@zag-js/focus-visible@npm:0.31.1"
+"@zag-js/accordion@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/accordion@npm:1.47.0"
   dependencies:
-    "@zag-js/dom-query": "npm:0.31.1"
-  checksum: 10c0/7c6e0db4cf8ca4bba1814bf56ca6367fda10f6223078181db6bf8629bd3059485df0ad7a53665e2fb77d4dfa99ae6d1b5dc987bd3f88b5fca5134c6fa874d37a
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/02340782c248d61c677f058faec849d80315295356e977c32c97dff223f601f2dc90e5f84477a97f153deef883dadf86bfe5638f521db360f89229ba07e6c0f4
+  languageName: node
+  linkType: hard
+
+"@zag-js/anatomy@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/anatomy@npm:1.47.0"
+  checksum: 10c0/9aa09c90d819c2792580b7dbe5269193db9d8dcaa513a4dc6c8b9d0033550801ce65caefb0c46315583bb8bf24150652e04b8906fa108fb59c24419cb5dc7042
+  languageName: node
+  linkType: hard
+
+"@zag-js/angle-slider@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/angle-slider@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/rect-utils": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/433a4ed4aed7cb5390cb181721230a14034a174973b101e5ca6fcc52c76e256aad6bb7dbea49f15c481a206728a2fab486bfdacf52bf8f87893a099be06adfcc
+  languageName: node
+  linkType: hard
+
+"@zag-js/aria-hidden@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/aria-hidden@npm:1.47.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.47.0"
+  checksum: 10c0/03599ff1c10d61a95e8c1db50113a7672e11fa68445d49d89f1c18c3c36a2cc9100efea2945d5edda0fa77ef7097ebb3d430ca7045a11aec82a809d31d4ec6cc
+  languageName: node
+  linkType: hard
+
+"@zag-js/async-list@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/async-list@npm:1.47.0"
+  dependencies:
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/ade8486ad6646ecd76c72422247d8bb5319109062cbb700bfd33d4270abcc500b01f087cf0992da7528d3c5fda6675964ea93fb80882a554f170be34b694cfa4
+  languageName: node
+  linkType: hard
+
+"@zag-js/auto-resize@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/auto-resize@npm:1.47.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.47.0"
+  checksum: 10c0/04ef7c8040506d04df6993bbdc53f25a864d9f7f800ff0c25138f93536a080321dd488c892b8b4f7b5c0ad48ca61ce02925a746c7ef66cc93b7057fe80deb12c
+  languageName: node
+  linkType: hard
+
+"@zag-js/avatar@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/avatar@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/4fd27a677e8e10890f34c5a4e310c959ee4fdb15becf5ba921829883fa1b6c9c965fa7ad98fa759424026ea9b4d4db055bc6cbe9de41dba66ca517876a5db519
+  languageName: node
+  linkType: hard
+
+"@zag-js/carousel@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/carousel@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/scroll-snap": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/0617f48bf59b2b85fdd8dad3327163cd0689dc2de6741bed59ddb61d613b0ab1eaf2d248613c5e3288ab708af3baa2952d4737c66bf3979b8e617d44da141da7
+  languageName: node
+  linkType: hard
+
+"@zag-js/cascade-select@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/cascade-select@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/collection": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-visible": "npm:1.47.0"
+    "@zag-js/popper": "npm:1.47.0"
+    "@zag-js/rect-utils": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/68e34a75b93ce205696e30f59acd72f63bdd79388c729b0fff2e07bcae61ca56088bf83059d3f1d32dbb29c951269bc057badfed72e6898081a9be0c89b76e72
+  languageName: node
+  linkType: hard
+
+"@zag-js/checkbox@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/checkbox@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-visible": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/e7505ae1d3c82186812edf8061ae9ccee48b4bcc95c30e390db2ab1358db69690f40a7b40b12a4d633d0b8be7e18c4d355e79375128c5962eb2ef9e481b65583
+  languageName: node
+  linkType: hard
+
+"@zag-js/clipboard@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/clipboard@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/3e6bed8aa91858241d2d41e75e8b0a9ab69b9e9d492781f37769e86dbce0148b8a1bbf0f1e63f67f8eec502ae91d4e02417baccc56f70d869441bee731d76778
+  languageName: node
+  linkType: hard
+
+"@zag-js/collapsible@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/collapsible@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/e6c70d8dcefd58743aba65b7a38186b10abf483d3659d063cdf5528dae881621d3de5117379186b70b9c60ba2bea3c38a40174be30cd667e6c954471d27142b5
+  languageName: node
+  linkType: hard
+
+"@zag-js/collection@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/collection@npm:1.47.0"
+  dependencies:
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/cf9f88f3d6b45266e86bc1933c8a816e46193462c7f99e32ecfa11a52d8ef703492bf8da6229fb25d85116f13d3fc3e073fa06c5a666e12e0949719363882064
+  languageName: node
+  linkType: hard
+
+"@zag-js/color-picker@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/color-picker@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/color-utils": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/popper": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/0124a2439ffb31b26bc880253070c79cfc29cea194c209a854db49f470bbb82fee9c2dee0bd7dd5056129cc8378916f28d74920c3e189b056b5f9115249b0c7f
+  languageName: node
+  linkType: hard
+
+"@zag-js/color-utils@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/color-utils@npm:1.47.0"
+  dependencies:
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/ed0a8671c4fc9ada79f403e08aa811f6ba657d9fa249157a2a2fa662c34dc614e4d9247c026f982bd3d29b18af9fa0b41deceffbcd7e1328545c711ab41cb0b5
+  languageName: node
+  linkType: hard
+
+"@zag-js/combobox@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/combobox@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/collection": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-visible": "npm:1.47.0"
+    "@zag-js/live-region": "npm:1.47.0"
+    "@zag-js/popper": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/a3ddcffa9a2a6c7c5532ec0fa43f1afa7bd9134a2ff787318a0c0219361d8425a6a9325d601f61b5fb16e0af0182cd0b8c1feee85fdad51dc539f09c68c758c4
+  languageName: node
+  linkType: hard
+
+"@zag-js/core@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/core@npm:1.47.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/4f32549da24477255609ede1aa442c17e2205879d6eee0e06e1ead8188f1baddb742b905caa1b44021951b1d71e4e519708b8fec61de500fedf13def06b56f89
+  languageName: node
+  linkType: hard
+
+"@zag-js/date-input@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/date-input@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/date-utils": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/live-region": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  peerDependencies:
+    "@internationalized/date": ">=3.0.0"
+  checksum: 10c0/b28dc3d85fa9295d51bcea6cd34e19c7e3b3ae78adb5a863a179cd586837e20e05b491245968b40e43dc6522018d32a7dbc46d89b4f5dc29427175510b771ebc
+  languageName: node
+  linkType: hard
+
+"@zag-js/date-picker@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/date-picker@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/date-utils": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/live-region": "npm:1.47.0"
+    "@zag-js/popper": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  peerDependencies:
+    "@internationalized/date": ">=3.0.0"
+  checksum: 10c0/8fcfe0e92c857daea7eed285cdcaf4c9e44ca19d54aa236a07c6bd396b98d0e00cce2f3a95a740334a9be3782f8a11dc7fc93e908884a8f53739a44d2c080b6f
+  languageName: node
+  linkType: hard
+
+"@zag-js/date-utils@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/date-utils@npm:1.47.0"
+  peerDependencies:
+    "@internationalized/date": ">=3.0.0"
+  checksum: 10c0/d94a86623638d808689d7d5b72b78ff4bb950e5755283bb77ed634f247efea76fdc699fbe57647fcedee76a40d8780b290fba0856460b9dc08a995a0d5d8ec94
+  languageName: node
+  linkType: hard
+
+"@zag-js/dialog@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/dialog@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/aria-hidden": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-trap": "npm:1.47.0"
+    "@zag-js/remove-scroll": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/797e184d8d244a420d011c322967d08ebd69967e5db3a568506154434898e1fe3b4f64bbc7b1603a65d320584a3507e0a3b08628fda4920327e759203c025a7a
+  languageName: node
+  linkType: hard
+
+"@zag-js/dismissable@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/dismissable@npm:1.47.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/interact-outside": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/351a7f0563d22a0af5d939c260929a34d13745b90e07f1c7a76488992e85a984d94b230c5e5072cd6c6b2fc9cb5c68271d51e5e827f73fae46ec146f4ddfb97b
+  languageName: node
+  linkType: hard
+
+"@zag-js/dom-query@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/dom-query@npm:1.47.0"
+  dependencies:
+    "@zag-js/types": "npm:1.47.0"
+  checksum: 10c0/40cbcfe177f01c22b4439b9e1a9f6fd6419a8efc02e9d67ba80a0d3b069486fa2349fa3a72cca30fc1b5c0f744ad89430376076e6c14493eb59ce4d1cbf3ed2a
+  languageName: node
+  linkType: hard
+
+"@zag-js/drawer@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/drawer@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/aria-hidden": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-trap": "npm:1.47.0"
+    "@zag-js/remove-scroll": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/bb8d25b804e4c4598a0b10bd69c1e72b6c377ad13b0da304e740cd87c0f749e5ef80e725025fdb974a3079e78d8d1be8a04357d14173f340626677b696da65af
+  languageName: node
+  linkType: hard
+
+"@zag-js/editable@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/editable@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/interact-outside": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/6e97a7fff1645721d0a2e8c68d0a77a1190f3c14201b6750b6ffe925f056d7892fb40fbc511aab4eabb81014ea932b7dcf6ec53165b6f0a89585be0428d70b34
+  languageName: node
+  linkType: hard
+
+"@zag-js/file-upload@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/file-upload@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/file-utils": "npm:1.47.0"
+    "@zag-js/i18n-utils": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/1055026ad4ae9a93755d9219838807496490f60a99b01f2f9900c5f5fcf4a30267bb35e214d4544072b033b03645f0da60a69471b93a5cb0ab3bae33716be8bb
+  languageName: node
+  linkType: hard
+
+"@zag-js/file-utils@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/file-utils@npm:1.47.0"
+  dependencies:
+    "@zag-js/i18n-utils": "npm:1.47.0"
+  checksum: 10c0/bc5866f7ec5760a368da56991fad823bb6078e3140eff44c0e4e97200a414a0237860bd2f56aaf5596c6fa9d070d641e592726141bc653d19572a03b7d1f36ae
+  languageName: node
+  linkType: hard
+
+"@zag-js/floating-panel@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/floating-panel@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/rect-utils": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/b4e634ff03966f8433a511166836d5acc416e4ffc5bb59376d2ec23b54048365390a6ad910a894a3fa367a5516507fc356dbb9da37cef0f8f1c4d8bcabdff553
+  languageName: node
+  linkType: hard
+
+"@zag-js/focus-trap@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/focus-trap@npm:1.47.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.47.0"
+  checksum: 10c0/501163f25ebb927599002875a9d4833d256a03e6699853d9b7bbbe7da492049e6dec2e986c6518f5333b44b8c7f36fff3cc8feb6f581726b259d3ad5f9b81aa9
+  languageName: node
+  linkType: hard
+
+"@zag-js/focus-visible@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/focus-visible@npm:1.47.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.47.0"
+  checksum: 10c0/8f262d8607e4a553b3c9031845ab1fc2cdfc622690efc87537601ce70c230b56454c004332f9c17f9c8a3cee3ed4f472f65ef46fe19a2e7e26433e2c36075862
+  languageName: node
+  linkType: hard
+
+"@zag-js/highlight-word@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/highlight-word@npm:1.47.0"
+  checksum: 10c0/8816c6836842745b1948945e3e6a0b66f1791cf1270311ffb71bc55796777ceca9b438ec14f2f1d3c2ff15a49e32571d300f553db76c3916b5d021c3a73756db
+  languageName: node
+  linkType: hard
+
+"@zag-js/hotkeys@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/hotkeys@npm:1.47.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.47.0"
+  checksum: 10c0/956cc87fa224e574b51eef8101272ae4180657177e8e6ba5663038698cb3835b55afb2a68c0a2725e447490606f279c283a2664ee748c53b257f9fc2308184b6
+  languageName: node
+  linkType: hard
+
+"@zag-js/hover-card@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/hover-card@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/popper": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/17f7ca36911472f3630e6c5db6155493a64a191f963aef1fb54d0853065a303a954c9350fa6704f65b75b2afe3bd71b214ccadaeac08cf9a4b5a668529c884f5
+  languageName: node
+  linkType: hard
+
+"@zag-js/i18n-utils@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/i18n-utils@npm:1.47.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.47.0"
+  checksum: 10c0/b786e02cef8373d3c66b8d8c582ea28ab15aa9b3fe6ab9215611bec6d4a588675eda73586ebb01296792889811fbd4a4cb32348db67e136a55eb068534cdcd44
+  languageName: node
+  linkType: hard
+
+"@zag-js/image-cropper@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/image-cropper@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/db1cf475c6b459595afedff7bf33c65d1143e7ef50f64e4020ceed16786d8d45f5a3d4211270bd96e479b206ccff0ee15ef310c423c53f54a7be92228fd2768d
+  languageName: node
+  linkType: hard
+
+"@zag-js/interact-outside@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/interact-outside@npm:1.47.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/e05db67fb4582f00ec8694817004f01041fa47645e603d12b41e1a39ed3e3e86419e8019bc59fc262e9918b4507a6dc962056f01ff13e109198ecc548ca4ccc1
+  languageName: node
+  linkType: hard
+
+"@zag-js/json-tree-utils@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/json-tree-utils@npm:1.47.0"
+  checksum: 10c0/70e9a86e6816d8cb7d75577fa6de59fad33d21f37cce3393bb70c05788785605406f19e9cfbc831c5a97ca311a98f8586db62b96a620dd4ce3156f2cfc5f5954
+  languageName: node
+  linkType: hard
+
+"@zag-js/listbox@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/listbox@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/collection": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-visible": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/5798caa7aadd3f0e56e5d86de66cca0647194bc1bd26e6f32a14e41032e2e6ebb4017de3ee933dd8794df4352c6a143a0a7d8331e2340e0d4ee2b5f21efd505a
+  languageName: node
+  linkType: hard
+
+"@zag-js/live-region@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/live-region@npm:1.47.0"
+  checksum: 10c0/0486eadaa8d5363b46ab200deb95d12d46e322993bdccf565b9f110715fcaffc2e9b3607ff5349f74c656b9fc68d5316bc8fc85035c5e2983f2986f93d3500c9
+  languageName: node
+  linkType: hard
+
+"@zag-js/marquee@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/marquee@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/ca1fb9a9532bc8e0cb363808fd12e9d3673542e80fd7f87e326e47e4bd190eb47085bf84b5cbd72587e448dd4b980f33317f9dc85436c5feb7db46dafd535043
+  languageName: node
+  linkType: hard
+
+"@zag-js/menu@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/menu@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-visible": "npm:1.47.0"
+    "@zag-js/popper": "npm:1.47.0"
+    "@zag-js/rect-utils": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/4e8cc52c76806eec707fb71e626241096b79db32b225513c3e12610ae3ec113793eb91d4ac8d0e2e7c656f608f52edc16f6d53abd43a596825ee2ffc284fb89d
+  languageName: node
+  linkType: hard
+
+"@zag-js/navigation-menu@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/navigation-menu@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/c4094e76a92ced22ecb0067299ad1e5f09e85549ec385abdab2b60a19a09c306329ca8aa1970c9a7fad927c60307e6258834f7369cced9ce49f18ba66350a473
+  languageName: node
+  linkType: hard
+
+"@zag-js/number-input@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/number-input@npm:1.47.0"
+  dependencies:
+    "@internationalized/number": "npm:3.6.9"
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/cd63f178db661db834e299bf4522bc4f58dfe3bba7822f9aec5519c7b89a759c3f520856de52d0975beedbf5462eb6b7de609e76ccda29326640767954bb8ee1
+  languageName: node
+  linkType: hard
+
+"@zag-js/pagination@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/pagination@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/f08c07a9a8447989d0e292741e5e11b331cbdb6732f7becb9936d1ab465de4d8f540903468d17017b209123040c24dba33f10abf44f9786ae13f21c66af59bcb
+  languageName: node
+  linkType: hard
+
+"@zag-js/password-input@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/password-input@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/d94ed7da6354b863787527c85d799cdb910d0bcfe6594dca9ff9ce4e5f02d3c184a2e010068545b10341f3b9390c4af3a8031469ef32c9757302f41bc69a6d1e
+  languageName: node
+  linkType: hard
+
+"@zag-js/pin-input@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/pin-input@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/7e7de9f99b342b08f5922837435d42be71452a62e0467ae4c324ec8fb1daf36bb1e12647ca1fe9d1663f1d3f3b9356cd954c5d588064d7f9bd00ae1f08d20d70
+  languageName: node
+  linkType: hard
+
+"@zag-js/popover@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/popover@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/aria-hidden": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-trap": "npm:1.47.0"
+    "@zag-js/popper": "npm:1.47.0"
+    "@zag-js/remove-scroll": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/372d4dde7105f0073797b5ea20ab139637ab61cca8c07c78197f94666fb11caf828fd6e5b7b9e1e92b984795aa83c2ca4dfb046ae222ca98e19251a3bd03ec6f
+  languageName: node
+  linkType: hard
+
+"@zag-js/popper@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/popper@npm:1.47.0"
+  dependencies:
+    "@floating-ui/dom": "npm:^1.7.6"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/381d7d3ef9c48fc7efe2160c59ca34f19d4ad9b0959924d7b0bffefa7574699e8a71ecd7b78353f752ed635aa3c55ec51f362324f4fbfc37adb8bb8c258c9924
+  languageName: node
+  linkType: hard
+
+"@zag-js/presence@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/presence@npm:1.47.0"
+  dependencies:
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+  checksum: 10c0/41d01eb731d268b1d91fae65899b5292c17dbc527860b359eefea13131253b66c024c2b1aeabc059abe128c657d58093621f43b41dec6fd3f369e4abbccfd447
+  languageName: node
+  linkType: hard
+
+"@zag-js/progress@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/progress@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/b1d8521394f8bfe43066ba75c125678cd7bec0cbfe0197f796b2d721fe4d771c761f35afdb625af15e718cdb2ce5b68d539f58e86cd51cd23a7f90790f505ace
+  languageName: node
+  linkType: hard
+
+"@zag-js/qr-code@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/qr-code@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+    proxy-memoize: "npm:3.0.1"
+    uqr: "npm:0.1.3"
+  checksum: 10c0/ce6c68fd9dc4c06af69922a5997f93ba3743a121a75937ede498efb189cd55a4cc762a9b1e0b679aebba19d3e2fdd8bb79c0aeea7138775bf12fc528dd83f77b
+  languageName: node
+  linkType: hard
+
+"@zag-js/radio-group@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/radio-group@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-visible": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/523c2519a465034e3d677d0a1ef8b2b92193be3907d902859221eefc2e90d832f4cc95cdda1bb9b0c908f4778ee9afad748620409d8abbba4b98949c23b8b116
+  languageName: node
+  linkType: hard
+
+"@zag-js/rating-group@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/rating-group@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/a4ce981667241bd2003d46686e2a68b98256de3ca087c58e2475dac85519828e9bcf04c7b21f005f6b2e514245eb844240207a1d18099f282d3e097e193dc3e5
+  languageName: node
+  linkType: hard
+
+"@zag-js/react@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/react@npm:1.47.0"
+  dependencies:
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/store": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  peerDependencies:
+    react: ">=18.0.0"
+    react-dom: ">=18.0.0"
+  checksum: 10c0/2a1289a690876845813a4ed90ec9b71924876432a1d2ad1fcb36d069c792ae81032696716ce63365eebec712b5631e22a0480235472fa1e0a4c95ba907570a29
+  languageName: node
+  linkType: hard
+
+"@zag-js/rect-utils@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/rect-utils@npm:1.47.0"
+  checksum: 10c0/9c53b963f06c962175c52a9dc5523017b1336e01779810bc2b481a58a089a4f1c0bcf9d6820aac148b71b5518b601bb291d7673c0c46266515b29aff305ebf1c
+  languageName: node
+  linkType: hard
+
+"@zag-js/remove-scroll@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/remove-scroll@npm:1.47.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.47.0"
+  checksum: 10c0/445f431b14a42a4a7f5ed63dbad069184a68f993d5e22028767bc6086bf27a8e2a5a80223ca3bbde0d2afe6d1ffa51057c72f3d07556314ec42a4de8f37ea6ce
+  languageName: node
+  linkType: hard
+
+"@zag-js/scroll-area@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/scroll-area@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/09e17621b54a3b07612044774ff4abd82393fe7ca0f9ab5601e664d58de1c47d713467e752da7d3235115df61f48c1dcc07bb83cca09c3c5751284dfaa6cda15
+  languageName: node
+  linkType: hard
+
+"@zag-js/scroll-snap@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/scroll-snap@npm:1.47.0"
+  dependencies:
+    "@zag-js/dom-query": "npm:1.47.0"
+  checksum: 10c0/08466ef043d866a9445006c1d7f8f071b07e02b954b0f44ceef6c5ebdf6c8d7c0b5ced068ee2ee4e116029be490092faf73be308951155efc25c2474867ea698
+  languageName: node
+  linkType: hard
+
+"@zag-js/select@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/select@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/collection": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-visible": "npm:1.47.0"
+    "@zag-js/popper": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/45578ed285d2832f05687361a35144ac80c64d19dd63834bdd0af4842dd6f51448614370a03b51ceafdcff58c26c127333abaadb466480f072a9d2b35a3b694c
+  languageName: node
+  linkType: hard
+
+"@zag-js/signature-pad@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/signature-pad@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+    perfect-freehand: "npm:^1.2.3"
+  checksum: 10c0/31a8f49b5660745ac8c6097a3ff3873c44cabd178f9e84c66c13077885df50d363a465bfd3561e3e9d0b7be26a66b2888317ad5cb1685ae4d3095f4d027584f7
+  languageName: node
+  linkType: hard
+
+"@zag-js/slider@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/slider@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/284a782d544b0114c6f105a2117b0f9f324444bf9e739d91a12b5281bfae09e5e25f0e9c642d7e94967fbe249f00597e3577e37e22f4566192c8107563edae96
+  languageName: node
+  linkType: hard
+
+"@zag-js/splitter@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/splitter@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/448b0185aec36e324c55e8cdaa3521fc9d3f9308b8fb2a17d65c07fdcf8e37834fb9a6e6db47722eec8563c2a3f93c84779586db3b1a28450558f28892c092f9
+  languageName: node
+  linkType: hard
+
+"@zag-js/steps@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/steps@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/7ce18351b85a8f8f0bc8bd7687c0518b8a259c79826d6f2c81856cf59a0111d7136ab2a0242a1a20339bdb383faa17bb6541223bbafb572151ff0e1f7626727c
+  languageName: node
+  linkType: hard
+
+"@zag-js/store@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/store@npm:1.47.0"
+  dependencies:
+    proxy-compare: "npm:3.0.1"
+  checksum: 10c0/c38f9ea0b170eb19614f041dbaf3126f44bc3b4afc7ee858017687d279ea92832b90c199461ea73fafe3120195490b63d839a23dd1ba12ce380d72a50e1cc685
+  languageName: node
+  linkType: hard
+
+"@zag-js/switch@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/switch@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-visible": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/991401b4af61862e65c061061dbb01d71fc0b24d5c4d7dfd7829e8a75b713062c524609f671d486e60d0770de8ba579f8aed8a129ae351dec8c938ba486578ef
+  languageName: node
+  linkType: hard
+
+"@zag-js/tabs@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/tabs@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/be635678536035f8bf05ee46e7d6c76b3221d18d074d7cf1ea6a7ee7edc2f64f8df267731a7d27d1d9e356974967abca579a88498a663cd762e4244294e54bed
+  languageName: node
+  linkType: hard
+
+"@zag-js/tags-input@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/tags-input@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/auto-resize": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/interact-outside": "npm:1.47.0"
+    "@zag-js/live-region": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/7d5e86e685455b99efcce85ac3d4be16e5f1c46bbed962f072f739a6373c12fe1cbe33802375ae2af8aa879adac6205e085711571c05d8ebb4503d32d6d90b90
+  languageName: node
+  linkType: hard
+
+"@zag-js/timer@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/timer@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/c304bc50d0675509a770f2f5dc8700373390464e9cd275a24b4b02a362994b5ee4d84884a6014c48f2fd45e682c6f6c94b2d561a132ef02e4ea50d8a9ff7f244
+  languageName: node
+  linkType: hard
+
+"@zag-js/toast@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/toast@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/c7b5a60fae6c9c873149466cc0da7cd7903cfe4ab6822d70058f1991c65330c3f4076bcf3d03007847e118b73668de6fa45125ec758e1cfbb4ab19b87d669f6a
+  languageName: node
+  linkType: hard
+
+"@zag-js/toc@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/toc@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/827b39fb1d2717cc38c63472a7135b4fff02cd2d5caeb813fddda329cb10d2ed006aa14a558a8f647d3c67b5979e1dbc8539d351221256e81586962d842a83e9
+  languageName: node
+  linkType: hard
+
+"@zag-js/toggle-group@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/toggle-group@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/5c2f230d3eca0a825f4ec8cff0777282d1b7fac3cad5c03e149a99246e78aba47367527d15e616b21e4ce9e4a5396b7f12da595031f56a912456419cff62556b
+  languageName: node
+  linkType: hard
+
+"@zag-js/toggle@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/toggle@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/3795d7f710fd78f43517b1aa07f5ba841cea51f471a52735da77ccefe0d1c1ab09b23390777727ed6c05c3b1bc293b884cc6078781b0201a38f5ff52db7e1b64
+  languageName: node
+  linkType: hard
+
+"@zag-js/tooltip@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/tooltip@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-visible": "npm:1.47.0"
+    "@zag-js/popper": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/f06c946f97e356ea4db2e1007450ccd6e650e836d83019249daeccbb878ffe60db7c9516f590b26feaa0437da81e5a512e6fa29a47729ae9b7d631f8e5a54861
+  languageName: node
+  linkType: hard
+
+"@zag-js/tour@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/tour@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dismissable": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/focus-trap": "npm:1.47.0"
+    "@zag-js/interact-outside": "npm:1.47.0"
+    "@zag-js/popper": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/6bac68d91253941bd54e5afc512abb27a72691c5ab2e09fb7bdf2565dd050288a01162eb807907de73f31ce85ea662582d14d7b7f405feae74adfea8c06c8fe7
+  languageName: node
+  linkType: hard
+
+"@zag-js/tree-view@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/tree-view@npm:1.47.0"
+  dependencies:
+    "@zag-js/anatomy": "npm:1.47.0"
+    "@zag-js/collection": "npm:1.47.0"
+    "@zag-js/core": "npm:1.47.0"
+    "@zag-js/dom-query": "npm:1.47.0"
+    "@zag-js/types": "npm:1.47.0"
+    "@zag-js/utils": "npm:1.47.0"
+  checksum: 10c0/b8d489a8e4c76b8d4380b6ca9427e6f8db0100ee93d48776e069fac189e4565953f0381683b89aa5c19a4271252c9d059cb301d589d13fb904976e9717024389
+  languageName: node
+  linkType: hard
+
+"@zag-js/types@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/types@npm:1.47.0"
+  dependencies:
+    csstype: "npm:3.2.3"
+  checksum: 10c0/833c8576ed95522034c96345a7cb926a81af3749a382f79038de368c49e9a710ce775bdead1f162afa0acadeca2dafb4bfe22710bbcc7bf14b92ebd644ab051f
+  languageName: node
+  linkType: hard
+
+"@zag-js/utils@npm:1.47.0":
+  version: 1.47.0
+  resolution: "@zag-js/utils@npm:1.47.0"
+  checksum: 10c0/db35c0b60c8d8e825bf95d630d622a450e8bb61d816ad36a89f448ab903dc2f6bdeff0b86c054e76e5ac676713bac9e63c0cde767b3b4c5af1bc13ed4116c291
   languageName: node
   linkType: hard
 
@@ -842,15 +1736,6 @@ __metadata:
   dependencies:
     debug: "npm:4"
   checksum: 10c0/dc4f757e40b5f3e3d674bc9beb4f1048f4ee83af189bae39be99f57bf1f48dde166a8b0a5342a84b5944ee8e6ed1e5a9d801858f4ad44764e84957122fe46261
-  languageName: node
-  linkType: hard
-
-"aria-hidden@npm:^1.2.3":
-  version: 1.2.6
-  resolution: "aria-hidden@npm:1.2.6"
-  dependencies:
-    tslib: "npm:^2.0.0"
-  checksum: 10c0/7720cb539497a9f760f68f98a4b30f22c6767aa0e72fa7d58279f7c164e258fc38b2699828f8de881aab0fc8e9c56d1313a3f1a965046fc0381a554dbc72b54a
   languageName: node
   linkType: hard
 
@@ -928,13 +1813,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"color2k@npm:^2.0.2":
-  version: 2.2.0
-  resolution: "color2k@npm:2.2.0"
-  checksum: 10c0/e3d1fac2fb86ce25aaacd81272a4009e671ef3c5189dbd5b2ca01d989bcb05bc6f603250bf39286edfa702dcded3267da3a4080832a70995d2ee632f5e6a118a
-  languageName: node
-  linkType: hard
-
 "combined-stream@npm:^1.0.8":
   version: 1.0.8
   resolution: "combined-stream@npm:1.0.8"
@@ -958,15 +1836,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"copy-to-clipboard@npm:3.3.3":
-  version: 3.3.3
-  resolution: "copy-to-clipboard@npm:3.3.3"
-  dependencies:
-    toggle-selection: "npm:^1.0.6"
-  checksum: 10c0/3ebf5e8ee00601f8c440b83ec08d838e8eabb068c1fae94a9cda6b42f288f7e1b552f3463635f419af44bf7675afc8d0390d30876cf5c2d5d35f86d9c56a3e5f
-  languageName: node
-  linkType: hard
-
 "cosmiconfig@npm:^7.0.0":
   version: 7.1.0
   resolution: "cosmiconfig@npm:7.1.0"
@@ -980,7 +1849,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"csstype@npm:^3.0.2, csstype@npm:^3.1.2, csstype@npm:^3.2.2":
+"csstype@npm:3.2.3":
+  version: 3.2.3
+  resolution: "csstype@npm:3.2.3"
+  checksum: 10c0/cd29c51e70fa822f1cecd8641a1445bed7063697469d35633b516e60fe8c1bde04b08f6c5b6022136bb669b64c63d4173af54864510fbb4ee23281801841a3ce
+  languageName: node
+  linkType: hard
+
+"csstype@npm:^3.0.2, csstype@npm:^3.2.2, csstype@npm:^3.2.3":
   version: 3.2.4
   resolution: "csstype@npm:3.2.4"
   checksum: 10c0/29568f520e1e47b2e6e88e2cffe3b5369f08c1245c73e69595623cafb38816bd353387e0d665ce4330cfe2c9244f2a4671abe761cbd0b535bc27fab12b6b8a25
@@ -1017,13 +1893,6 @@ __metadata:
   version: 2.1.2
   resolution: "detect-libc@npm:2.1.2"
   checksum: 10c0/acc675c29a5649fa1fb6e255f993b8ee829e510b6b56b0910666949c80c364738833417d0edb5f90e4e46be17228b0f2b66a010513984e18b15deeeac49369c4
-  languageName: node
-  linkType: hard
-
-"detect-node-es@npm:^1.1.0":
-  version: 1.1.0
-  resolution: "detect-node-es@npm:1.1.0"
-  checksum: 10c0/e562f00de23f10c27d7119e1af0e7388407eb4b06596a25f6d79a360094a109ff285de317f02b090faae093d314cf6e73ac3214f8a5bb3a0def5bece94557fbe
   languageName: node
   linkType: hard
 
@@ -1145,15 +2014,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"focus-lock@npm:^1.3.6":
-  version: 1.3.6
-  resolution: "focus-lock@npm:1.3.6"
-  dependencies:
-    tslib: "npm:^2.0.3"
-  checksum: 10c0/9fc9aee762d9fc41a339cbee328b6fa9d8fdaea545aac10c7ce77358ba7800c47918a583613174d059dedc909d7a6ddd550895caf3449ca995bd66644368ec8f
-  languageName: node
-  linkType: hard
-
 "follow-redirects@npm:^1.16.2":
   version: 1.16.3
   resolution: "follow-redirects@npm:1.16.3"
@@ -1177,30 +2037,24 @@ __metadata:
   languageName: node
   linkType: hard
 
-"framer-motion@npm:^7.6.15":
-  version: 7.10.3
-  resolution: "framer-motion@npm:7.10.3"
+"framer-motion@npm:^15.0.1":
+  version: 15.0.1
+  resolution: "framer-motion@npm:15.0.1"
   dependencies:
-    "@emotion/is-prop-valid": "npm:^0.8.2"
-    "@motionone/dom": "npm:^10.15.3"
-    hey-listen: "npm:^1.0.8"
-    tslib: "npm:2.4.0"
+    motion-dom: "npm:15.0.1"
+    motion-utils: "npm:15.0.0"
   peerDependencies:
-    react: ^18.0.0
-    react-dom: ^18.0.0
-  dependenciesMeta:
-    "@emotion/is-prop-valid":
+    react: ^18.0.0 || ^19.0.0
+    react-dom: ^18.0.0 || ^19.0.0
+    remix: ^3.1.0
+  peerDependenciesMeta:
+    react:
       optional: true
-  checksum: 10c0/c2127aedc2d4f6feba17305b2f67f931de3869eb8c87e16e3620f03cd9745f7091f8ecc974288525da20df205fa564573eddc937dfce4351330ca900973f87e6
-  languageName: node
-  linkType: hard
-
-"framesync@npm:6.1.2":
-  version: 6.1.2
-  resolution: "framesync@npm:6.1.2"
-  dependencies:
-    tslib: "npm:2.4.0"
-  checksum: 10c0/9e7d240ddf0bbe062bc9b71ffffd889b9923ee5d9c638ed84f2fe31aaa42e25e624eaf0b28ccca1d08f5ae170b8d083a6dabe5983f5dabea6bbbe6d4a9f8d27a
+    react-dom:
+      optional: true
+    remix:
+      optional: true
+  checksum: 10c0/57a743e9ff378d516f5f624c4c0a3766e75503991a65ebe50c94606a5909fa6293f30b0f2e78407cfc902ddaef1710df26d554ab4c9286b4c7526155a6733607
   languageName: node
   linkType: hard
 
@@ -1258,13 +2112,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"get-nonce@npm:^1.0.0":
-  version: 1.0.1
-  resolution: "get-nonce@npm:1.0.1"
-  checksum: 10c0/2d7df55279060bf0568549e1ffc9b84bc32a32b7541675ca092dce56317cdd1a59a98dcc4072c9f6a980779440139a3221d7486f52c488e69dc0fd27b1efb162
-  languageName: node
-  linkType: hard
-
 "get-proto@npm:^1.0.1":
   version: 1.0.1
   resolution: "get-proto@npm:1.0.1"
@@ -1311,13 +2158,6 @@ __metadata:
   dependencies:
     function-bind: "npm:^1.1.2"
   checksum: 10c0/2d8de939e270b70618f8cebb69746620db10617dbb495bc66ddad326955ea24d3ca4af133aff3eb7c1853e0218f867bc2b050ec26fe02e3aea58f880ffc5e506
-  languageName: node
-  linkType: hard
-
-"hey-listen@npm:^1.0.8":
-  version: 1.0.8
-  resolution: "hey-listen@npm:1.0.8"
-  checksum: 10c0/38db3028b4756f3d536c0f6a92da53bad577ab649b06dddfd0a4d953f9a46bbc6a7f693c8c5b466a538d6d23dbc469260c848427f0de14198a2bbecbac37b39e
   languageName: node
   linkType: hard
 
@@ -1530,14 +2370,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"lodash.mergewith@npm:4.6.2":
-  version: 4.6.2
-  resolution: "lodash.mergewith@npm:4.6.2"
-  checksum: 10c0/4adbed65ff96fd65b0b3861f6899f98304f90fd71e7f1eb36c1270e05d500ee7f5ec44c02ef979b5ddbf75c0a0b9b99c35f0ad58f4011934c4d4e99e5200b3b5
-  languageName: node
-  linkType: hard
-
-"loose-envify@npm:^1.1.0, loose-envify@npm:^1.4.0":
+"loose-envify@npm:^1.4.0":
   version: 1.4.0
   resolution: "loose-envify@npm:1.4.0"
   dependencies:
@@ -1577,6 +2410,22 @@ __metadata:
   dependencies:
     mime-db: "npm:1.52.0"
   checksum: 10c0/82fb07ec56d8ff1fc999a84f2f217aa46cb6ed1033fefaabd5785b9a974ed225c90dc72fff460259e66b95b73648596dbcc50d51ed69cdf464af2d237d3149b2
+  languageName: node
+  linkType: hard
+
+"motion-dom@npm:15.0.1":
+  version: 15.0.1
+  resolution: "motion-dom@npm:15.0.1"
+  dependencies:
+    motion-utils: "npm:15.0.0"
+  checksum: 10c0/c1c0fbe53082a7132a5004d4726c231282dce83be34e168ddc1a03aaffc4974dac21ea452d0ba3e99c06a541e5458a39e45fe5e5ae2c3375bb4bc58755424151
+  languageName: node
+  linkType: hard
+
+"motion-utils@npm:15.0.0":
+  version: 15.0.0
+  resolution: "motion-utils@npm:15.0.0"
+  checksum: 10c0/caa96496d2ccfbfbcc4dc177a1629c50068d566dfcffe4217c4e5eccdcd54430e39ebae1252c068d4d882d5c7e981291b082b81995f8f27cd798c79cfd0e1b17
   languageName: node
   linkType: hard
 
@@ -1683,6 +2532,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"perfect-freehand@npm:^1.2.3":
+  version: 1.2.3
+  resolution: "perfect-freehand@npm:1.2.3"
+  checksum: 10c0/89005beef0bd99258eb924046927201e26cafd0bd9c47eb30f4559d31be966d69c01382d1bdd09757a2912ff446f6bf0eadc87a1d53425aff07b449b3cb151fa
+  languageName: node
+  linkType: hard
+
 "picocolors@npm:^1.1.1":
   version: 1.1.1
   resolution: "picocolors@npm:1.1.1"
@@ -1708,12 +2564,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prettier@npm:2.8.1":
-  version: 2.8.1
-  resolution: "prettier@npm:2.8.1"
+"prettier@npm:3.10.2":
+  version: 3.10.2
+  resolution: "prettier@npm:3.10.2"
   bin:
-    prettier: bin-prettier.js
-  checksum: 10c0/66a2967780f7ebb724e0470c61b97ac19d2e91258f26288e4920138621a845958d86df23ec37c9342ddf475872396f2c458e9fbabb095631b03e436f315002b2
+    prettier: bin/prettier.cjs
+  checksum: 10c0/827f6f739cf44e9fda5ac2da2cb7da16687c236d92faefa6a4b7d655a6785b5f9d73b319567c4ef8c4626778a8b6a773f2324731b8f1391db83fdb808034b1dc
   languageName: node
   linkType: hard
 
@@ -1724,7 +2580,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prop-types@npm:^15.6.2, prop-types@npm:^15.7.2, prop-types@npm:^15.8.1":
+"prop-types@npm:^15.7.2, prop-types@npm:^15.8.1":
   version: 15.8.1
   resolution: "prop-types@npm:15.8.1"
   dependencies:
@@ -1732,6 +2588,22 @@ __metadata:
     object-assign: "npm:^4.1.1"
     react-is: "npm:^16.13.1"
   checksum: 10c0/59ece7ca2fb9838031d73a48d4becb9a7cc1ed10e610517c7d8f19a1e02fa47f7c27d557d8a5702bec3cfeccddc853579832b43f449e54635803f277b1c78077
+  languageName: node
+  linkType: hard
+
+"proxy-compare@npm:3.0.1, proxy-compare@npm:^3.0.0":
+  version: 3.0.1
+  resolution: "proxy-compare@npm:3.0.1"
+  checksum: 10c0/1e3631ef32603d4de263860ce02d84b48384dce9b62238b2148b3c58a4e4ec5b06644615dcc196a339f73b9695443317099d55a9173e02ce8492088c9330c00b
+  languageName: node
+  linkType: hard
+
+"proxy-memoize@npm:3.0.1":
+  version: 3.0.1
+  resolution: "proxy-memoize@npm:3.0.1"
+  dependencies:
+    proxy-compare: "npm:^3.0.0"
+  checksum: 10c0/cfdd442365fb7081dcba427ded75a8a9b68af17e72eef8098aa2e6d625914ac4152021832c631f071660d2f61ec18aaaa07ec77142abaa50b12dcaa845de8e4c
   languageName: node
   linkType: hard
 
@@ -1751,17 +2623,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-clientside-effect@npm:^1.2.7":
-  version: 1.2.8
-  resolution: "react-clientside-effect@npm:1.2.8"
-  dependencies:
-    "@babel/runtime": "npm:^7.12.13"
-  peerDependencies:
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-  checksum: 10c0/7240cfc64b2b1615d1aa4ea050d8aa9c5a427d871eab94cf7e39dba737d89554edb46a53da26c6096cc04d58a29779222bd3790ffb8d21eaa57a85492eaed31b
-  languageName: node
-  linkType: hard
-
 "react-countdown@npm:^2.3.5":
   version: 2.3.6
   resolution: "react-countdown@npm:2.3.6"
@@ -1774,58 +2635,30 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-dom@npm:^18.2.0":
-  version: 18.3.1
-  resolution: "react-dom@npm:18.3.1"
+"react-dom@npm:^19.3.1":
+  version: 19.3.1
+  resolution: "react-dom@npm:19.3.1"
   dependencies:
-    loose-envify: "npm:^1.1.0"
-    scheduler: "npm:^0.23.2"
+    scheduler: "npm:^0.28.0"
   peerDependencies:
-    react: ^18.3.1
-  checksum: 10c0/a752496c1941f958f2e8ac56239172296fcddce1365ce45222d04a1947e0cc5547df3e8447f855a81d6d39f008d7c32eab43db3712077f09e3f67c4874973e85
+    react: ^19.3.1
+  checksum: 10c0/382700916313b2ebc46acee80642f300bb8601eac6a9e7fefade5b8b30e66b05bf3aaa56a3c964589fcd578d27b486e847470c2697d879264e766661ff49fac7
   languageName: node
   linkType: hard
 
-"react-fast-compare@npm:3.2.2":
-  version: 3.2.2
-  resolution: "react-fast-compare@npm:3.2.2"
-  checksum: 10c0/0bbd2f3eb41ab2ff7380daaa55105db698d965c396df73e6874831dbafec8c4b5b08ba36ff09df01526caa3c61595247e3269558c284e37646241cba2b90a367
-  languageName: node
-  linkType: hard
-
-"react-fast-compare@npm:^3.2.0":
+"react-fast-compare@npm:^3.2.2":
   version: 3.2.4
   resolution: "react-fast-compare@npm:3.2.4"
   checksum: 10c0/6c6bc7e091b12a15b685182943d8427147916faf3f19686ba9fbd8118a0a5c79d4f84e6da2c25bbfb9fd385ffa837034aff0971899a405a61e1c7f814dc7c5d6
   languageName: node
   linkType: hard
 
-"react-focus-lock@npm:^2.9.6":
-  version: 2.13.7
-  resolution: "react-focus-lock@npm:2.13.7"
-  dependencies:
-    "@babel/runtime": "npm:^7.0.0"
-    focus-lock: "npm:^1.3.6"
-    prop-types: "npm:^15.6.2"
-    react-clientside-effect: "npm:^1.2.7"
-    use-callback-ref: "npm:^1.3.3"
-    use-sidecar: "npm:^1.1.3"
-  peerDependencies:
-    "@types/react": "*"
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/f82706667e7a50d7d7d7570eb12e183572e92184de2d35bb1a011fe82419b2b5f5f238284e455ce2c2b0655cc817fc718f4f51ed23aec630ff782484373685d3
-  languageName: node
-  linkType: hard
-
-"react-icons@npm:^4.7.1":
-  version: 4.12.0
-  resolution: "react-icons@npm:4.12.0"
+"react-icons@npm:^5.7.0":
+  version: 5.7.0
+  resolution: "react-icons@npm:5.7.0"
   peerDependencies:
     react: "*"
-  checksum: 10c0/2170f43031ee7365539f72d4075cbe6c7fbf9a66d6cf4494aa9393b194272da0564f5b19d1b24dbfc567c0ac89f5fe5b8974d92dd83f61e252388dde6a226fb8
+  checksum: 10c0/cc5ae92e61ef9d8fc83cb3f3ac2710deab9174c5831bdaf2a94b099acfc91074a60d4b3adfd3165dcb9b21799ca6c760b3f4f6596d75198c1ed2ea44240818c8
   languageName: node
   linkType: hard
 
@@ -1845,41 +2678,6 @@ __metadata:
   peerDependencies:
     react: "*"
   checksum: 10c0/895b9bfe0d41467b375d271acf18a036dec1711b45990ba5afd770678fab068c9d8651b92c6c50f48f8d11664a0b4651a9e051450ae33b68f2876f9dc684a3be
-  languageName: node
-  linkType: hard
-
-"react-remove-scroll-bar@npm:^2.3.7":
-  version: 2.3.8
-  resolution: "react-remove-scroll-bar@npm:2.3.8"
-  dependencies:
-    react-style-singleton: "npm:^2.2.2"
-    tslib: "npm:^2.0.0"
-  peerDependencies:
-    "@types/react": "*"
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/9a0675c66cbb52c325bdbfaed80987a829c4504cefd8ff2dd3b6b3afc9a1500b8ec57b212e92c1fb654396d07bbe18830a8146fe77677d2a29ce40b5e1f78654
-  languageName: node
-  linkType: hard
-
-"react-remove-scroll@npm:^2.5.7":
-  version: 2.7.2
-  resolution: "react-remove-scroll@npm:2.7.2"
-  dependencies:
-    react-remove-scroll-bar: "npm:^2.3.7"
-    react-style-singleton: "npm:^2.2.3"
-    tslib: "npm:^2.1.0"
-    use-callback-ref: "npm:^1.3.3"
-    use-sidecar: "npm:^1.1.3"
-  peerDependencies:
-    "@types/react": "*"
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/b5f3315bead75e72853f492c0b51ba8fb4fa09a4534d7fc42d6fcd59ca3e047cf213279ffc1e35b337e314ef5a04cb2b12544c85e0078802271731c27c09e5aa
   languageName: node
   linkType: hard
 
@@ -1914,55 +2712,32 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-snowfall@npm:^1.2.1":
-  version: 1.2.1
-  resolution: "react-snowfall@npm:1.2.1"
+"react-snowfall@npm:^2.4.0":
+  version: 2.4.0
+  resolution: "react-snowfall@npm:2.4.0"
   dependencies:
-    react-fast-compare: "npm:^3.2.0"
+    react-fast-compare: "npm:^3.2.2"
   peerDependencies:
-    react: ^16.8 || 17.x || 18.x
-    react-dom: ^16.8 || 17.x || 18.x
-  checksum: 10c0/f772d45cc1e5ef4bb7ecafb3b5e9d55f8ab94a1650c5f5df7d35ea7539118114813823158afccf63c8f976fe4a972d45462fd47caa6490cd97424297eb071f0e
+    react: ^16.8 || 17.x || 18.x || 19.x
+    react-dom: ^16.8 || 17.x || 18.x || 19.x
+  checksum: 10c0/11fa0b250ce8cab4026b933123f1212a0874124d810bdfd881a30f1c28b1b4daaf6f0c1d05e26e26ce9d19fedbc0ef7869a5313177523b210fb2efe39c4f88c6
   languageName: node
   linkType: hard
 
-"react-spotify-embed@npm:^2.0.3":
-  version: 2.1.0
-  resolution: "react-spotify-embed@npm:2.1.0"
+"react-spotify-embed@npm:^3.0.1":
+  version: 3.0.1
+  resolution: "react-spotify-embed@npm:3.0.1"
   peerDependencies:
     react: ^18 || ^19
     react-dom: ^18 || ^19
-  peerDependenciesMeta:
-    react:
-      optional: false
-    react-dom:
-      optional: false
-  checksum: 10c0/69f8a5a9eff0bf1d8e33ffa9fe07986dbeac69a84b2646040e69c4766dc5e848869ce1aa283cdcc2275dbb142d4fcec384615118d93f2bee5082a0d7ee839c98
+  checksum: 10c0/9f878ce3c54f185885116a7f8652abb9ab649c9ee7bb1b390217aba583ebf44c8da3d8d1be4c08b36e82deda97f1a3aba391ef4560bab288d2c999d485f1a43d
   languageName: node
   linkType: hard
 
-"react-style-singleton@npm:^2.2.2, react-style-singleton@npm:^2.2.3":
-  version: 2.2.3
-  resolution: "react-style-singleton@npm:2.2.3"
-  dependencies:
-    get-nonce: "npm:^1.0.0"
-    tslib: "npm:^2.0.0"
-  peerDependencies:
-    "@types/react": "*"
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/841938ff16d16a6b76895f4cb2e1fea957e5fe3b30febbf03a54892dae1c9153f2383e231dea0b3ba41192ad2f2849448fa859caccd288943bce32639e971bee
-  languageName: node
-  linkType: hard
-
-"react@npm:^18.2.0":
-  version: 18.3.1
-  resolution: "react@npm:18.3.1"
-  dependencies:
-    loose-envify: "npm:^1.1.0"
-  checksum: 10c0/283e8c5efcf37802c9d1ce767f302dd569dd97a70d9bb8c7be79a789b9902451e0d16334b05d73299b20f048cbc3c7d288bbbde10b701fa194e2089c237dbea3
+"react@npm:^19.3.1":
+  version: 19.3.1
+  resolution: "react@npm:19.3.1"
+  checksum: 10c0/f0ed036d1223562c09c8347858ca712733ea6e27a30db709ee9c3f3f176d3e9e767afce735d59956addf3d030102e256bba82dea635fc1bdb0e01107e98fef10
   languageName: node
   linkType: hard
 
@@ -2069,12 +2844,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"scheduler@npm:^0.23.2":
-  version: 0.23.2
-  resolution: "scheduler@npm:0.23.2"
-  dependencies:
-    loose-envify: "npm:^1.1.0"
-  checksum: 10c0/26383305e249651d4c58e6705d5f8425f153211aef95f15161c151f7b8de885f24751b377e4a0b3dd42cce09aad3f87a61dab7636859c0d89b7daf1a1e2a5c78
+"scheduler@npm:^0.28.0":
+  version: 0.28.0
+  resolution: "scheduler@npm:0.28.0"
+  checksum: 10c0/783c8e5ce89d41273a02ed6dc0e3d24bd60e05c9e8f7e3adfc6c82e7c69935500d90e343f1ee26d592fc7504e8a2532573c6368def3e93bfe812391fa53efaf4
   languageName: node
   linkType: hard
 
@@ -2099,37 +2872,37 @@ __metadata:
   resolution: "sing-along-frontend@workspace:."
   dependencies:
     "@chakra-ui/icons": "npm:^2.0.13"
-    "@chakra-ui/react": "npm:^2.7.*"
+    "@chakra-ui/react": "npm:^3.38.*"
     "@dnd-kit/core": "npm:^6.3.1"
     "@dnd-kit/sortable": "npm:^10.0.0"
     "@dnd-kit/utilities": "npm:^3.2.2"
     "@emotion/react": "npm:^11.10.5"
     "@emotion/styled": "npm:^11.10.5"
     "@tombatossals/chords-db": "npm:^0.5.1"
-    "@types/node": "npm:^24.0.0"
-    "@types/react": "npm:^18.0.25"
-    "@types/react-dom": "npm:^18.0.9"
+    "@types/node": "npm:^26.6.11"
+    "@types/react": "npm:^19.3.3"
+    "@types/react-dom": "npm:^19.3.0"
     "@vitejs/plugin-react": "npm:^6.3.1"
     axios: "npm:^1.22.0"
     dayjs: "npm:^1.11.8"
-    framer-motion: "npm:^7.6.15"
-    prettier: "npm:2.8.1"
-    react: "npm:^18.2.0"
+    framer-motion: "npm:^15.0.1"
+    prettier: "npm:3.10.2"
+    react: "npm:^19.3.1"
     react-async-hook: "npm:^4.0.0"
     react-countdown: "npm:^2.3.5"
-    react-dom: "npm:^18.2.0"
-    react-icons: "npm:^4.7.1"
+    react-dom: "npm:^19.3.1"
+    react-icons: "npm:^5.7.0"
     react-qr-code: "npm:^2.0.8"
     react-router-dom: "npm:^7.18.7"
-    react-snowfall: "npm:^1.2.1"
-    react-spotify-embed: "npm:^2.0.3"
+    react-snowfall: "npm:^2.4.0"
+    react-spotify-embed: "npm:^3.0.1"
     reconnecting-websocket: "npm:^4.4.0"
     typescript: "npm:^5.9.3"
-    usehooks-ts: "npm:^2.9.1"
+    usehooks-ts: "npm:^3.1.1"
     vexchords: "npm:^1.2.0"
     vite: "npm:^8.4.1"
     vitest: "npm:^5.1.2"
-    web-vitals: "npm:^2.1.4"
+    web-vitals: "npm:^6.2.3"
   languageName: unknown
   linkType: soft
 
@@ -2199,21 +2972,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"toggle-selection@npm:^1.0.6":
-  version: 1.0.6
-  resolution: "toggle-selection@npm:1.0.6"
-  checksum: 10c0/f2cf1f2c70f374fd87b0cdc8007453ba9e981c4305a8bf4eac10a30e62ecdfd28bca7d18f8f15b15a506bf8a7bfb20dbe3539f0fcf2a2c8396c1a78d53e1f179
-  languageName: node
-  linkType: hard
-
-"tslib@npm:2.4.0":
-  version: 2.4.0
-  resolution: "tslib@npm:2.4.0"
-  checksum: 10c0/eb19bda3ae545b03caea6a244b34593468e23d53b26bf8649fbc20fce43e9b21a71127fd6d2b9662c0fe48ee6ff668ead48fd00d3b88b2b716b1c12edae25b5d
-  languageName: node
-  linkType: hard
-
-"tslib@npm:^2.0.0, tslib@npm:^2.0.3, tslib@npm:^2.1.0, tslib@npm:^2.3.1":
+"tslib@npm:^2.0.0":
   version: 2.9.1
   resolution: "tslib@npm:2.9.1"
   checksum: 10c0/8ff46e7a4d19fa62c23483c89cf5ccc3906e742ef6e6d60bd3826b686143b300b4f6f04161cc1cf31a6b11fe70e1058ae4d4e4a108b5c68326d469684736a83c
@@ -2240,10 +2999,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici-types@npm:>=7.24.0 <7.24.7":
-  version: 7.24.6
-  resolution: "undici-types@npm:7.24.6"
-  checksum: 10c0/d9cd8befb643ac904615c280a095ba4240531f6bb4a5e75a22a7483630ca8d3f1016d2ab6ace6ceda1f63b3a2db2fe037fafe121d6917a0187573aa548ff78ca
+"undici-types@npm:~8.9.0":
+  version: 8.9.0
+  resolution: "undici-types@npm:8.9.0"
+  checksum: 10c0/51c712c20c087368f62c6fc0f2bc49fa76bfe5dec28ff01584bb677ff29b0622569783c02d43e151143808c48c0503f804093bd2c491b10f2a830138034cb451
   languageName: node
   linkType: hard
 
@@ -2254,45 +3013,21 @@ __metadata:
   languageName: node
   linkType: hard
 
-"use-callback-ref@npm:^1.3.3":
-  version: 1.3.3
-  resolution: "use-callback-ref@npm:1.3.3"
-  dependencies:
-    tslib: "npm:^2.0.0"
-  peerDependencies:
-    "@types/react": "*"
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/f887488c6e6075cdad4962979da1714b217bcb1ee009a9e57ce9a844bcfc4c3a99e93983dfc2e5af9e0913824d24e730090ff255e902c516dcb58d2d3837e01c
+"uqr@npm:0.1.3":
+  version: 0.1.3
+  resolution: "uqr@npm:0.1.3"
+  checksum: 10c0/7e0ef173b736fb5c93179659b4fe0720c803d45fa8628aaf2715a399b33a15a3d26d9001e05e026421d544a814e971cf0fa66b481edb649d256e7a17d79777c0
   languageName: node
   linkType: hard
 
-"use-sidecar@npm:^1.1.3":
-  version: 1.1.3
-  resolution: "use-sidecar@npm:1.1.3"
-  dependencies:
-    detect-node-es: "npm:^1.1.0"
-    tslib: "npm:^2.0.0"
-  peerDependencies:
-    "@types/react": "*"
-    react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 10c0/161599bf921cfaa41c85d2b01c871975ee99260f3e874c2d41c05890d41170297bdcf314bc5185e7a700de2034ac5b888e3efc8e9f35724f4918f53538d717c9
-  languageName: node
-  linkType: hard
-
-"usehooks-ts@npm:^2.9.1":
-  version: 2.16.0
-  resolution: "usehooks-ts@npm:2.16.0"
+"usehooks-ts@npm:^3.1.1":
+  version: 3.1.1
+  resolution: "usehooks-ts@npm:3.1.1"
   dependencies:
     lodash.debounce: "npm:^4.0.8"
   peerDependencies:
-    react: ^16.8.0  || ^17 || ^18
-  checksum: 10c0/0b7babf09b587cf7af71644dd603ee2efd820ec173c414af1c2afc2c61decc357738b093cabb6a881ac97d8a4e614723ee20096bddd459779f3a0786f4e6b2bf
+    react: ^16.8.0  || ^17 || ^18 || ^19 || ^19.0.0-rc
+  checksum: 10c0/8bbebf52b063f2e705eb27364f08ec2eff987b9e8d28d82a28248652dd89ef53cb514e1f2ee1cbc6ac6e083a8dce86310301c3e92a99902b98c32a26381202d7
   languageName: node
   linkType: hard
 
@@ -2426,10 +3161,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"web-vitals@npm:^2.1.4":
-  version: 2.1.4
-  resolution: "web-vitals@npm:2.1.4"
-  checksum: 10c0/c71ab674936c6b4d51679e037e3819c24bdad9f30410fe8a84fd8218d29d9bacf15ae9fd570d361f3e9621aa8454f61277f66ac1a5c19b50facf3220a37a73eb
+"web-vitals@npm:^6.2.3":
+  version: 6.2.3
+  resolution: "web-vitals@npm:6.2.3"
+  checksum: 10c0/d7db74ab8503f069db0f697b1b1318670062616a1b46464abde98dc599ffbf71c0080f39bfe739ed122da12f6980fe882d471e86a78fedad61a4bfa1abffa32c
   languageName: node
   linkType: hard
 
