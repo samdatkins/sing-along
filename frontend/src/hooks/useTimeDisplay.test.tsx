@@ -14,7 +14,7 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("remembers the countdown-only and fully hidden layouts", () => {
+it("remembers hiding and restoring session totals", () => {
   const storage = new Map<string, string>();
   vi.stubGlobal("localStorage", {
     getItem: storage.get.bind(storage),
@@ -23,14 +23,14 @@ it("remembers the countdown-only and fully hidden layouts", () => {
   act(() => {
     root = create(<Host />);
   });
-  expect(display.visible).toEqual(["clock", "totals", "countdown"]);
-  for (const selection of [["countdown"], []]) {
-    act(() => display.update(selection));
+  expect(display.showTotals).toBe(true);
+  for (const visible of [false, true]) {
+    act(() => display.toggleTotals());
     act(() => root.unmount());
     act(() => {
       root = create(<Host />);
     });
-    expect(display.visible).toEqual(selection);
+    expect(display.showTotals).toBe(visible);
   }
 });
 
@@ -39,6 +39,6 @@ it("allows changes even when browser storage is unavailable", () => {
   act(() => {
     root = create(<Host />);
   });
-  act(() => display.update(["clock"]));
-  expect(display.visible).toEqual(["clock"]);
+  act(() => display.toggleTotals());
+  expect(display.showTotals).toBe(false);
 });

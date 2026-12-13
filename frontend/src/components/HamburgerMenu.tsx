@@ -8,8 +8,6 @@ import {
   MenuButton,
   MenuItem,
   MenuList,
-  MenuItemOption,
-  MenuOptionGroup,
   useColorMode,
   useDisclosure,
 } from "@chakra-ui/react";
@@ -45,7 +43,6 @@ import {
   deleteSongbookSong,
   setSongEntryFlagged,
 } from "../services/songs";
-import { timeLabels, type useTimeDisplay } from "../hooks/useTimeDisplay";
 import JumpSearch from "./JumpSearch";
 
 import {
@@ -63,7 +60,6 @@ const PLAIN_ARROW_INITIAL_HOLD_MS = 3000;
 const PLAIN_ARROW_REPEAT_MS = 1000;
 
 interface HamburgerMenuProps {
-  timeDisplay?: ReturnType<typeof useTimeDisplay>;
   isMobileDevice: boolean;
   timerControls: {
     playPauseToggle: () => void;
@@ -90,7 +86,6 @@ interface HamburgerMenuProps {
 }
 export default function HamburgerMenu({
   isMobileDevice,
-  timeDisplay,
   timerControls,
   isLive,
   asyncSongbook,
@@ -398,14 +393,14 @@ export default function HamburgerMenu({
           asyncSongbook={asyncSongbook}
         />
       )}
-      <Menu strategy="fixed">
+      <Menu>
         <MenuButton
           as={IconButton}
           aria-label="Options"
           icon={<HamburgerIcon />}
           variant="outline"
         />
-        <MenuList maxH="calc(100vh - 7rem)" overflowY="auto">
+        <MenuList>
           {isSongbookOwner && !isMobileDevice && (
             <Flex direction="column">
               <Flex justifyContent="space-between" mx="1rem" my=".5rem">
@@ -464,27 +459,6 @@ export default function HamburgerMenu({
                 </Button>
               </Flex>
             </Flex>
-          )}
-          {timeDisplay && (
-            <MenuOptionGroup
-              title="Show during playback"
-              type="checkbox"
-              value={timeDisplay.visible}
-              onChange={timeDisplay.update}
-            >
-              {Object.entries(timeLabels).map(([value, label]) => (
-                <MenuItemOption
-                  key={value}
-                  value={value}
-                  closeOnSelect={false}
-                  onKeyDown={(event) => {
-                    if (event.code === "Space") event.stopPropagation();
-                  }}
-                >
-                  {label}
-                </MenuItemOption>
-              ))}
-            </MenuOptionGroup>
           )}
           <RouterLink to="../live/">
             <MenuItem icon={<Icon as={FaHome} />}>Home</MenuItem>

@@ -30,7 +30,6 @@ import { UseAsyncReturn } from "react-async-hook";
 import { FaFastBackward, FaFastForward } from "react-icons/fa";
 import { Link as RouterLink, useOutlet } from "react-router-dom";
 import { countTabColumns } from "../helpers/tab";
-import { useTimeDisplay } from "../hooks/useTimeDisplay";
 import type { usePlayback } from "../hooks/usePlayback";
 import ColumnMap from "./ColumnMap";
 import HamburgerMenu from "./HamburgerMenu";
@@ -80,7 +79,6 @@ export default function NavBar({
   const addSongModalOutlet = useOutlet();
   const [shouldAnimateHeart, setShouldAnimateHeart] = useState(false);
 
-  const timeDisplay = useTimeDisplay();
   const currentSongbook = asyncSongbook.result?.data;
   const isHost = !isMobileDevice && currentSongbook?.is_songbook_owner && !currentSongbook.is_noodle_mode;
   const progress = currentSongbook && (
@@ -167,7 +165,6 @@ export default function NavBar({
       >
         <Flex paddingRight="1rem" gap="0.5rem" alignItems="center">
           <HamburgerMenu
-            timeDisplay={isHost ? timeDisplay : undefined}
             isMobileDevice={isMobileDevice}
             timerControls={timerControls}
             isLive={!!timerControls.clock?.deadline}
@@ -373,27 +370,23 @@ export default function NavBar({
         width={!isMobileDevice ? "33%" : "10%"}
         justifyContent="space-between"
       >
-        <Flex>
-          {isHost && (
-            <SessionTime
-              showClock={timeDisplay.visible.includes("clock")}
-              clock={timeDisplay.visible.includes("totals") ? timerControls.clock : null}
-            />
+        <Flex flex="1" alignItems="center" justifyContent="flex-end">
+          {isHost && timerControls.clock && (
+            <SessionTime clock={timerControls.clock} />
           )}
         </Flex>
-        <Flex justifyContent="center">
-          {isHost && (timerControls.clock ? (
-            timeDisplay.visible.includes("countdown") && (
+        <Flex justifyContent="center" minW="4rem" mr="3">
+          {isHost &&
+            (timerControls.clock ? (
               <Timer clock={timerControls.clock} />
-            )
-          ) : (
-            <Button
-              isDisabled={!currentSongbook.current_song_entry}
-              onClick={timerControls.start}
-            >
-              Start
-            </Button>
-          ))}
+            ) : (
+              <Button
+                isDisabled={!currentSongbook.current_song_entry}
+                onClick={timerControls.start}
+              >
+                Start
+              </Button>
+            ))}
         </Flex>
         {isHost ? (
           currentSongbook?.session_key && (
