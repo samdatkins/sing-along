@@ -248,9 +248,14 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
         />
       )}
       <SongbookContext.Provider value={asyncSongbook?.result?.data}>
-        <Flex padding="1rem" paddingTop=".5rem" flexDir="column" height="100%">
+        <Flex
+          padding="1rem"
+          paddingTop=".5rem"
+          flexDir="column"
+          height="100%"
+          maxH={reveal ? "100dvh" : undefined}
+        >
           <NavBar
-            revealing={!!reveal}
             playback={playback}
             isMobileDevice={isMobileDevice}
             asyncSongbook={asyncSongbook}

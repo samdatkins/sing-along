@@ -16,8 +16,9 @@ export function Requester({
       justify="center"
       bg={featured ? background : undefined}
       maxW="100%"
+      flexShrink={0}
       borderRadius="xl"
-      px={featured ? 5 : 0}
+      px={featured ? [8, 8, 5] : 0}
       py={featured ? 3 : 0}
       gap={featured ? 4 : 2}
       textAlign="center"
@@ -32,7 +33,8 @@ export function Requester({
         fontSize={featured ? ["lg", "lg", "3xl"] : "sm"}
         overflowWrap="anywhere"
       >
-        Requested by <b>{nameOf(user)}</b>
+        {featured ? "Next song requested by" : "Requested by"}{" "}
+        <b>{nameOf(user)}</b>
       </Text>
     </Flex>
   );

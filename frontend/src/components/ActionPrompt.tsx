@@ -1,18 +1,15 @@
 import { Flex, Text, useColorModeValue } from "@chakra-ui/react";
 import { keyframes } from "@emotion/react";
 
-import { Requester } from "./Requester";
-import type { Countdown } from "../hooks/useRequesterCountdown";
-
 interface FullScreenPromptProps {
-  countdown?: Countdown;
   animate: boolean;
+  preparation?: boolean;
   text: string;
 }
 
 export default function FullScreenPrompt({
-  countdown,
   animate,
+  preparation = false,
   text,
 }: FullScreenPromptProps) {
   const animationKeyframes = keyframes`
@@ -23,21 +20,20 @@ export default function FullScreenPrompt({
   return (
     <Flex
       position="absolute"
-      top={["8rem", "8rem", "7rem"]}
+      top={preparation ? ["8rem", "8rem", "7rem"] : ["10rem", "10rem", "7rem"]}
       left="0"
       right="0"
       direction="column"
       align="center"
       pointerEvents="none"
-      zIndex={1}
-      gap={4}
+      opacity={preparation ? 1 : 0.6}
       px={3}
     >
       <Text
         textAlign="center"
         animation={animate ? `${animationKeyframes} 1.6s ease-in` : ""}
         fontSize={
-          animate || countdown
+          !preparation
             ? `min(24rem, 40vh, ${125 / Math.max(5, text.length)}vw)`
             : "24rem"
         }
@@ -47,7 +43,6 @@ export default function FullScreenPrompt({
       >
         {text}
       </Text>
-      {countdown && <Requester user={countdown.requester} featured />}
     </Flex>
   );
 }
