@@ -1,4 +1,4 @@
-import { Requester } from "./Requester";
+import { RequesterAvatar } from "./Requester";
 import {
   AddIcon,
   Icon,
@@ -83,6 +83,10 @@ export default function NavBar({
 
   const { showTotals, toggleTotals } = useTimeDisplay();
   const currentSongbook = asyncSongbook.result?.data;
+  const compactHeader =
+    isMobileDevice &&
+    !isPreviewing &&
+    !!currentSongbook?.current_song_entry?.requester;
   const isHost =
     !isMobileDevice &&
     currentSongbook?.is_songbook_owner &&
@@ -173,7 +177,13 @@ export default function NavBar({
         justifyContent="space-between"
         width={!isMobileDevice ? "33%" : "12%"}
       >
-        <Flex paddingRight="1rem" gap="0.5rem" alignItems="center">
+        <Flex
+          direction={compactHeader ? "column" : "row"}
+          paddingRight={compactHeader ? 0 : "1rem"}
+          gap="0.5rem"
+          alignItems="center"
+          justify="center"
+        >
           <HamburgerMenu
             onToggleTotals={isHost ? toggleTotals : undefined}
             isMobileDevice={isMobileDevice}
@@ -261,7 +271,7 @@ export default function NavBar({
               <Text
                 as="h2"
                 display="inline-block"
-                fontSize="2xl"
+                fontSize={compactHeader ? "xl" : "2xl"}
                 align="center"
               >
                 <HStack spacing="8px" justifyContent="center">
@@ -269,6 +279,13 @@ export default function NavBar({
                     currentSongbook?.current_song_entry?.is_flagged && (
                       <WarningTwoIcon />
                     )}{" "}
+                  {!isPreviewing &&
+                    currentSongbook.current_song_entry?.requester && (
+                      <RequesterAvatar
+                        key={currentSongbook.current_song_entry.id}
+                        user={currentSongbook.current_song_entry.requester}
+                      />
+                    )}
                   <Link
                     fontWeight="bold"
                     target="_blank"
@@ -319,12 +336,6 @@ export default function NavBar({
                     )}
                 </HStack>
               </Text>
-              {!isPreviewing &&
-                currentSongbook.current_song_entry?.requester && (
-                  <Requester
-                    user={currentSongbook.current_song_entry.requester}
-                  />
-                )}
               <Flex direction="row" justifyContent="center" alignItems="center">
                 {asyncSongbook?.result?.data?.is_noodle_mode && (
                   <Button

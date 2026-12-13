@@ -4,7 +4,7 @@ import { UseAsyncReturn } from "react-async-hook";
 import { ApplicationState, Songbook, User } from "../models";
 
 import type { Countdown } from "../hooks/useRequesterCountdown";
-import { Requester } from "./Requester";
+import { NextRequester } from "./Requester";
 import ActionPrompt from "./ActionPrompt";
 import TabDisplay, { useBumpAnimation } from "./TabDisplay";
 
@@ -72,7 +72,7 @@ function TabContainer({
           />
         )}
       </Box>
-      {countdown && <Requester user={countdown.requester} featured />}
+      {countdown && <NextRequester user={countdown.requester} />}
     </>
   );
 }
