@@ -32,7 +32,6 @@ import { MdOutlineMenuOpen } from "react-icons/md";
 import QRCode from "react-qr-code";
 import { Link as RouterLink, useNavigate, useParams } from "react-router-dom";
 import {
-  ApplicationState,
   FONT_SCALE_INCREMENT,
   MAX_FONT_ONE_COLUMN,
   MAX_FONT_SCALE,
@@ -67,19 +66,16 @@ interface HamburgerMenuProps {
     refresh: () => void;
   };
   isLive: boolean;
-  setIsLive: React.Dispatch<React.SetStateAction<boolean>>;
   addSongModalOutlet: React.ReactElement<
     any,
     string | React.JSXElementConstructor<any>
   > | null;
   asyncSongbook: UseAsyncReturn<AxiosResponse<Songbook, any>, never[]>;
-  resetAppState: () => void;
   firstColDispIndex: number;
   setFirstColDispIndex: React.Dispatch<React.SetStateAction<number>>;
   totalColumns: number;
   columnsToDisplay: number;
   asyncUser: UseAsyncReturn<false | AxiosResponse<User, any>, never[]>;
-  applicationState: ApplicationState;
   setFontScale: React.Dispatch<React.SetStateAction<number>>;
   fontScale: number;
   navigatePreview: (delta: number) => void;
@@ -93,14 +89,11 @@ export default function HamburgerMenu({
   timerControls,
   isLive,
   asyncSongbook,
-  resetAppState,
   addSongModalOutlet,
-  setIsLive,
   firstColDispIndex,
   setFirstColDispIndex,
   totalColumns,
   columnsToDisplay,
-  applicationState,
   setFontScale,
   fontScale,
   asyncUser,
@@ -194,15 +187,10 @@ export default function HamburgerMenu({
       return;
     }
 
-    setIsLive(false);
-    asyncSongbook.reset();
     await deleteSongbookSong(
       asyncSongbook?.result?.data?.current_song_entry?.id
     );
     asyncSongbook.execute();
-
-    resetAppState();
-    timerControls.refresh();
   };
   // handle what happens on key press
   const handleKeyPress = async (event: KeyboardEvent) => {
@@ -328,9 +316,7 @@ export default function HamburgerMenu({
         }
       }
     } else if (event.code === "KeyR") {
-      if (applicationState === ApplicationState.ShowSong) {
-        timerControls.refresh();
-      }
+      timerControls.refresh();
     } else if (event.code === "KeyF") {
       alert(`This cancels the tab view truncation AND pauses the timer.`);
     } else if (event.key === "?") {
@@ -444,8 +430,9 @@ export default function HamburgerMenu({
               <Flex justifyContent="space-between" mx="1rem" my=".5rem">
                 <Button
                   colorScheme="gray"
+                  aria-label="Restart current song timer"
                   onClick={() => {
-                    resetAppState();
+                    setFirstColDispIndex(0);
                     timerControls.refresh();
                   }}
                 >

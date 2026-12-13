@@ -1,11 +1,13 @@
+import logging
 import random
 import secrets
 import string
 
 from django.contrib.auth import get_user_model
 from django.contrib.postgres.indexes import GinIndex
-from django.db import IntegrityError, models
+from django.db import IntegrityError, models, transaction
 from django.db.models import Q
+from django.utils import timezone
 from safedelete.config import SOFT_DELETE_CASCADE
 from safedelete.models import SafeDeleteModel
 
@@ -36,6 +38,8 @@ class Songbook(SafeDeleteModel, CreatedUpdated):
     session_key = models.CharField(
         max_length=4, null=False, blank=True, default=_generate_session_key
     )
+    playback_version = models.PositiveBigIntegerField(default=0)
+    last_advance_automatic = models.BooleanField(default=False)
     current_song_position = models.PositiveIntegerField(
         null=False, blank=True, default=1
     )
@@ -86,6 +90,23 @@ class Songbook(SafeDeleteModel, CreatedUpdated):
     def get_current_song_entry(self, position_override=None):
         effective = position_override if position_override is not None else self.current_song_position
         return self._resolve_entry_at_position(effective)
+
+    def record_navigation(self, previous, target, source):
+        """Called under the songbook row lock, before saving the songbook."""
+        self.current_song_position = target.position if target else 1
+        self.playback_version += 1
+        self.last_advance_automatic = source == "timer"
+        self.last_nav_action_taken_at = timezone.now()
+        transaction.on_commit(
+            lambda: logging.getLogger("api.playback").info(
+                "book=%s version=%s source=%s from=%s to=%s",
+                self.pk,
+                self.playback_version,
+                source,
+                previous.pk if previous else None,
+                target.pk if target else None,
+            )
+        )
 
     def get_next_song_entry(self, position_override=None):
         current = self.get_current_song_entry(position_override=position_override)

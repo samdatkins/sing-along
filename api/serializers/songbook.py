@@ -5,6 +5,11 @@ from api.serializers.membership import MembershipSerializer
 from api.serializers.song_entry import SongEntrySerializer
 
 
+class AdvanceSerializer(serializers.Serializer):
+    expected_song_entry_id = serializers.IntegerField(min_value=1)
+    playback_version = serializers.IntegerField(min_value=0)
+
+
 class SongbookSerializer(serializers.ModelSerializer):
     total_songs = serializers.SerializerMethodField()
     current_song_position = serializers.SerializerMethodField()
@@ -24,6 +29,8 @@ class SongbookSerializer(serializers.ModelSerializer):
             "total_songs",
             "current_song_position",
             "current_song_entry",
+            "playback_version",
+            "last_advance_automatic",
             "id",
             "is_songbook_owner",
             "is_current_song_liked",

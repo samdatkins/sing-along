@@ -1,9 +1,8 @@
-import datetime
+import logging
 
 from django.contrib.auth import get_user_model
 from django.db import transaction
-from django.db.models import Count, Max, Prefetch, Q
-from django.utils import timezone
+from django.db.models import Count, Prefetch, Q
 from rest_framework import mixins, permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
@@ -11,6 +10,7 @@ from rest_framework.response import Response
 from api.broadcast import broadcast_songbook_update
 from api.models import Membership, Song, Songbook, SongbookUserPosition, SongEntry, SongMemo
 from api.serializers.songbook import (
+    AdvanceSerializer,
     SongbookDetailSerializer,
     SongbookListSerializer,
     SongbookSerializer,
@@ -79,6 +79,17 @@ class SongbookViewSet(
 
         queryset = self.queryset.filter(members__id=self.request.user.id)
 
+        # Lock before prefetching entries so concurrent requests see the
+        # committed playback version and matching song order.
+        if self.action in (
+            "update",
+            "partial_update",
+            "next_song",
+            "previous_song",
+            "reorder",
+        ):
+            queryset = queryset.select_for_update(of=("self",))
+
         if self.action == "songbook_details":
             return queryset.prefetch_related(
                 Prefetch(
@@ -140,6 +151,10 @@ class SongbookViewSet(
         )
         return pos
 
+    @transaction.atomic
+    def update(self, request, *args, **kwargs):
+        return super().update(request, *args, **kwargs)
+
     def perform_update(self, serializer):
         instance = serializer.instance
         if instance.is_noodle_mode:
@@ -150,30 +165,52 @@ class SongbookViewSet(
                     user=self.request.user,
                     defaults={"current_song_position": song_pos},
                 )
+        elif "current_song_position" in serializer.validated_data:
+            position = serializer.validated_data.pop("current_song_position")
+            instance.record_navigation(
+                instance.get_current_song_entry(),
+                instance.get_current_song_entry(position_override=position),
+                "manual",
+            )
         serializer.save()
-        broadcast_songbook_update(instance.session_key)
+        transaction.on_commit(lambda: broadcast_songbook_update(instance.session_key))
 
     @action(methods=["patch"], detail=True, url_path="next-song", url_name="next-song")
+    @transaction.atomic
     def next_song(self, request, session_key=None):
         instance = self.get_object()
         user_pos = self._get_or_create_user_position(instance, request.user)
         pos_override = user_pos.current_song_position if user_pos else None
 
+        if not user_pos:
+            guard = AdvanceSerializer(data=request.data)
+            guard.is_valid(raise_exception=True)
+            current = instance.get_current_song_entry()
+            if (
+                not current
+                or current.pk != guard.validated_data["expected_song_entry_id"]
+                or instance.playback_version != guard.validated_data["playback_version"]
+            ):
+                logging.getLogger("api.playback").info(
+                    "book=%s stale timer version=%s current=%s",
+                    instance.pk,
+                    guard.validated_data["playback_version"],
+                    instance.playback_version,
+                )
+                return Response({"reason": "stale"}, status=status.HTTP_409_CONFLICT)
+
         next_song_entry = instance.get_next_song_entry(position_override=pos_override)
         if next_song_entry is None:
-            return Response(status=status.HTTP_409_CONFLICT)
+            return Response({"reason": "end"}, status=status.HTTP_409_CONFLICT)
 
         if user_pos:
             user_pos.current_song_position = next_song_entry.position
             user_pos.save(update_fields=["current_song_position", "updated_at"])
         else:
-            instance.current_song_position = next_song_entry.position
-            instance.last_nav_action_taken_at = datetime.datetime.now(
-                tz=timezone.get_current_timezone()
-            )
+            instance.record_navigation(current, next_song_entry, "timer")
             instance.save()
 
-        broadcast_songbook_update(instance.session_key)
+        transaction.on_commit(lambda: broadcast_songbook_update(instance.session_key))
         return Response(status=status.HTTP_200_OK)
 
     @action(
@@ -182,6 +219,7 @@ class SongbookViewSet(
         url_path="previous-song",
         url_name="previous-song",
     )
+    @transaction.atomic
     def previous_song(self, request, session_key=None):
         instance = self.get_object()
         user_pos = self._get_or_create_user_position(instance, request.user)
@@ -197,33 +235,36 @@ class SongbookViewSet(
             user_pos.current_song_position = previous_song_entry.position
             user_pos.save(update_fields=["current_song_position", "updated_at"])
         else:
-            instance.current_song_position = previous_song_entry.position
-            instance.last_nav_action_taken_at = datetime.datetime.now(
-                tz=timezone.get_current_timezone()
+            instance.record_navigation(
+                instance.get_current_song_entry(), previous_song_entry, "previous"
             )
             instance.save()
 
-        broadcast_songbook_update(instance.session_key)
+        transaction.on_commit(lambda: broadcast_songbook_update(instance.session_key))
         return Response(status=status.HTTP_200_OK)
 
     @action(methods=["post"], detail=True, url_path="reorder", url_name="reorder")
+    @transaction.atomic
     def reorder(self, request, session_key=None):
         instance = self.get_object()
         entry_ids = request.data.get("entry_ids", [])
 
         entries = {e.id: e for e in instance.song_entries.all()}
-        if set(entry_ids) != set(entries.keys()):
+        if len(entry_ids) != len(entries) or set(entry_ids) != set(entries):
             return Response(
                 {"detail": "entry_ids must contain exactly the songbook's entry IDs."},
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        with transaction.atomic():
-            for new_position, entry_id in enumerate(entry_ids, start=1):
-                entries[entry_id].position = new_position
-            SongEntry.objects.bulk_update(entries.values(), ["position"])
+        current = instance.get_current_song_entry()
+        for new_position, entry_id in enumerate(entry_ids, start=1):
+            entries[entry_id].position = new_position
+        SongEntry.objects.bulk_update(entries.values(), ["position"])
+        if current and not instance.is_noodle_mode:
+            instance.record_navigation(current, entries[current.pk], "reorder")
+            instance.save()
 
-        broadcast_songbook_update(instance.session_key)
+        transaction.on_commit(lambda: broadcast_songbook_update(instance.session_key))
         return Response(status=status.HTTP_200_OK)
 
     @action(

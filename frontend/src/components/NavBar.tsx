@@ -11,17 +11,13 @@ import {
   Portal,
   Skeleton,
   Text,
-  useBoolean,
   useDisclosure,
-  useMediaQuery,
   usePrevious,
 } from "@chakra-ui/react";
 import { keyframes } from "@emotion/react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BsSuitHeartFill } from "react-icons/bs";
 import {
-  AppStateToTimerMap,
-  ApplicationState,
   LINES_PER_COLUMN,
   SongCatalogEntry,
   Songbook,
@@ -33,7 +29,7 @@ import { UseAsyncReturn } from "react-async-hook";
 import { FaFastBackward, FaFastForward } from "react-icons/fa";
 import { Link as RouterLink, useOutlet } from "react-router-dom";
 import { countTabColumns } from "../helpers/tab";
-import { nextSongbookSong } from "../services/songs";
+import type { usePlayback } from "../hooks/usePlayback";
 import ColumnMap from "./ColumnMap";
 import HamburgerMenu from "./HamburgerMenu";
 import MemberAvatarGroup from "./MemberAvatarGroup";
@@ -45,10 +41,9 @@ import KeyboardShortcutsModal from "./KeyboardShortcutsModal";
 import SpotifyPlayModal from "./SpotifyPlayModal";
 
 interface NavBarProps {
+  playback: ReturnType<typeof usePlayback>;
+  isMobileDevice: boolean;
   asyncSongbook: UseAsyncReturn<AxiosResponse<Songbook, any>, never[]>;
-  advanceToNextAppState: () => void;
-  resetAppState: () => void;
-  applicationState: ApplicationState;
   firstColDispIndex: number;
   setFirstColDispIndex: React.Dispatch<React.SetStateAction<number>>;
   columnsToDisplay: number;
@@ -63,10 +58,9 @@ interface NavBarProps {
 }
 
 export default function NavBar({
+  playback: timerControls,
+  isMobileDevice,
   asyncSongbook,
-  advanceToNextAppState,
-  resetAppState,
-  applicationState,
   firstColDispIndex,
   setFirstColDispIndex,
   columnsToDisplay,
@@ -81,21 +75,7 @@ export default function NavBar({
 }: NavBarProps) {
   // Outlet that conditionally renders the add song drawer based on URL
   const addSongModalOutlet = useOutlet();
-  // ref for controlling the timer from parent component
-  const timerRef = useRef<any>();
-  // state for triggering refresh in Timer component when restart is clicked
-  const [timerKey, setTimerKey] = useState(Date.now());
-  // state for whether time is running or not
-  const [isLive, setIsLive] = useState(true);
-
   const [shouldAnimateHeart, setShouldAnimateHeart] = useState(false);
-
-  const [countdownTimerInSeconds, setCountdownTimerInSeconds] = useState(
-    AppStateToTimerMap[applicationState]
-  );
-  const [isTimerVisible, setIsTimerVisible] = useBoolean(false);
-  const [isSmallerThan900] = useMediaQuery("(max-width: 900px)");
-  const isMobileDevice = isSmallerThan900;
 
   const currentSongbook = asyncSongbook.result?.data;
   const likesCount =
@@ -139,51 +119,6 @@ export default function NavBar({
       ),
     [fontScale, asyncSongbook.result?.data?.current_song_entry?.song?.content]
   );
-
-  const timerControls = {
-    playPauseToggle: () => {
-      if (isTimerVisible) {
-        if (timerRef?.current?.api?.isPaused()) {
-          timerRef?.current?.api?.start();
-          setIsLive(true);
-        } else {
-          timerRef?.current?.api?.pause();
-          setIsLive(false);
-        }
-      }
-    },
-    refresh: () => {
-      setTimerKey(Date.now());
-      setIsLive(true);
-      timerRef?.current?.api?.start();
-    },
-  };
-
-  useEffect(() => {
-    async function appStateChanged() {
-      setIsLive(false);
-
-      const newCountdownTime = AppStateToTimerMap[applicationState];
-      setCountdownTimerInSeconds(newCountdownTime);
-      if (applicationState === ApplicationState.PrepForSong) {
-        const sessionKey = asyncSongbook?.result?.data?.session_key;
-        asyncSongbook.reset();
-        await nextSongbookSong(sessionKey);
-        asyncSongbook.execute();
-      }
-      if (applicationState === ApplicationState.ActionPrompt) {
-        document.body.style.overflow = "hidden";
-      } else {
-        document.body.style.overflow = "unset";
-      }
-    }
-
-    appStateChanged();
-  }, [applicationState]);
-
-  useEffect(() => {
-    timerControls.refresh();
-  }, [countdownTimerInSeconds]);
 
   useEffect(() => {
     if (
@@ -234,17 +169,14 @@ export default function NavBar({
           <HamburgerMenu
             isMobileDevice={isMobileDevice}
             timerControls={timerControls}
-            isLive={isLive}
-            setIsLive={setIsLive}
+            isLive={!!timerControls.clock?.deadline}
             addSongModalOutlet={addSongModalOutlet}
             asyncSongbook={asyncSongbook}
-            resetAppState={resetAppState}
             firstColDispIndex={firstColDispIndex}
             setFirstColDispIndex={setFirstColDispIndex}
             totalColumns={totalColumns}
             columnsToDisplay={columnsToDisplay}
             asyncUser={asyncUser}
-            applicationState={applicationState}
             setFontScale={setFontScale}
             fontScale={fontScale}
             navigatePreview={navigatePreview}
@@ -393,6 +325,7 @@ export default function NavBar({
                 <SongbookList
                   isListOpen={isListOpen}
                   onListClose={onListClose}
+                  onNavigate={asyncSongbook.execute}
                   sessionKey={asyncSongbook?.result?.data?.session_key}
                 />
                 {asyncSongbook?.result?.data?.is_noodle_mode && (
@@ -430,19 +363,16 @@ export default function NavBar({
             {!isMobileDevice &&
               !asyncSongbook?.result?.data?.is_noodle_mode &&
               currentSongbook?.is_songbook_owner && (
-                <>
-                  {isTimerVisible ? (
-                    <Timer
-                      isLive={isLive}
-                      reference={timerRef}
-                      timerKey={timerKey}
-                      triggerOnTimerComplete={advanceToNextAppState}
-                      countdownTimeInSeconds={countdownTimerInSeconds}
-                    />
-                  ) : (
-                    <Button onClick={setIsTimerVisible.toggle}>Start</Button>
-                  )}
-                </>
+                timerControls.clock ? (
+                  <Timer clock={timerControls.clock} />
+                ) : (
+                  <Button
+                    isDisabled={!currentSongbook.current_song_entry}
+                    onClick={timerControls.start}
+                  >
+                    Start
+                  </Button>
+                )
               )}
           </Flex>
         </Flex>

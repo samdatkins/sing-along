@@ -1,19 +1,7 @@
-import Countdown from "react-countdown";
+import type { Clock } from "../hooks/usePlayback";
 import { Text, useColorModeValue } from "@chakra-ui/react";
 import { keyframes } from "@emotion/react";
 import { useEffect, useState } from "react";
-
-interface TimerProps {
-  triggerOnTimerComplete: () => void;
-  reference: any;
-  timerKey: number;
-  isLive: boolean;
-  countdownTimeInSeconds: number;
-}
-
-function getTimerResetTime(countdownTimeInSeconds: number) {
-  return Date.now() + countdownTimeInSeconds * 1000;
-}
 
 const animationKeyframes = keyframes`
 0% { transform: scale(1); }
@@ -21,21 +9,21 @@ const animationKeyframes = keyframes`
 50% { transform: scale(1); }
 `;
 
-export default function Timer({
-  triggerOnTimerComplete,
-  reference,
-  timerKey,
-  isLive,
-  countdownTimeInSeconds,
-}: TimerProps) {
-  // length of time for timer
-  const [expTime, setExpTime] = useState(
-    getTimerResetTime(countdownTimeInSeconds)
+export default function Timer({ clock }: { clock: Clock }) {
+  const [now, setNow] = useState(Date.now);
+  useEffect(() => {
+    setNow(Date.now());
+    if (clock.deadline === null) return;
+    const interval = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(interval);
+  }, [clock]);
+
+  const isLive = clock.deadline !== null;
+  const remainingSeconds = Math.ceil(
+    (clock.deadline === null
+      ? clock.remaining
+      : Math.max(0, clock.deadline - now)) / 1000
   );
-
-  // Default to something greater than 5 so we don't get alert styling at the start
-  const [remainingSeconds, setRemainingSeconds] = useState(100);
-
   const defaultStyle = {};
 
   const pausedStyle = {
@@ -54,29 +42,9 @@ export default function Timer({
     ? alertStyle
     : defaultStyle;
 
-  useEffect(() => {
-    setExpTime(getTimerResetTime(countdownTimeInSeconds));
-  }, [timerKey, countdownTimeInSeconds]);
-
   return (
     <Text fontSize="3em" {...fontStyles}>
-      <Countdown
-        ref={reference}
-        key={timerKey}
-        text-align="top"
-        date={expTime}
-        intervalDelay={250}
-        // displays the whole second time until expiration
-        renderer={(props) => (
-          <span>{props.total > 0 ? props.total / 1000 : ""}</span>
-        )}
-        onTick={(props) => {
-          setRemainingSeconds(props.total / 1000);
-        }}
-        onComplete={(_, completedOnStart) => {
-          !completedOnStart && triggerOnTimerComplete();
-        }}
-      />
+      {remainingSeconds || ""}
     </Text>
   );
 }

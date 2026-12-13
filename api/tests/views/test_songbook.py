@@ -1,6 +1,17 @@
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+from unittest.mock import patch
+
 import factory.random
+from django.db import connections
 from django.urls import reverse
-from rest_framework.test import APIRequestFactory, APITestCase, force_authenticate
+from rest_framework.test import (
+    APIClient,
+    APIRequestFactory,
+    APITestCase,
+    APITransactionTestCase,
+    force_authenticate,
+)
 
 from api.models import Membership, Songbook
 from api.tests.factories.song_entry import SongEntryFactory
@@ -26,6 +37,7 @@ class TestSongbookView(APITestCase):
         self.first_song_entry.save()
 
         self.nonempty_songbook = self.first_song_entry.songbook
+        self.nonempty_songbook.is_noodle_mode = False
         self.nonempty_songbook.current_song_position = 1
         self.nonempty_songbook.save()
         Membership.objects.create(
@@ -258,25 +270,75 @@ class TestSongbookView(APITestCase):
         self.assertTrue(catalog[0]["position"] < catalog[1]["position"])
         self.assertTrue(catalog[1]["position"] < catalog[2]["position"])
 
-    def test_next_song_success_with_nonempty_songbook(self):
-        # Arrange
-        session_key = self.nonempty_songbook.session_key
+    def advance(self, entry, version):
         self.client.force_authenticate(user=self.user)
-
-        # Act
-        response = self.client.patch(
+        return self.client.patch(
             reverse(
                 "songbook-next-song",
-                kwargs={"session_key": session_key},
-            )
+                kwargs={"session_key": self.nonempty_songbook.session_key},
+            ),
+            {"expected_song_entry_id": entry.pk, "playback_version": version},
         )
-        self.nonempty_songbook.refresh_from_db()
 
-        # Assert
+    def test_next_song_success_with_nonempty_songbook(self):
+        self.assertEqual(self.advance(self.first_song_entry, 0).status_code, 200)
+        self.assertEqual(self.advance(self.first_song_entry, 0).status_code, 409)
+        self.nonempty_songbook.refresh_from_db()
         self.assertEqual(
             self.nonempty_songbook.get_current_song_entry(), self.second_song_entry
         )
+        self.assertEqual(self.nonempty_songbook.playback_version, 1)
+        self.assertTrue(self.nonempty_songbook.last_advance_automatic)
+
+    def test_timer_requires_both_guards_even_after_return_to_same_song(self):
+        self.client.force_authenticate(user=self.user)
+        kwargs = {"session_key": self.nonempty_songbook.session_key}
+        url = reverse("songbook-detail", kwargs=kwargs)
+        self.assertEqual(
+            self.client.patch(reverse("songbook-next-song", kwargs=kwargs)).status_code,
+            400,
+        )
+        self.assertEqual(self.advance(self.second_song_entry, 0).status_code, 409)
+        for pos in (2, 1):
+            self.assertEqual(
+                self.client.patch(url, {"current_song_position": pos}).status_code, 200
+            )
+        self.assertEqual(self.advance(self.first_song_entry, 0).status_code, 409)
+        data = self.client.get(url).data
+        self.assertEqual(data["playback_version"], 2)
+        self.assertFalse(data["last_advance_automatic"])
+        self.assertEqual(data["current_song_entry"]["id"], self.first_song_entry.pk)
+
+    def test_reorder_preserves_current_entry_and_invalidates_timer(self):
+        self.client.force_authenticate(user=self.user)
+        url = reverse(
+            "songbook-reorder",
+            kwargs={"session_key": self.nonempty_songbook.session_key},
+        )
+        order = [
+            self.second_song_entry.pk,
+            self.first_song_entry.pk,
+            self.third_song_entry.pk,
+        ]
+        response = self.client.post(url, {"entry_ids": order}, format="json")
         self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.advance(self.first_song_entry, 0).status_code, 409)
+        self.nonempty_songbook.refresh_from_db()
+        self.assertEqual(self.nonempty_songbook.current_song_position, 2)
+        self.assertEqual(
+            self.nonempty_songbook.get_current_song_entry(), self.first_song_entry
+        )
+
+    def test_delete_current_selects_successor_once(self):
+        self.client.force_authenticate(user=self.user)
+        url = reverse("songentry-detail", kwargs={"pk": self.first_song_entry.pk})
+        self.assertEqual(self.client.delete(url).status_code, 204)
+        self.assertEqual(self.advance(self.first_song_entry, 0).status_code, 409)
+        self.nonempty_songbook.refresh_from_db()
+        self.assertEqual(
+            self.nonempty_songbook.get_current_song_entry(), self.second_song_entry
+        )
+        self.assertEqual(self.nonempty_songbook.playback_version, 1)
 
     def test_previous_song_success_with_nonempty_songbook(self):
         # Arrange
@@ -306,36 +368,15 @@ class TestSongbookView(APITestCase):
         self.assertEqual(response.status_code, 200)
 
     def test_next_song_failure_with_nonempty_songbook(self):
-        # Arrange
-        session_key = self.nonempty_songbook.session_key
-        self.client.force_authenticate(user=self.user)
-
-        # Act
-        self.client.patch(
-            reverse(
-                "songbook-next-song",
-                kwargs={"session_key": session_key},
-            )
-        )
-        self.client.patch(
-            reverse(
-                "songbook-next-song",
-                kwargs={"session_key": session_key},
-            )
-        )
-        response = self.client.patch(
-            reverse(
-                "songbook-next-song",
-                kwargs={"session_key": session_key},
-            )
-        )
+        self.assertEqual(self.advance(self.first_song_entry, 0).status_code, 200)
+        self.assertEqual(self.advance(self.second_song_entry, 1).status_code, 200)
+        response = self.advance(self.third_song_entry, 2)
+        self.assertEqual(response.status_code, 409)
+        self.assertEqual(response.data["reason"], "end")
         self.nonempty_songbook.refresh_from_db()
-
-        # Assert
         self.assertEqual(
             self.nonempty_songbook.get_current_song_entry(), self.third_song_entry
         )
-        self.assertEqual(response.status_code, 409)
 
     def test_previous_song_failure_with_nonempty_songbook(self):
         # Arrange
@@ -590,3 +631,39 @@ class TestSongbookView(APITestCase):
         # Assert
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.data["membership_set"]), 1)
+
+
+class ConcurrentPlaybackTests(APITransactionTestCase):
+    def test_two_owner_tabs_can_only_advance_once(self):
+        owner = UserFactory.create()
+        book = SongbookFactory.create(is_noodle_mode=False)
+        Membership.objects.create(
+            user=owner, songbook=book, type=Membership.MemberType.OWNER.value
+        )
+        entries = [
+            SongEntryFactory.create(songbook=book, requested_by=owner, position=i)
+            for i in range(1, 4)
+        ]
+        url = reverse("songbook-next-song", kwargs={"session_key": book.session_key})
+        barrier = Barrier(2)
+
+        def advance():
+            try:
+                client = APIClient()
+                client.force_authenticate(user=owner)
+                barrier.wait(timeout=5)
+                return client.patch(
+                    url,
+                    {"expected_song_entry_id": entries[0].pk, "playback_version": 0},
+                ).status_code
+            finally:
+                connections.close_all()
+
+        with patch("api.views.songbook.broadcast_songbook_update") as broadcast:
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                futures = [pool.submit(advance) for _ in range(2)]
+                self.assertCountEqual([f.result() for f in futures], [200, 409])
+            broadcast.assert_called_once_with(book.session_key)
+        book.refresh_from_db()
+        self.assertEqual(book.playback_version, 1)
+        self.assertEqual(book.current_song_position, 2)

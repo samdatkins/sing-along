@@ -98,12 +98,14 @@ function SortableSongItem({ entry, onSongClick }: SortableItemProps) {
 interface SongbookListProps {
   isListOpen: boolean;
   onListClose: () => void;
+  onNavigate: () => void;
   sessionKey: string;
 }
 
 export default function SongbookList({
   isListOpen,
   onListClose,
+  onNavigate,
   sessionKey,
 }: SongbookListProps) {
   const asyncSongbookDetails = useAsync(getSongbookDetails, [sessionKey], {
@@ -147,6 +149,7 @@ export default function SongbookList({
   const handleSongClick = async (position: number) => {
     const result = await setSongbookSong(sessionKey, position);
     if (result) {
+      onNavigate();
       onListClose();
     }
   };
