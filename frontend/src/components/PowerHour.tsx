@@ -21,32 +21,48 @@ export function duration(ms: number) {
     .join(":");
 }
 
-export function SessionTime({ clock }: { clock: Clock | null }) {
+function minutes(ms: number) {
+  return Math.max(0, Math.floor(ms / 60000)) + " min";
+}
+
+export function SessionTime({
+  clock,
+  showClock,
+}: {
+  clock: Clock | null;
+  showClock: boolean;
+}) {
   const [now, setNow] = useState(Date.now);
   const totals =
     clock &&
     sessionTotals(clock, Math.max(now, clock.pausedAt ?? clock.startedAt));
   const accent = useColorModeValue("teal.700", "teal.200");
   const warning = useColorModeValue("orange.700", "orange.200");
+  const visible = showClock || !!clock;
   useEffect(() => {
+    if (!visible) return;
+    setNow(Date.now());
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [visible]);
+  if (!visible) return null;
   return (
     <Box
       textAlign="center"
       whiteSpace="nowrap"
       sx={{ fontVariantNumeric: "tabular-nums" }}
     >
-      <Text fontWeight="bold">
-        {new Date(now).toLocaleTimeString([], {
-          hour: "numeric",
-          minute: "2-digit",
-        })}
-      </Text>
+      {showClock && (
+        <Text fontWeight="bold">
+          {new Date(now).toLocaleTimeString([], {
+            hour: "numeric",
+            minute: "2-digit",
+          })}
+        </Text>
+      )}
       {totals && (
         <Text fontSize="sm" fontWeight="semibold" color={accent}>
-          Runtime {duration(totals.runtimeMs)}
+          Runtime {minutes(totals.runtimeMs)}
         </Text>
       )}
       {totals && (totals.pausedMs > 0 || clock?.pausedAt != null) && (
@@ -55,7 +71,7 @@ export function SessionTime({ clock }: { clock: Clock | null }) {
           fontWeight="semibold"
           color={clock?.pausedAt != null ? warning : undefined}
         >
-          Total paused {duration(totals.pausedMs)}
+          Total paused {minutes(totals.pausedMs)}
         </Text>
       )}
     </Box>
