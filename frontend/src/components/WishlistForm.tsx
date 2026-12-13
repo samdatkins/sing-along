@@ -52,7 +52,6 @@ const WishlistForm = () => {
         </Heading>
         <SongSearchAutocomplete
           onSubmit={handleSongSubmit}
-          session_key={""}
           songRequestInput={songRequestInput}
         />
       </Flex>

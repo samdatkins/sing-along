@@ -33,7 +33,7 @@ import {
 
 type SongSearchAutocompleteProps = {
   onSubmit: (song: Song) => Promise<boolean>;
-  session_key: string;
+  session_key?: string;
   songRequestInput: React.MutableRefObject<null>;
 };
 

@@ -279,10 +279,9 @@ export async function addSongToWishlist(song: WishlistSongPost) {
   return "Could not add song, please try again later.";
 }
 
-export async function getRecommendations(session_key) {
-  return await axios.get<Recommendation[]>(
-    `/api/recommendations/${session_key}`
-  );
+export async function getRecommendations(sessionKey?: string) {
+  if (!sessionKey) return null;
+  return axios.get<Recommendation[]>(`/api/recommendations/${sessionKey}/`);
 }
 
 export async function toggleSongMemoPending(song_id: number) {
