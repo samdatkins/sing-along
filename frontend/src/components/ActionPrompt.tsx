@@ -47,9 +47,7 @@ export default function FullScreenPrompt({
       >
         {text}
       </Text>
-      {countdown && (
-        <Requester user={countdown.requester} seconds={countdown.seconds} />
-      )}
+      {countdown && <Requester user={countdown.requester} featured />}
     </Flex>
   );
 }
