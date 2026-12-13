@@ -192,15 +192,17 @@ export default function WelcomePage({
         <Stack spacing={3}>
           <HStack justify="space-between">
             <Heading size={library ? "lg" : "md"}>My songbooks</Heading>
-            <Button
-              size="sm"
-              colorScheme="blue"
-              variant="ghost"
-              leftIcon={<MdAdd />}
-              onClick={create.onOpen}
-            >
-              New
-            </Button>
+            {!library && (
+              <Button
+                size="sm"
+                colorScheme="blue"
+                variant="ghost"
+                leftIcon={<MdAdd />}
+                onClick={create.onOpen}
+              >
+                New
+              </Button>
+            )}
           </HStack>
           {books.error ? (
             <Text role="alert">
@@ -208,7 +210,7 @@ export default function WelcomePage({
               <Button onClick={() => books.execute()}>Retry</Button>
             </Text>
           ) : library ? (
-            <ViewAllSongbooks songbooks={songbooks} />
+            <ViewAllSongbooks songbooks={books.result} onOpen={create.onOpen} />
           ) : (
             <RecentSongbooks songbooks={songbooks} />
           )}
