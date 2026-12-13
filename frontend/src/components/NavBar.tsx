@@ -11,6 +11,7 @@ import {
   Portal,
   Skeleton,
   Text,
+  Tooltip,
   useDisclosure,
   usePrevious,
 } from "@chakra-ui/react";
@@ -210,16 +211,28 @@ export default function NavBar({
           )}
         </Box>
 
-        {currentSongbook?.is_songbook_owner &&
-        !currentSongbook?.is_noodle_mode &&
-        !isMobileDevice ? (
-          <Box>
-            <Heading fontFamily="Ubuntu Mono">
+        {isHost ? (
+          <Tooltip label="Open songbook stats" hasArrow>
+            <Heading
+              as="button"
+              type="button"
+              aria-label={`Open songbook stats for ${currentSongbook.session_key}`}
+              fontFamily="Ubuntu Mono"
+              alignSelf="flex-start"
+              rounded="md"
+              _hover={{ color: "teal.500" }}
+              _focusVisible={{ boxShadow: "outline" }}
+              onClick={onStatsOpen}
+              onKeyDown={(event) => {
+                // Let Space activate the button without toggling playback.
+                if (event.code === "Space") event.stopPropagation();
+              }}
+            >
               {currentSongbook.session_key.split("").map((char, keyIdx) => (
                 <Kbd key={keyIdx}>{char}</Kbd>
               ))}
             </Heading>
-          </Box>
+          </Tooltip>
         ) : (
           <Flex></Flex>
         )}
