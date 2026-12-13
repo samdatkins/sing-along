@@ -221,3 +221,13 @@ Use SSE to push data to clients to keep them up to date. SSE loop can check memc
 
 - [Docker tutorial for python](https://docs.docker.com/samples/django/)
 - [Building a hybrid python/react app](https://fractalideas.com/blog/making-react-and-django-play-well-together-hybrid-app-model/)
+
+## Working with Django admin
+
+Open `/admin/` with a staff account. Type `#123` in search for an exact record ID. The date filters and sortable timestamps use UTC. User **Date joined** is the local account creation time. For groups, **Created in admin** is the recorded admin addition time, or **Unknown** if no such log exists.
+
+- Open a user to follow links to their requests, memberships, likes, wishlist, memos, preferences and positions. The links respect the current operator’s model permissions.
+- Open a songbook’s queue count to see its entries in playback order. Entries, likes and saved positions are read-only. Use the app to change playback. Edit memberships inside the book and keep at least one owner. For books over 50 members, the inline shows owners and the Memberships link shows everyone. Large memo and like collections also use linked lists.
+- Superusers can filter by **Record status** to inspect archived records. There is no restore action. User accounts can be deactivated instead of deleted.
+- Run the normal migration step for `0041_song_tab_import_permission`. For trusted tab editors, grant **Can change song** and **Can preview and replace song tabs** (`api.import_tab`). Open an existing song, select **Preview and replace tab**, provide either a trusted Ultimate Guitar HTTPS URL or page HTML, and review the replacement before confirming. Previews expire after ten minutes or if the song changes.
+- Grant personal memo access, profile access and membership management separately. Autocomplete requires view permission on the related model. Keep user and group administration restricted to trusted administrators.

@@ -67,6 +67,9 @@ class Songbook(SafeDeleteModel, CreatedUpdated):
                     raise
         return super().save(*args, **kwargs)
 
+    def __str__(self):
+        return f"{self.title} ({self.session_key})"
+
     def _resolve_entry_at_position(self, position):
         """Return the song entry at *position*, clamping to the nearest valid
         entry when the stored position is stale (e.g. songs were deleted).
@@ -90,6 +93,11 @@ class Songbook(SafeDeleteModel, CreatedUpdated):
     def get_current_song_entry(self, position_override=None):
         effective = position_override if position_override is not None else self.current_song_position
         return self._resolve_entry_at_position(effective)
+
+    def invalidate_playback(self):
+        """Invalidate outstanding timers when changing playback mode under the book lock."""
+        self.playback_version += 1
+        self.last_advance_automatic = False
 
     def record_navigation(self, previous, target, source):
         """Called under the songbook row lock, before saving the songbook."""
@@ -138,6 +146,7 @@ class Songbook(SafeDeleteModel, CreatedUpdated):
 
 class Song(SafeDeleteModel, CreatedUpdated):
     class Meta:
+        permissions = [("import_tab", "Can preview and replace song tabs")]
         indexes = [
             GinIndex(
                 name="song_artist_gin_index",
@@ -186,6 +195,18 @@ class SongEntry(SafeDeleteModel, CreatedUpdated):
             )
         ]
 
+    @classmethod
+    def renumber(cls, ordered_entries):
+        """Persist only changed positions, including their edit timestamps."""
+        changed = []
+        now = timezone.now()
+        for position, entry in enumerate(ordered_entries, start=1):
+            if entry.position != position:
+                entry.position = position
+                entry.updated_at = now
+                changed.append(entry)
+        cls.objects.bulk_update(changed, ["position", "updated_at"])
+
     songbook = models.ForeignKey(
         Songbook,
         on_delete=models.CASCADE,
@@ -209,6 +230,9 @@ class SongEntry(SafeDeleteModel, CreatedUpdated):
     likes = models.ManyToManyField(
         get_user_model(), blank=True, related_name="song_entries", through="Like"
     )
+
+    def __str__(self):
+        return f"{self.songbook} · {self.position}. {self.song}"
 
 
 class Membership(CreatedUpdated):
