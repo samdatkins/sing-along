@@ -757,13 +757,22 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:^18, @types/react@npm:^18.0.25":
+"@types/react@npm:^18":
   version: 18.3.32
   resolution: "@types/react@npm:18.3.32"
   dependencies:
     "@types/prop-types": "npm:*"
     csstype: "npm:^3.2.2"
   checksum: 10c0/4ac8a939934a6e342a3bf071347b1ed48d0bd05ec0d97824cb08a8a8a63a3a7bbf3198e0b4a1c797508e5e065bebdf70d4eecdb49367cc2b254cf25924e87858
+  languageName: node
+  linkType: hard
+
+"@types/react@npm:^19.3.3":
+  version: 19.3.3
+  resolution: "@types/react@npm:19.3.3"
+  dependencies:
+    csstype: "npm:^3.2.2"
+  checksum: 10c0/b435951e715578f769df747431bcdd95e07b93238008365622b76d46e3ec76235c869d3007b2ea9063c30f05c35dc3baa2d9833bf09c3faf1e548f0e028f79ec
   languageName: node
   linkType: hard
 
@@ -1986,12 +1995,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react@npm:^18.2.0":
-  version: 18.3.1
-  resolution: "react@npm:18.3.1"
-  dependencies:
-    loose-envify: "npm:^1.1.0"
-  checksum: 10c0/283e8c5efcf37802c9d1ce767f302dd569dd97a70d9bb8c7be79a789b9902451e0d16334b05d73299b20f048cbc3c7d288bbbde10b701fa194e2089c237dbea3
+"react@npm:^19.3.1":
+  version: 19.3.1
+  resolution: "react@npm:19.3.1"
+  checksum: 10c0/f0ed036d1223562c09c8347858ca712733ea6e27a30db709ee9c3f3f176d3e9e767afce735d59956addf3d030102e256bba82dea635fc1bdb0e01107e98fef10
   languageName: node
   linkType: hard
 
@@ -2136,7 +2143,7 @@ __metadata:
     "@emotion/styled": "npm:^11.10.5"
     "@tombatossals/chords-db": "npm:^0.5.1"
     "@types/node": "npm:^24.0.0"
-    "@types/react": "npm:^18.0.25"
+    "@types/react": "npm:^19.3.3"
     "@types/react-dom": "npm:^18.0.9"
     "@types/react-test-renderer": "npm:18"
     "@vitejs/plugin-react": "npm:^6.3.1"
@@ -2144,7 +2151,7 @@ __metadata:
     dayjs: "npm:^1.11.8"
     framer-motion: "npm:^7.6.15"
     prettier: "npm:2.8.1"
-    react: "npm:^18.2.0"
+    react: "npm:^19.3.1"
     react-async-hook: "npm:^4.0.0"
     react-dom: "npm:^18.2.0"
     react-icons: "npm:^4.7.1"
