@@ -1,5 +1,7 @@
 import { MyStats } from "./PowerHour";
-import { Flex, useMediaQuery } from "@chakra-ui/react";
+import { Requester, useReveal } from "./Requester";
+import { useAttendance } from "../hooks/useAttendance";
+import { Button, Flex, Text, useMediaQuery } from "@chakra-ui/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { UseAsyncReturn, useAsync } from "react-async-hook";
 import {
@@ -80,9 +82,12 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
   );
 
   const songbook = asyncSongbook?.result?.data;
+  useAttendance(songbook?.session_key);
+  const seconds = useReveal(songbook);
   const catalog = songbook?.song_catalog ?? [];
 
-  const effectivePosition = previewPosition ?? songbook?.current_song_position ?? 0;
+  const effectivePosition =
+    previewPosition ?? songbook?.current_song_position ?? 0;
   const isPreviewing = previewPosition !== null;
 
   const [isMobileDevice] = useMediaQuery("(max-width: 900px)");
@@ -203,6 +208,18 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
     },
   });
 
+  if (asyncSongbook.error && !songbook)
+    return (
+      <Flex align="center" direction="column" p={8} gap={4}>
+        <Text>
+          Couldn’t join this sing-along. Check your code or try again.
+        </Text>
+        <Button as="a" href="/live/">
+          Back to home
+        </Button>
+      </Flex>
+    );
+
   return (
     <>
       {asyncSongbook?.result?.data?.theme?.toLowerCase() === "christmas" && (
@@ -220,6 +237,7 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
       <SongbookContext.Provider value={asyncSongbook?.result?.data}>
         <Flex padding="1rem" paddingTop=".5rem" flexDir="column" height="100%">
           <NavBar
+            revealing={!!seconds && !isPreviewing}
             playback={playback}
             isMobileDevice={isMobileDevice}
             asyncSongbook={asyncSongbook}
@@ -235,22 +253,35 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
             effectivePosition={effectivePosition}
             onBoundaryBump={handleBoundaryBump}
           />
-          {songbook && !songbook.is_noodle_mode && (isMobileDevice || !songbook.is_songbook_owner) && (
-            <MyStats book={songbook} />
-          )}
-          {asyncSongbook?.result?.data.total_songs !== 0 && (
-            <TabContainer
-              asyncSongbook={asyncSongbook}
-              asyncUser={asyncUser}
-              applicationState={playback.phase}
-              firstColDispIndex={firstColDispIndex}
-              columnsOnScreen={columnsOnScreen}
-              fontScale={fontScale}
-              isPreviewing={isPreviewing || isCommitting}
-              bumpDirection={bump?.direction ?? null}
-              bumpKey={bump?.key ?? 0}
-              clearBump={clearBump}
-            />
+          {songbook &&
+            !songbook.is_noodle_mode &&
+            (isMobileDevice || !songbook.is_songbook_owner) && (
+              <MyStats book={songbook} />
+            )}
+          {seconds > 0 &&
+          songbook?.current_song_entry?.requester &&
+          !isPreviewing ? (
+            <Flex flex={1} align="center" justify="center">
+              <Requester
+                user={songbook.current_song_entry.requester}
+                seconds={seconds}
+              />
+            </Flex>
+          ) : (
+            asyncSongbook?.result?.data.total_songs !== 0 && (
+              <TabContainer
+                asyncSongbook={asyncSongbook}
+                asyncUser={asyncUser}
+                applicationState={playback.phase}
+                firstColDispIndex={firstColDispIndex}
+                columnsOnScreen={columnsOnScreen}
+                fontScale={fontScale}
+                isPreviewing={isPreviewing || isCommitting}
+                bumpDirection={bump?.direction ?? null}
+                bumpKey={bump?.key ?? 0}
+                clearBump={clearBump}
+              />
+            )
           )}
         </Flex>
       </SongbookContext.Provider>

@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from api.models import Membership, Songbook, SongbookUserPosition
+from api.serializers.user import PublicUserSerializer
 from api.serializers.membership import MembershipSerializer
 from api.serializers.song_entry import SongEntrySerializer
 
@@ -31,6 +32,7 @@ class SongbookSerializer(serializers.ModelSerializer):
             "current_song_entry",
             "playback_version",
             "last_advance_automatic",
+            "last_nav_action_taken_at",
             "id",
             "is_songbook_owner",
             "is_current_song_liked",
@@ -93,7 +95,14 @@ class SongbookSerializer(serializers.ModelSerializer):
         song_entry = obj.get_current_song_entry(position_override=user_pos)
         if song_entry is None:
             return None
-        return SongEntrySerializer(song_entry).data
+        data = SongEntrySerializer(song_entry).data
+        if not obj.is_noodle_mode and song_entry.requested_by_id:
+            requester = next(
+                (member.user for member in obj.membership_set.all()
+                 if member.user_id == song_entry.requested_by_id), None
+            )
+            data["requester"] = PublicUserSerializer(requester or song_entry.requested_by).data
+        return data
 
     def get_is_songbook_owner(self, obj):
         user = None
@@ -152,13 +161,14 @@ class SongbookListSerializer(serializers.ModelSerializer):
             "is_noodle_mode",
             "current_song_position",
             "created_at",
+            "is_active",
             "updated_at",
             "total_songs",
             "is_songbook_owner",
             "membership_set",
         ]
 
-        extra_kwargs = {"session_key": {"read_only": True}}
+        read_only_fields = ["session_key", "is_active"]
 
     def get_total_songs(self, obj):
         return obj.get_total_song_count()
@@ -214,9 +224,10 @@ class SongbookDetailSerializer(serializers.ModelSerializer):
             "song_entries",
             "current_song_position",
             "created_at",
+            "is_active",
         ]
 
-        extra_kwargs = {"session_key": {"read_only": True}}
+        read_only_fields = ["session_key", "is_active"]
 
     def get_current_song_position(self, obj):
         if not obj.is_noodle_mode:

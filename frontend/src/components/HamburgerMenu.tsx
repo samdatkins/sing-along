@@ -196,11 +196,12 @@ export default function HamburgerMenu({
   };
   // handle what happens on key press
   const handleKeyPress = async (event: KeyboardEvent) => {
-    // if the add song drawer is open, ignore all typing
+    // Leave typing and navigation keys to the open dialog.
     if (
       addSongModalOutlet ||
       isJumpSearchOpen ||
       isSettingsOpen ||
+      isProfileOpen ||
       !isSongbookOwner
     )
       return;
@@ -503,7 +504,7 @@ export default function HamburgerMenu({
             cursor="pointer"
             icon={<BiSliderAlt />}
           >
-            User Preferences
+            Profile &amp; settings
           </MenuItem>
           <SettingModal
             asyncUser={asyncUser}

@@ -54,9 +54,15 @@ export async function getSongbookDetails(sessionKey: string | undefined) {
 }
 
 export async function getAllSongbooks() {
-  return await axios.get<DjangoPaginatedResponse<SongbookListItem>>(
-    `/api/songbooks/`
-  );
+  const books: SongbookListItem[] = [];
+  while (true) {
+    const { data } = await axios.get<DjangoPaginatedResponse<SongbookListItem>>(
+      "/api/songbooks/",
+      { params: { offset: books.length } }
+    );
+    books.push(...data.results);
+    if (!data.next || !data.results.length) return books;
+  }
 }
 
 export async function nextSongbookSong(

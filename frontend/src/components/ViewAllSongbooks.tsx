@@ -1,8 +1,7 @@
+import { nameOf, photoOf } from "../helpers/identity";
 import {
   Avatar,
   AvatarGroup,
-  Button,
-  ButtonGroup,
   Card,
   Flex,
   Heading,
@@ -14,37 +13,31 @@ import {
   Text,
   Tooltip,
   useColorModeValue,
-  useDisclosure,
   useMediaQuery,
 } from "@chakra-ui/react";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import { useMemo, useState } from "react";
-import { useAsync } from "react-async-hook";
 import { BsFillJournalBookmarkFill } from "react-icons/bs";
-import { RxLapTimer } from "react-icons/rx";
+
 import { useNavigate } from "react-router-dom";
 import { SongbookListItem } from "../models";
-import { getAllSongbooks } from "../services/songs";
-import CreateEditSongbook from "./CreateEditSongbook";
 
 dayjs.extend(relativeTime);
 
-type TypeFilter = "all" | "songbooks" | "sing-alongs";
-
-const ViewAllSongbooks = () => {
-  const { isOpen, onOpen, onClose } = useDisclosure();
-  const asyncSongbooks = useAsync(async () => getAllSongbooks(), []);
-  const songbooks = asyncSongbooks.result?.data.results;
+const ViewAllSongbooks = ({
+  songbooks,
+}: {
+  songbooks?: SongbookListItem[];
+}) => {
   const navigate = useNavigate();
 
   const [searchText, setSearchText] = useState("");
-  const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
 
   const [isMobile] = useMediaQuery("(max-width: 600px)");
 
   const songbookCardBg = useColorModeValue("blue.50", "blue.900");
-  const singAlongCardBg = useColorModeValue("yellow.50", "yellow.900");
+
   const avatarColor = useColorModeValue("white", "black");
   const avatarBg = useColorModeValue("teal.500", "cyan.300");
 
@@ -52,12 +45,6 @@ const ViewAllSongbooks = () => {
     if (!songbooks) return undefined;
 
     let filtered = [...songbooks];
-
-    if (typeFilter === "songbooks") {
-      filtered = filtered.filter((sb) => sb.is_noodle_mode === true);
-    } else if (typeFilter === "sing-alongs") {
-      filtered = filtered.filter((sb) => sb.is_noodle_mode === false);
-    }
 
     if (searchText.trim()) {
       const query = searchText.trim().toLowerCase();
@@ -72,8 +59,7 @@ const ViewAllSongbooks = () => {
     );
 
     return filtered;
-  }, [songbooks, typeFilter, searchText]);
-
+  }, [songbooks, searchText]);
 
   const songCountLabel = (count: number) => {
     if (count === 0) return "no songs yet";
@@ -81,25 +67,19 @@ const ViewAllSongbooks = () => {
     return `${count} songs`;
   };
 
-  const renderMobileCard = (songbook: SongbookListItem, idx: number) => {
-    const bgColor = songbook.is_noodle_mode ? songbookCardBg : singAlongCardBg;
-
+  const renderMobileCard = (songbook: SongbookListItem) => {
     return (
       <Card
-        key={idx}
+        key={songbook.session_key}
         padding="12px 16px"
         onClick={() => navigate(`/live/${songbook.session_key}/`)}
         cursor="pointer"
-        bg={bgColor}
+        bg={songbookCardBg}
         direction="row"
         alignItems="center"
         gap="12px"
       >
-        <Icon
-          as={songbook.is_noodle_mode ? BsFillJournalBookmarkFill : RxLapTimer}
-          boxSize="20px"
-          flexShrink={0}
-        />
+        <Icon as={BsFillJournalBookmarkFill} boxSize="20px" flexShrink={0} />
         <Text fontWeight="bold" fontSize="sm" isTruncated flex="1">
           {songbook.title}
         </Text>
@@ -110,37 +90,23 @@ const ViewAllSongbooks = () => {
     );
   };
 
-  const renderDesktopCard = (songbook: SongbookListItem, idx: number) => {
-    const bgColor = songbook.is_noodle_mode ? songbookCardBg : singAlongCardBg;
-
+  const renderDesktopCard = (songbook: SongbookListItem) => {
     return (
       <Card
         padding="20px"
         width="250px"
         height="250px"
-        key={idx}
+        key={songbook.session_key}
         onClick={() => navigate(`/live/${songbook.session_key}/`)}
         cursor="pointer"
-        bg={bgColor}
+        bg={songbookCardBg}
       >
         <Flex
           direction="column"
           alignItems="center"
           justifyContent="flex-start"
         >
-          {songbook.is_noodle_mode ? (
-            <Tooltip label="songbook">
-              <span>
-                <BsFillJournalBookmarkFill size="30px" />
-              </span>
-            </Tooltip>
-          ) : (
-            <Tooltip label="sing-along">
-              <span>
-                <RxLapTimer size="30px" />
-              </span>
-            </Tooltip>
-          )}
+          <BsFillJournalBookmarkFill size="30px" />
         </Flex>
         <Heading size="md" textAlign="center" mb="1rem" mt="5px">
           {songbook.session_key.split("").map((char, keyIdx) => (
@@ -162,9 +128,9 @@ const ViewAllSongbooks = () => {
                   color={avatarColor}
                   bg={avatarBg}
                   key={member.user.id}
-                  name={`${member.user.first_name} ${member.user.last_initial}`}
+                  name={nameOf(member.user)}
                   referrerPolicy="no-referrer"
-                  src={member.user.social_auth?.[0]?.picture}
+                  src={photoOf(member.user)}
                 />
               ))}
           </AvatarGroup>
@@ -207,13 +173,6 @@ const ViewAllSongbooks = () => {
 
   return (
     <Flex direction="column" alignItems="center" width="100%">
-      <CreateEditSongbook
-        isOpen={isOpen}
-        onClose={onClose}
-        asyncSongbook={null}
-        is_noodle_mode={false}
-      />
-
       <Flex
         direction="column"
         alignItems="center"
@@ -229,46 +188,18 @@ const ViewAllSongbooks = () => {
           size="sm"
           maxW="300px"
         />
-        <ButtonGroup size="sm" isAttached variant="outline">
-          <Button
-            onClick={() => setTypeFilter("all")}
-            variant={typeFilter === "all" ? "solid" : "outline"}
-            colorScheme={typeFilter === "all" ? "blue" : "gray"}
-          >
-            All
-          </Button>
-          <Button
-            onClick={() => setTypeFilter("songbooks")}
-            variant={typeFilter === "songbooks" ? "solid" : "outline"}
-            colorScheme={typeFilter === "songbooks" ? "blue" : "gray"}
-          >
-            Songbooks
-          </Button>
-          <Button
-            onClick={() => setTypeFilter("sing-alongs")}
-            variant={typeFilter === "sing-alongs" ? "solid" : "outline"}
-            colorScheme={typeFilter === "sing-alongs" ? "blue" : "gray"}
-          >
-            Sing-Alongs
-          </Button>
-        </ButtonGroup>
       </Flex>
 
+      {!filteredSongbooks?.length && (
+        <Text>
+          {searchText
+            ? "No matching songbooks."
+            : "Create your first songbook above."}
+        </Text>
+      )}
       {isMobile ? (
         <Flex direction="column" gap="8px" width="100%">
-          <Card
-            padding="12px 16px"
-            cursor="pointer"
-            direction="row"
-            alignItems="center"
-            justifyContent="center"
-            onClick={onOpen}
-          >
-            <Heading size="md">+ New</Heading>
-          </Card>
-          {filteredSongbooks?.map((songbook, idx) =>
-            renderMobileCard(songbook, idx)
-          )}
+          {filteredSongbooks?.map((songbook) => renderMobileCard(songbook))}
         </Flex>
       ) : (
         <SimpleGrid
@@ -277,20 +208,7 @@ const ViewAllSongbooks = () => {
           maxW="900px"
           justifyItems="center"
         >
-          <Card
-            padding="20px"
-            width="250px"
-            height="250px"
-            alignItems="center"
-            justifyContent="center"
-            cursor="pointer"
-            onClick={onOpen}
-          >
-            <Heading size="2xl">+</Heading>
-          </Card>
-          {filteredSongbooks?.map((songbook, idx) =>
-            renderDesktopCard(songbook, idx)
-          )}
+          {filteredSongbooks?.map((songbook) => renderDesktopCard(songbook))}
         </SimpleGrid>
       )}
     </Flex>

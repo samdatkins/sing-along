@@ -73,7 +73,7 @@ class SongbookViewSet(
                         queryset=SongEntry.objects.order_by("position").select_related("song"),
                     )
                 )
-                .prefetch_related("membership_set__user")
+                .prefetch_related("membership_set__user__userprofile", "membership_set__user__social_auth")
                 .all()
             )
 
@@ -112,6 +112,7 @@ class SongbookViewSet(
             ).all()
 
         queryset = queryset.prefetch_related("song_entries").prefetch_related(
+            Prefetch("membership_set__user", queryset=get_user_model().objects.select_related("userprofile")),
             "membership_set__user__social_auth"
         )
 
@@ -305,6 +306,7 @@ class SongbookViewSet(
         users_list = list(
             get_user_model()
             .objects.filter(pk__in=user_ids)
+            .select_related("userprofile")
             .prefetch_related("social_auth")
         )
         users_with_counts = [

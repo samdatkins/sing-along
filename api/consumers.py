@@ -80,7 +80,7 @@ class SongbookConsumer(AsyncJsonWebsocketConsumer):
                         ).select_related("song"),
                     )
                 )
-                .prefetch_related("membership_set__user")
+                .prefetch_related("membership_set__user__userprofile", "membership_set__user__social_auth")
                 .get(session_key=self.session_key)
             )
         except Songbook.DoesNotExist:

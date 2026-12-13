@@ -1,4 +1,10 @@
-import { AddIcon, Icon, QuestionOutlineIcon, WarningTwoIcon } from "@chakra-ui/icons";
+import { Requester } from "./Requester";
+import {
+  AddIcon,
+  Icon,
+  QuestionOutlineIcon,
+  WarningTwoIcon,
+} from "@chakra-ui/icons";
 import {
   Box,
   Button,
@@ -18,12 +24,7 @@ import {
 import { keyframes } from "@emotion/react";
 import { useEffect, useMemo, useState } from "react";
 import { BsSuitHeartFill } from "react-icons/bs";
-import {
-  LINES_PER_COLUMN,
-  SongCatalogEntry,
-  Songbook,
-  User,
-} from "../models";
+import { LINES_PER_COLUMN, SongCatalogEntry, Songbook, User } from "../models";
 
 import { AxiosResponse } from "axios";
 import { UseAsyncReturn } from "react-async-hook";
@@ -44,6 +45,7 @@ import KeyboardShortcutsModal from "./KeyboardShortcutsModal";
 import SpotifyPlayModal from "./SpotifyPlayModal";
 
 interface NavBarProps {
+  revealing: boolean;
   playback: ReturnType<typeof usePlayback>;
   isMobileDevice: boolean;
   asyncSongbook: UseAsyncReturn<AxiosResponse<Songbook, any>, never[]>;
@@ -61,6 +63,7 @@ interface NavBarProps {
 }
 
 export default function NavBar({
+  revealing,
   playback: timerControls,
   isMobileDevice,
   asyncSongbook,
@@ -82,9 +85,15 @@ export default function NavBar({
 
   const { showTotals, toggleTotals } = useTimeDisplay();
   const currentSongbook = asyncSongbook.result?.data;
-  const isHost = !isMobileDevice && currentSongbook?.is_songbook_owner && !currentSongbook.is_noodle_mode;
+  const isHost =
+    !isMobileDevice &&
+    currentSongbook?.is_songbook_owner &&
+    !currentSongbook.is_noodle_mode;
   const progress = currentSongbook && (
-    <>{currentSongbook.title} - (song {effectivePosition} of {currentSongbook.total_songs})</>
+    <>
+      {currentSongbook.title} - (song {effectivePosition} of{" "}
+      {currentSongbook.total_songs})
+    </>
   );
   const likesCount =
     asyncSongbook?.result?.data?.current_song_entry?.likes_count;
@@ -128,7 +137,8 @@ export default function NavBar({
     [fontScale, asyncSongbook.result?.data?.current_song_entry?.song?.content]
   );
 
-  const showStats = isHost && (timerControls.finished || currentSongbook.total_songs === 0);
+  const showStats =
+    isHost && (timerControls.finished || currentSongbook.total_songs === 0);
   useEffect(() => {
     if (showStats) onStatsOpen();
   }, [showStats, onStatsOpen]);
@@ -250,67 +260,82 @@ export default function NavBar({
         <Flex direction="column">
           {!!asyncSongbook?.result && currentSongbook ? (
             <>
-              <Text
-                as="h2"
-                display="inline-block"
-                fontSize="2xl"
-                align="center"
-              >
-                <HStack spacing="8px" justifyContent="center">
-                  {!isPreviewing &&
-                    currentSongbook?.current_song_entry?.is_flagged && (
-                      <WarningTwoIcon />
-                    )}{" "}
-                  <Link
-                    fontWeight="bold"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    href={
-                      isPreviewing
-                        ? undefined
-                        : currentSongbook.current_song_entry?.song.url
-                    }
+              {revealing ? (
+                <Heading textAlign="center">Up next</Heading>
+              ) : (
+                <>
+                  <Text
+                    as="h2"
+                    display="inline-block"
+                    fontSize="2xl"
+                    align="center"
                   >
-                    "
-                    {isPreviewing && previewCatalogEntry
-                      ? previewCatalogEntry.title
-                      : currentSongbook.current_song_entry?.song.title}
-                    " by{" "}
-                    {isPreviewing && previewCatalogEntry
-                      ? previewCatalogEntry.artist
-                      : currentSongbook.current_song_entry?.song.artist}
-                  </Link>
-                  {!isPreviewing && (
-                    <SpotifyPlayModal
-                      spotify_ID={
-                        asyncSongbook?.result?.data?.current_song_entry?.song
-                          ?.spotify_ID
-                      }
-                      timerControls={timerControls}
-                    />
-                  )}
-                  {!isPreviewing &&
-                    currentSongbook?.current_song_entry?.likes_count > 0 &&
-                    currentSongbook?.is_songbook_owner && (
-                      <HStack spacing="4px">
-                        <Icon
-                          as={BsSuitHeartFill}
-                          color="red"
-                          size="16px"
-                          animation={
-                            shouldAnimateHeart
-                              ? `${animationKeyframes} 1s ease-in-out`
-                              : ""
+                    <HStack spacing="8px" justifyContent="center">
+                      {!isPreviewing &&
+                        currentSongbook?.current_song_entry?.is_flagged && (
+                          <WarningTwoIcon />
+                        )}{" "}
+                      <Link
+                        fontWeight="bold"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        href={
+                          isPreviewing
+                            ? undefined
+                            : currentSongbook.current_song_entry?.song.url
+                        }
+                      >
+                        "
+                        {isPreviewing && previewCatalogEntry
+                          ? previewCatalogEntry.title
+                          : currentSongbook.current_song_entry?.song.title}
+                        " by{" "}
+                        {isPreviewing && previewCatalogEntry
+                          ? previewCatalogEntry.artist
+                          : currentSongbook.current_song_entry?.song.artist}
+                      </Link>
+                      {!isPreviewing && (
+                        <SpotifyPlayModal
+                          spotify_ID={
+                            asyncSongbook?.result?.data?.current_song_entry
+                              ?.song?.spotify_ID
                           }
-                          onAnimationEnd={() => setShouldAnimateHeart(false)}
+                          timerControls={timerControls}
                         />
-                        <Text fontSize="16px">
-                          {currentSongbook.current_song_entry.likes_count || 0}
-                        </Text>
-                      </HStack>
+                      )}
+                      {!isPreviewing &&
+                        currentSongbook?.current_song_entry?.likes_count > 0 &&
+                        currentSongbook?.is_songbook_owner && (
+                          <HStack spacing="4px">
+                            <Icon
+                              as={BsSuitHeartFill}
+                              color="red"
+                              size="16px"
+                              animation={
+                                shouldAnimateHeart
+                                  ? `${animationKeyframes} 1s ease-in-out`
+                                  : ""
+                              }
+                              onAnimationEnd={() =>
+                                setShouldAnimateHeart(false)
+                              }
+                            />
+                            <Text fontSize="16px">
+                              {currentSongbook.current_song_entry.likes_count ||
+                                0}
+                            </Text>
+                          </HStack>
+                        )}
+                    </HStack>
+                  </Text>
+                  {!isPreviewing &&
+                    currentSongbook.current_song_entry?.requester && (
+                      <Requester
+                        user={currentSongbook.current_song_entry.requester}
+                      />
                     )}
-                </HStack>
-              </Text>
+                </>
+              )}
               <Flex direction="row" justifyContent="center" alignItems="center">
                 {asyncSongbook?.result?.data?.is_noodle_mode && (
                   <Button
@@ -325,7 +350,9 @@ export default function NavBar({
                 )}
                 <Box
                   onClick={handleSongbookClick}
-                  cursor={currentSongbook.is_songbook_owner ? "pointer" : "default"}
+                  cursor={
+                    currentSongbook.is_songbook_owner ? "pointer" : "default"
+                  }
                   textAlign="center"
                   fontSize="1.5xl"
                 >
@@ -337,7 +364,9 @@ export default function NavBar({
                     >
                       {progress}
                     </QueueUpdates>
-                  ) : progress}
+                  ) : (
+                    progress
+                  )}
                 </Box>
                 <SongbookList
                   isListOpen={isListOpen}
@@ -382,7 +411,7 @@ export default function NavBar({
         <Flex justifyContent="center" minW="4rem" mr="3">
           {isHost &&
             (timerControls.clock ? (
-              <Timer clock={timerControls.clock} />
+              !revealing && <Timer clock={timerControls.clock} />
             ) : (
               <Button
                 isDisabled={!currentSongbook.current_song_entry}

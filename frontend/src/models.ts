@@ -15,6 +15,7 @@ export type SongMemo = {
 };
 
 export type SongEntry = {
+  requester?: PublicUser;
   id: number;
   created_at: string;
   updated_at: string;
@@ -49,6 +50,7 @@ export type SongCatalogEntry = {
 };
 
 export type Songbook = {
+  last_nav_action_taken_at?: string | null;
   playback_version: number;
   last_advance_automatic: boolean;
   id: number; // we should remove this from the API and only use session_key eventually
@@ -76,6 +78,7 @@ export type SongbookDetails = {
   session_key: string;
   max_active_songs: number;
   title: string;
+  is_active: boolean;
   is_noodle_mode: boolean;
   song_entries: SongEntry[];
   current_song_position: number;
@@ -86,6 +89,7 @@ export type SongbookListItem = {
   session_key: string;
   max_active_songs?: number;
   title: string;
+  is_active: boolean;
   is_noodle_mode: boolean;
   current_song_position: number;
   created_at: string;
@@ -122,6 +126,8 @@ export type UserProfile = {
 
 export type User = {
   id: number;
+  display_name?: string;
+  avatar_url?: string | null;
   first_name: string;
   last_name: string;
   email: string;
@@ -141,6 +147,8 @@ export type SongbookStats = {
 
 export type PublicUser = {
   id: number;
+  display_name?: string;
+  avatar_url?: string | null;
   first_name: string;
   last_initial: string;
   social_auth: {
