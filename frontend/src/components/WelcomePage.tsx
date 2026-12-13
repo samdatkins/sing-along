@@ -108,26 +108,27 @@ export default function WelcomePage({
                     aria-haspopup="dialog"
                     onClick={profile.onOpen}
                     color={colorMode === "light" ? "blue.600" : "blue.200"}
-                    maxW="calc(100% - 0.4em)"
+                    display="inline-flex"
+                    alignItems="center"
+                    gap="0.25em"
+                    maxW="100%"
                     overflowWrap="anywhere"
                     textAlign="left"
                     rounded="sm"
                     _hover={{ textDecoration: "underline" }}
                     _focusVisible={{ boxShadow: "outline" }}
                   >
-                    {greetingName}
+                    <span>{greetingName}</span>
                     <Icon
                       as={MdEdit}
                       aria-hidden
-                      boxSize="0.55em"
-                      ml="2px"
-                      verticalAlign="0.25em"
-                      opacity={0.8}
+                      boxSize="0.6em"
+                      flexShrink={0}
+                      opacity={0.7}
                     />
                   </chakra.button>
                 </>
               )}
-              !
             </Heading>
             {active?.map((book) => (
               <Button
