@@ -30,13 +30,14 @@ import { UseAsyncReturn } from "react-async-hook";
 import { FaFastBackward, FaFastForward } from "react-icons/fa";
 import { Link as RouterLink, useOutlet } from "react-router-dom";
 import { countTabColumns } from "../helpers/tab";
+import { useTimeDisplay } from "../hooks/useTimeDisplay";
 import type { usePlayback } from "../hooks/usePlayback";
 import ColumnMap from "./ColumnMap";
 import HamburgerMenu from "./HamburgerMenu";
 import MemberAvatarGroup from "./MemberAvatarGroup";
 import SongbookList from "./SongbookList";
 import StatsModal from "./StatsModal";
-import { QueueUpdates, SessionTime } from "./PowerHour";
+import { QueueUpdates, SessionTotals } from "./PowerHour";
 import Timer from "./Timer";
 import HeartButton from "./LikeButton";
 import KeyboardShortcutsModal from "./KeyboardShortcutsModal";
@@ -79,6 +80,7 @@ export default function NavBar({
   const addSongModalOutlet = useOutlet();
   const [shouldAnimateHeart, setShouldAnimateHeart] = useState(false);
 
+  const { showTotals, toggleTotals } = useTimeDisplay();
   const currentSongbook = asyncSongbook.result?.data;
   const isHost = !isMobileDevice && currentSongbook?.is_songbook_owner && !currentSongbook.is_noodle_mode;
   const progress = currentSongbook && (
@@ -165,6 +167,7 @@ export default function NavBar({
       >
         <Flex paddingRight="1rem" gap="0.5rem" alignItems="center">
           <HamburgerMenu
+            onToggleTotals={isHost ? toggleTotals : undefined}
             isMobileDevice={isMobileDevice}
             timerControls={timerControls}
             isLive={!!timerControls.clock?.deadline}
@@ -191,6 +194,7 @@ export default function NavBar({
             onClick={onHelpOpen}
           />
           <KeyboardShortcutsModal
+            isHost={!!isHost}
             isOpen={isHelpOpen}
             onClose={onHelpClose}
             isSongbookOwner={
@@ -370,30 +374,25 @@ export default function NavBar({
         width={!isMobileDevice ? "33%" : "10%"}
         justifyContent="space-between"
       >
-        {isHost ? (
-          <SessionTime clock={timerControls.clock} />
-        ) : <Flex />}
-        <Flex>
-          <Flex justifyContent="center">
-            {!isMobileDevice &&
-              !asyncSongbook?.result?.data?.is_noodle_mode &&
-              currentSongbook?.is_songbook_owner && (
-                timerControls.clock ? (
-                  <Timer clock={timerControls.clock} />
-                ) : (
-                  <Button
-                    isDisabled={!currentSongbook.current_song_entry}
-                    onClick={timerControls.start}
-                  >
-                    Start
-                  </Button>
-                )
-              )}
-          </Flex>
+        <Flex flex="1" alignItems="center" justifyContent="flex-end" pr="4">
+          {isHost && showTotals && timerControls.clock && (
+            <SessionTotals clock={timerControls.clock} />
+          )}
         </Flex>
-        {currentSongbook?.is_songbook_owner &&
-        !isMobileDevice &&
-        !asyncSongbook?.result?.data?.is_noodle_mode ? (
+        <Flex justifyContent="center" minW="4rem" mr="3">
+          {isHost &&
+            (timerControls.clock ? (
+              <Timer clock={timerControls.clock} />
+            ) : (
+              <Button
+                isDisabled={!currentSongbook.current_song_entry}
+                onClick={timerControls.start}
+              >
+                Start
+              </Button>
+            ))}
+        </Flex>
+        {isHost ? (
           currentSongbook?.session_key && (
             <>
               <Flex onClick={onStatsOpen}>

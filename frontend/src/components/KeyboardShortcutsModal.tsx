@@ -20,6 +20,7 @@ interface KeyboardShortcutsModalProps {
   isOpen: boolean;
   onClose: () => void;
   isSongbookOwner: boolean;
+  isHost: boolean;
 }
 
 interface Shortcut {
@@ -67,6 +68,7 @@ export default function KeyboardShortcutsModal({
   isOpen,
   onClose,
   isSongbookOwner,
+  isHost,
 }: KeyboardShortcutsModalProps) {
   const generalShortcuts: Shortcut[] = [
     {
@@ -141,6 +143,13 @@ export default function KeyboardShortcutsModal({
       description: "Decrease font size",
     },
   ];
+
+  if (isHost) {
+    ownerShortcuts.splice(1, 0, {
+      keys: <Kbd>T</Kbd>,
+      description: "Show or hide runtime and total paused time",
+    });
+  }
 
   const transposeShortcuts: Shortcut[] = [
     {
