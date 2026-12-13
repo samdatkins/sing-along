@@ -32,7 +32,6 @@ class SongbookSerializer(serializers.ModelSerializer):
             "current_song_entry",
             "playback_version",
             "last_advance_automatic",
-            "last_nav_action_taken_at",
             "id",
             "is_songbook_owner",
             "is_current_song_liked",

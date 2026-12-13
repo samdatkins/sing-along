@@ -411,7 +411,7 @@ export default function NavBar({
         <Flex justifyContent="center" minW="4rem" mr="3">
           {isHost &&
             (timerControls.clock ? (
-              !revealing && <Timer clock={timerControls.clock} />
+              <Timer clock={timerControls.clock} />
             ) : (
               <Button
                 isDisabled={!currentSongbook.current_song_entry}

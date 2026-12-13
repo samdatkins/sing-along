@@ -1,32 +1,6 @@
-import { Avatar, Flex, Heading, Text } from "@chakra-ui/react";
-import { useEffect, useState } from "react";
+import { Avatar, Flex, Text, useColorModeValue } from "@chakra-ui/react";
 import { nameOf, photoOf } from "../helpers/identity";
-import { PublicUser, Songbook } from "../models";
-
-export function revealSeconds(book: Songbook | undefined, now: number) {
-  if (
-    !book?.last_advance_automatic ||
-    !book.last_nav_action_taken_at ||
-    !book.current_song_entry?.requester ||
-    book.is_noodle_mode
-  )
-    return 0;
-  const elapsed = now - Date.parse(book.last_nav_action_taken_at);
-  return elapsed >= 0 && elapsed < 3000
-    ? Math.ceil((3000 - elapsed) / 1000)
-    : 0;
-}
-
-export function useReveal(book?: Songbook) {
-  const [, tick] = useState(0);
-  const seconds = revealSeconds(book, Date.now());
-  useEffect(() => {
-    if (!seconds) return;
-    const interval = setInterval(() => tick((value) => value + 1), 100);
-    return () => clearInterval(interval);
-  }, [seconds]);
-  return seconds;
-}
+import { PublicUser } from "../models";
 
 export function Requester({
   user,
@@ -35,24 +9,36 @@ export function Requester({
   user: PublicUser;
   seconds?: number;
 }) {
+  const background = useColorModeValue("white", "gray.800");
   return (
     <Flex
       align="center"
       justify="center"
-      direction={seconds ? "column" : "row"}
+      bg={seconds ? background : undefined}
+      maxW="100%"
+      borderRadius="xl"
+      px={seconds ? 5 : 0}
+      py={seconds ? 3 : 0}
       gap={seconds ? 4 : 2}
       textAlign="center"
     >
       <Avatar
-        size={seconds ? "2xl" : "xs"}
+        size={seconds ? ["md", "md", "xl"] : "xs"}
         name={nameOf(user)}
         src={photoOf(user)}
         referrerPolicy="no-referrer"
       />
-      <Text fontSize={seconds ? ["2xl", "4xl"] : "sm"} overflowWrap="anywhere">
+      <Text
+        fontSize={seconds ? ["lg", "lg", "3xl"] : "sm"}
+        overflowWrap="anywhere"
+      >
         Requested by <b>{nameOf(user)}</b>
       </Text>
-      {seconds > 0 && <Heading size="4xl">{seconds}</Heading>}
+      {seconds > 0 && (
+        <Text fontSize={["2xl", "2xl", "5xl"]} fontWeight="bold">
+          {seconds}
+        </Text>
+      )}
     </Flex>
   );
 }

@@ -1,6 +1,6 @@
-import { revealSeconds } from "./Requester";
+import { revealSeconds } from "../hooks/useRequesterCountdown";
 import { nameOf, photoOf } from "../helpers/identity";
-import { Songbook, PublicUser } from "../models";
+import { ApplicationState, PublicUser } from "../models";
 
 const now = Date.parse("2026-01-01T00:00:00Z");
 const guest: PublicUser = {
@@ -9,37 +9,33 @@ const guest: PublicUser = {
   last_initial: "S",
   social_auth: [{ picture: "original" }],
 };
-const book = {
-  last_advance_automatic: true,
-  last_nav_action_taken_at: new Date(now).toISOString(),
-  current_song_entry: { requester: guest },
-  is_noodle_mode: false,
-} as Songbook;
+const clock = {
+  phase: ApplicationState.ActionPrompt,
+  deadline: now + 7000,
+  remaining: 7000,
+  startedAt: now,
+  pausedAt: null,
+  pausedMs: 0,
+};
 
-it("counts down only the opening three seconds even after a resync", () => {
+it("adds the requester only for the final five seconds of the seven-second action", () => {
   expect(
-    [0, 1000, 2000, 3000, 30000].map((ms) =>
-      revealSeconds({ ...book }, now + ms)
+    [0, 1999, 2000, 3000, 4000, 5000, 6000, 6999, 7000].map((ms) =>
+      revealSeconds(clock, now + ms)
     )
-  ).toEqual([3, 2, 1, 0, 0]);
+  ).toEqual([0, 0, 5, 4, 3, 2, 1, 1, 0]);
 });
-it("skips the reveal on manual advances, noodle mode and anonymous entries", () => {
-  expect(revealSeconds({ ...book, last_advance_automatic: false }, now)).toBe(
-    0
-  );
-  expect(revealSeconds({ ...book, is_noodle_mode: true }, now)).toBe(0);
+it("freezes while paused and leaves all of preparation and playback clear", () => {
   expect(
-    revealSeconds(
-      {
-        ...book,
-        current_song_entry: {
-          ...book.current_song_entry,
-          requester: undefined,
-        },
-      },
-      now
-    )
-  ).toBe(0);
+    revealSeconds({ ...clock, deadline: null, remaining: 2350 }, now + 9000)
+  ).toBe(3);
+  for (const phase of [
+    ApplicationState.PrepForSong,
+    ApplicationState.ShowSong,
+  ]) {
+    expect(revealSeconds({ ...clock, phase }, now + 3000)).toBe(0);
+  }
+  expect(revealSeconds(null, now)).toBe(0);
 });
 it("uses profile overrides with social identity as a fallback", () => {
   expect(nameOf(guest)).toBe("Andrew S.");

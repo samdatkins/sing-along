@@ -1,6 +1,7 @@
 import { act, create, ReactTestRenderer } from "react-test-renderer";
 import { ApplicationState as Phase, Songbook } from "../models";
 import { nextSongbookSong } from "../services/songs";
+import { useRequesterCountdown } from "./useRequesterCountdown";
 import { sessionTotals, usePlayback } from "./usePlayback";
 
 vi.mock("../services/songs", () => ({ nextSongbookSong: vi.fn() }));
@@ -8,7 +9,9 @@ vi.mock("../services/songs", () => ({ nextSongbookSong: vi.fn() }));
 function snapshot(version: number, automatic = false) {
   return {
     session_key: "ABCD",
-    current_song_entry: { id: version + 10 },
+    current_song_entry: { id: version + 10, position: 1 },
+    song_catalog: [{ id: 20, position: 3, requested_by_id: 2 }],
+    membership_set: [{ user: { id: 2, first_name: "Jamie" } }],
     playback_version: version,
     last_advance_automatic: automatic,
     is_songbook_owner: true,
@@ -16,6 +19,8 @@ function snapshot(version: number, automatic = false) {
   } as Songbook;
 }
 
+const sendCue = vi.fn();
+let countdown: ReturnType<typeof useRequesterCountdown>;
 let playback: ReturnType<typeof usePlayback>;
 let root: ReactTestRenderer;
 const reload = vi.fn(async () => ({ data: snapshot(1, true) }));
@@ -27,6 +32,13 @@ function Host({
   suspended?: boolean;
 }) {
   playback = usePlayback(book, suspended, reload);
+  countdown = useRequesterCountdown(
+    book,
+    suspended ? null : playback.clock,
+    undefined,
+    () => {},
+    sendCue
+  );
   return null;
 }
 
@@ -61,6 +73,30 @@ function tick(ms: number) {
     vi.advanceTimersByTime(ms);
   });
 }
+
+it("adds the next requester during DANCE and clears it for all eight seconds of prep", async () => {
+  tick(60000);
+  tick(1999);
+  expect(sendCue).not.toHaveBeenCalled();
+  for (const seconds of [5, 4, 3, 2, 1]) {
+    tick(seconds === 5 ? 1 : 1000);
+    expect(playback.phase).toBe(Phase.ActionPrompt);
+    expect(countdown?.requester.first_name).toBe("Jamie");
+    expect(countdown?.seconds).toBe(seconds);
+    expect(sendCue).toHaveBeenLastCalledWith(10, 0, seconds);
+  }
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(1000);
+  });
+  act(() => root.update(<Host book={snapshot(1, true)} />));
+  expect(countdown).toBeUndefined();
+  tick(7999);
+  expect(playback.phase).toBe(Phase.PrepForSong);
+  expect(countdown).toBeUndefined();
+  expect(sendCue).toHaveBeenCalledTimes(5);
+  tick(1);
+  expect(playback.phase).toBe(Phase.ShowSong);
+});
 
 it("advances once after 60 + 7 seconds and waits for confirmation before prep", async () => {
   tick(60000);

@@ -1,5 +1,8 @@
 import { MyStats } from "./PowerHour";
-import { Requester, useReveal } from "./Requester";
+import {
+  RequesterCue,
+  useRequesterCountdown,
+} from "../hooks/useRequesterCountdown";
 import { useAttendance } from "../hooks/useAttendance";
 import { Button, Flex, Text, useMediaQuery } from "@chakra-ui/react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -83,7 +86,7 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
 
   const songbook = asyncSongbook?.result?.data;
   useAttendance(songbook?.session_key);
-  const seconds = useReveal(songbook);
+  const [cue, setCue] = useState<RequesterCue>();
   const catalog = songbook?.song_catalog ?? [];
 
   const effectivePosition =
@@ -197,7 +200,8 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
     }
   }, [songbook?.current_song_position, previewPosition]);
 
-  useSongbookWebSocket<Songbook>({
+  const { sendCountdown } = useSongbookWebSocket<Songbook>({
+    onCountdown: setCue,
     sessionKey,
     onMessage: (data) => {
       if (!isPreviewing && !isCommitting) {
@@ -207,6 +211,15 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
       }
     },
   });
+
+  const countdown = useRequesterCountdown(
+    songbook,
+    isMobileDevice || isPreviewing || isCommitting ? null : playback.clock,
+    cue,
+    setCue,
+    sendCountdown
+  );
+  const reveal = !isPreviewing && !isCommitting ? countdown : undefined;
 
   if (asyncSongbook.error && !songbook)
     return (
@@ -237,7 +250,7 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
       <SongbookContext.Provider value={asyncSongbook?.result?.data}>
         <Flex padding="1rem" paddingTop=".5rem" flexDir="column" height="100%">
           <NavBar
-            revealing={!!seconds && !isPreviewing}
+            revealing={!!reveal}
             playback={playback}
             isMobileDevice={isMobileDevice}
             asyncSongbook={asyncSongbook}
@@ -258,30 +271,20 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
             (isMobileDevice || !songbook.is_songbook_owner) && (
               <MyStats book={songbook} />
             )}
-          {seconds > 0 &&
-          songbook?.current_song_entry?.requester &&
-          !isPreviewing ? (
-            <Flex flex={1} align="center" justify="center">
-              <Requester
-                user={songbook.current_song_entry.requester}
-                seconds={seconds}
-              />
-            </Flex>
-          ) : (
-            asyncSongbook?.result?.data.total_songs !== 0 && (
-              <TabContainer
-                asyncSongbook={asyncSongbook}
-                asyncUser={asyncUser}
-                applicationState={playback.phase}
-                firstColDispIndex={firstColDispIndex}
-                columnsOnScreen={columnsOnScreen}
-                fontScale={fontScale}
-                isPreviewing={isPreviewing || isCommitting}
-                bumpDirection={bump?.direction ?? null}
-                bumpKey={bump?.key ?? 0}
-                clearBump={clearBump}
-              />
-            )
+          {songbook?.total_songs !== 0 && (
+            <TabContainer
+              countdown={reveal}
+              asyncSongbook={asyncSongbook}
+              asyncUser={asyncUser}
+              applicationState={playback.phase}
+              firstColDispIndex={firstColDispIndex}
+              columnsOnScreen={columnsOnScreen}
+              fontScale={fontScale}
+              isPreviewing={isPreviewing || isCommitting}
+              bumpDirection={bump?.direction ?? null}
+              bumpKey={bump?.key ?? 0}
+              clearBump={clearBump}
+            />
           )}
         </Flex>
       </SongbookContext.Provider>
