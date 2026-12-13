@@ -20,6 +20,10 @@ function App() {
         />
         <Route path="/live/:sessionKey/preview" element={<SongbookPreview />} />
         <Route path="/live/:sessionKey/add-song" element={<AddSongPage />} />
+        <Route
+          path="/live/songbooks"
+          element={<WelcomePage asyncUser={asyncUser} library />}
+        />
         <Route path="/live/" element={<WelcomePage asyncUser={asyncUser} />} />
         <Route path="/" element={<Navigate to="/live" />} />
       </Routes>

@@ -86,6 +86,7 @@ export type SongbookDetails = {
 };
 
 export type SongbookListItem = {
+  last_used_at: string | null;
   session_key: string;
   max_active_songs?: number;
   title: string;

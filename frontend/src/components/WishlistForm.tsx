@@ -18,7 +18,7 @@ import {
 } from "../services/songs";
 import SongSearchAutocomplete from "./SongSearchAutocomplete";
 
-const COLLAPSED_LIMIT = 5;
+const COLLAPSED_LIMIT = 3;
 
 const WishlistForm = () => {
   const asyncWishlist = useAsync(async () => getWishlistSongs(), []);
@@ -48,7 +48,7 @@ const WishlistForm = () => {
     <Flex direction="column" width="100%" maxW="600px">
       <Flex direction="column" mb="0.5rem" width="100%">
         <Heading size="md" mb="10px">
-          Add to My Wishlist:
+          Add to my wishlist
         </Heading>
         <SongSearchAutocomplete
           onSubmit={handleSongSubmit}
@@ -85,6 +85,8 @@ const WishlistForm = () => {
           {totalCount > COLLAPSED_LIMIT && (
             <Button
               variant="link"
+              colorScheme="blue"
+              aria-expanded={isExpanded}
               size="sm"
               mt="0.5rem"
               onClick={() => setIsExpanded(!isExpanded)}

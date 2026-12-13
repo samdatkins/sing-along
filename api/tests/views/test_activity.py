@@ -142,6 +142,21 @@ class ProfileTests(APITestCase):
             self.client.get("/sign-in/?next=/live/ABCD/"), 'value="/live/ABCD/"'
         )
 
+    def test_songbook_recency_is_personal(self):
+        self.book.is_noodle_mode = True
+        self.book.save()
+        Membership.objects.create(
+            user=self.other, songbook=self.book, last_seen=timezone.now()
+        )
+
+        def last_used():
+            return self.client.get("/api/songbooks/").data["results"][0]["last_used_at"]
+
+        self.assertEqual(last_used(), self.member.created_at)
+        self.member.last_seen = timezone.now() - timedelta(minutes=5)
+        self.member.save()
+        self.assertEqual(last_used(), self.member.last_seen)
+
     def test_live_window_and_membership_on_home_page(self):
         now = timezone.now()
         self.book.created_at = now - timedelta(hours=3, minutes=59)

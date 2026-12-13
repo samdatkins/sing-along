@@ -145,6 +145,7 @@ class SongbookSerializer(serializers.ModelSerializer):
 
 
 class SongbookListSerializer(serializers.ModelSerializer):
+    last_used_at = serializers.SerializerMethodField()
     current_song_position = serializers.IntegerField(read_only=False, required=False)
     total_songs = serializers.SerializerMethodField()
     is_songbook_owner = serializers.SerializerMethodField()
@@ -162,6 +163,7 @@ class SongbookListSerializer(serializers.ModelSerializer):
             "current_song_position",
             "created_at",
             "is_active",
+            "last_used_at",
             "updated_at",
             "total_songs",
             "is_songbook_owner",
@@ -169,6 +171,14 @@ class SongbookListSerializer(serializers.ModelSerializer):
         ]
 
         read_only_fields = ["session_key", "is_active"]
+
+    def get_last_used_at(self, obj):
+        request = self.context.get("request")
+        if request and obj.is_noodle_mode:
+            for member in obj.membership_set.all():
+                if member.user_id == request.user.pk:
+                    return member.last_seen or member.created_at
+        return None
 
     def get_total_songs(self, obj):
         return obj.get_total_song_count()
