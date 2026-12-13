@@ -12,9 +12,9 @@ import {
 import { ChevronDownIcon, ChevronUpIcon } from "@chakra-ui/icons";
 import { useEffect, useRef, useState } from "react";
 import { Songbook } from "../models";
-import type { Clock } from "../hooks/usePlayback";
+import { type Clock, sessionTotals } from "../hooks/usePlayback";
 
-function duration(ms: number) {
+export function duration(ms: number) {
   const seconds = Math.max(0, Math.floor(ms / 1000));
   return [Math.floor(seconds / 60), seconds % 60]
     .map((part) => String(part).padStart(2, "0"))
@@ -23,6 +23,9 @@ function duration(ms: number) {
 
 export function SessionTime({ clock }: { clock: Clock | null }) {
   const [now, setNow] = useState(Date.now);
+  const totals =
+    clock &&
+    sessionTotals(clock, Math.max(now, clock.pausedAt ?? clock.startedAt));
   const accent = useColorModeValue("teal.700", "teal.200");
   const warning = useColorModeValue("orange.700", "orange.200");
   useEffect(() => {
@@ -41,14 +44,19 @@ export function SessionTime({ clock }: { clock: Clock | null }) {
           minute: "2-digit",
         })}
       </Text>
-      {clock && (
+      {totals && (
         <Text fontSize="sm" fontWeight="semibold" color={accent}>
-          Runtime {duration((clock.pausedAt ?? now) - clock.startedAt)}
+          Runtime {duration(totals.runtimeMs)}
+        </Text>
+      )}
+      {totals && (totals.pausedMs > 0 || clock?.pausedAt != null) && (
+        <Text fontSize="sm" fontWeight="semibold">
+          Total paused {duration(totals.pausedMs)}
         </Text>
       )}
       {clock && clock.pausedAt !== null && (
         <Text color={warning} fontWeight="bold">
-          Paused for {duration(now - clock.pausedAt)}
+          This pause {duration(now - clock.pausedAt)}
         </Text>
       )}
     </Box>
@@ -75,9 +83,19 @@ export function QueueUpdates({
       const member = book.membership_set.find(
         (m) => m.user.id === entry.requested_by_id
       );
+      const distance = book.song_catalog.filter(
+        (song) =>
+          song.position > book.current_song_position &&
+          song.position <= entry.position
+      ).length;
       toast({
-        title: (member?.user.first_name || "Someone") + " just added a song!",
-        description: entry.title + " • " + entry.artist,
+        title: (member?.user.first_name || "Someone") + " requested a song!",
+        description:
+          distance === 0
+            ? undefined
+            : distance === 1
+            ? "Up next!"
+            : distance + " songs from now",
         position: "bottom-right",
         status: "success",
         duration: 4500,
@@ -120,7 +138,7 @@ export function QueueUpdates({
         rounded="full"
         fontWeight="bold"
       >
-        {slots} song {slots === 1 ? "slot left" : "slots left"} • Join with{" "}
+        Room for {slots} more {slots === 1 ? "song" : "songs"} • Join with{" "}
         {book.session_key}
       </Text>
     </SlideFade>

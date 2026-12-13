@@ -404,7 +404,7 @@ export default function NavBar({
               {isStatsOpen && (
                 <StatsModal
                   key={String(timerControls.finished)}
-                  finished={timerControls.finished}
+                  finalTotals={timerControls.finalTotals}
                   isOpen={isStatsOpen}
                   onClose={onStatsClose}
                   sessionKey={currentSongbook.session_key}

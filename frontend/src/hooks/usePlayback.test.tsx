@@ -1,7 +1,7 @@
 import { act, create, ReactTestRenderer } from "react-test-renderer";
 import { ApplicationState as Phase, Songbook } from "../models";
 import { nextSongbookSong } from "../services/songs";
-import { usePlayback } from "./usePlayback";
+import { sessionTotals, usePlayback } from "./usePlayback";
 
 vi.mock("../services/songs", () => ({ nextSongbookSong: vi.fn() }));
 
@@ -32,6 +32,16 @@ function Host({
 
 beforeEach(() => {
   vi.useFakeTimers();
+  const storage = new Map<string, string>();
+  vi.stubGlobal("window", new EventTarget());
+  vi.stubGlobal("sessionStorage", {
+    getItem: storage.get.bind(storage),
+    setItem: storage.set.bind(storage),
+    removeItem: storage.delete.bind(storage),
+  });
+  vi.stubGlobal("performance", {
+    getEntriesByType: () => [{ type: "reload" }],
+  });
   vi.stubGlobal("document", { body: { style: { overflow: "" } } });
   vi.mocked(nextSongbookSong).mockResolvedValue("advanced");
   act(() => {
@@ -89,7 +99,8 @@ it("preserves pause time, ignores unrelated updates and resets without navigatio
   expect(playback.clock!.pausedAt).toBe(start + 55000);
   tick(90000);
   act(() => playback.playPauseToggle());
-  expect(playback.clock!.startedAt).toBe(start + 90000);
+  expect(playback.clock!.startedAt).toBe(start);
+  expect(playback.clock!.pausedMs).toBe(90000);
   expect(playback.clock!.pausedAt).toBeNull();
   tick(4000);
   act(() => root.update(<Host book={snapshot(0)} />));
@@ -104,15 +115,20 @@ it("preserves pause time, ignores unrelated updates and resets without navigatio
 it("stops at the end instead of repeatedly advancing", async () => {
   vi.mocked(nextSongbookSong).mockResolvedValueOnce("end");
   reload.mockResolvedValueOnce({ data: snapshot(0) });
+  act(() => playback.playPauseToggle());
+  tick(3000);
+  act(() => playback.playPauseToggle());
   tick(60000);
   await act(async () => {
     await vi.advanceTimersByTimeAsync(7000);
   });
   expect(playback.clock).toBeNull();
   expect(playback.finished).toBe(true);
+  expect(playback.finalTotals).toEqual({ pausedMs: 3000, runtimeMs: 67000 });
   tick(150000);
   act(() => playback.start());
   expect(playback.finished).toBe(false);
+  expect(playback.clock!.pausedMs).toBe(0);
   expect(nextSongbookSong).toHaveBeenCalledOnce();
 });
 
@@ -138,4 +154,50 @@ it("does not retry an expired timer while a request is pending or interrupt a ne
   expect(reload).toHaveBeenCalledOnce();
   tick(50000);
   expect(playback.phase).toBe(Phase.ActionPrompt);
+});
+
+function reloadTab(version = 0) {
+  window.dispatchEvent(new Event("pagehide"));
+  act(() => root.unmount());
+  act(() => {
+    root = create(<Host book={snapshot(version)} />);
+  });
+}
+
+it("restores a running countdown and accumulates pauses across reloads", () => {
+  tick(10000);
+  const deadline = playback.clock!.deadline;
+  reloadTab();
+  expect(playback.clock!.deadline).toBe(deadline);
+  act(() => playback.playPauseToggle());
+  tick(12000);
+  act(() => playback.playPauseToggle());
+  tick(5000);
+  act(() => playback.playPauseToggle());
+  tick(23000);
+  reloadTab();
+  tick(1000);
+  expect(playback.clock!.deadline).toBeNull();
+  expect(playback.clock!.remaining).toBe(45000);
+  expect(sessionTotals(playback.clock!, Date.now())).toEqual({
+    pausedMs: 36000,
+    runtimeMs: 15000,
+  });
+  act(() => playback.playPauseToggle());
+  tick(45000);
+  expect(playback.phase).toBe(Phase.ActionPrompt);
+  expect(playback.clock!.pausedMs).toBe(36000);
+});
+
+it("does not resume a different playback version", () => {
+  reloadTab(1);
+  expect(playback.clock).toBeNull();
+});
+
+it("never resumes a timer on ordinary navigation", () => {
+  vi.stubGlobal("performance", {
+    getEntriesByType: () => [{ type: "navigate" }],
+  });
+  reloadTab();
+  expect(playback.clock).toBeNull();
 });
