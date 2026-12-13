@@ -45,7 +45,7 @@
 
 Rebuild the web image to install Pillow and apply migration `0042_profile_and_activity` before serving the new UI. PostgreSQL stores only the 256 × 256 WebP thumbnail, capped at 64 KiB. Removing a custom photo restores the sign-in picture or initials.
 
-The home page lists a joined sing-along as live for its first hour or for 30 minutes after the last playback navigation. Opening the history alone does not extend that window. Automatic song changes use the first three seconds of preparation to introduce the requester.
+The home page lists a joined sing-along as live for its first four hours or for 30 minutes after the last playback navigation. Opening the history alone does not extend that window. Automatic song changes use the first three seconds of preparation to introduce the requester.
 
 Request and heart stats use existing sing-along entries and exclude deleted entries. Hearts received exclude self-hearts. Attendance and songbook rankings start with the migration. The visible playback page checks in every 15 seconds. Sing-along time counts only during the live window, and songbooks rank by time on screen. Gaps longer than 45 seconds are ignored.
 

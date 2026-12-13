@@ -116,6 +116,23 @@ class ProfileTests(APITestCase):
             self.client.get("/sign-in/?next=/live/ABCD/"), 'value="/live/ABCD/"'
         )
 
+    def test_live_window_and_membership_on_home_page(self):
+        now = timezone.now()
+        self.book.created_at = now - timedelta(hours=3, minutes=59)
+        self.book.save()
+        self.assertTrue(
+            self.client.get("/api/songbooks/").data["results"][0]["is_active"]
+        )
+        self.client.force_authenticate(self.other)
+        self.assertEqual(self.client.get("/api/songbooks/").data["results"], [])
+
+        self.book.created_at = now - timedelta(hours=4)
+        self.assertFalse(self.book.is_active)
+        self.book.last_nav_action_taken_at = now - timedelta(minutes=29)
+        self.assertTrue(self.book.is_active)
+        self.book.last_nav_action_taken_at = now - timedelta(minutes=30)
+        self.assertFalse(self.book.is_active)
+
     def test_opening_history_does_not_make_a_session_live(self):
         self.book.created_at = timezone.now() - timedelta(days=1)
         self.book.save()

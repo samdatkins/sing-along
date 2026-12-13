@@ -76,7 +76,7 @@ class Songbook(SafeDeleteModel, CreatedUpdated):
     def is_active(self):
         # Simply opening history touches updated_at, so use playback activity.
         now = timezone.now()
-        return self.created_at > now - timedelta(hours=1) or (
+        return self.created_at > now - timedelta(hours=4) or (
             self.last_nav_action_taken_at is not None
             and self.last_nav_action_taken_at > now - timedelta(minutes=30)
         )
