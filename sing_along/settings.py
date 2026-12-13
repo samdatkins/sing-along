@@ -268,6 +268,11 @@ LOGGING = {
         },
     },
     "loggers": {
+        "api.playback": {
+            "handlers": ["django.server"],
+            "level": "INFO",
+            "propagate": False,
+        },
         "django": {
             "handlers": ["console", "mail_admins", "console_on_not_debug"],
             "level": "INFO",

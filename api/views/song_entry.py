@@ -1,3 +1,4 @@
+from django.db import transaction
 from django.db.models import Max
 
 from rest_framework import mixins, permissions, status, viewsets
@@ -99,8 +100,10 @@ class SongEntryViewSet(
             serializer.data, status=status.HTTP_201_CREATED, headers=headers
         )
 
+    @transaction.atomic
     def perform_create(self, serializer):
         songbook_id = serializer.validated_data["songbook_id"]
+        Songbook.objects.select_for_update().get(pk=songbook_id)
         max_pos = (
             SongEntry.objects.filter(songbook_id=songbook_id).aggregate(
                 m=Max("position")
@@ -109,8 +112,11 @@ class SongEntryViewSet(
         )
         serializer.save(requested_by=self.request.user, position=max_pos + 1)
 
+    @transaction.atomic
     def perform_destroy(self, instance):
-        songbook = instance.songbook
+        songbook = Songbook.objects.select_for_update().get(pk=instance.songbook_id)
+        current = songbook.get_current_song_entry()
+        deleted_id = instance.pk
         session_key = songbook.session_key
         super().perform_destroy(instance)
 
@@ -121,7 +127,25 @@ class SongEntryViewSet(
                 entry.position = idx
         SongEntry.objects.bulk_update(remaining, ["position"])
 
-        broadcast_songbook_update(session_key)
+        if current and not songbook.is_noodle_mode:
+            # Keep the same entry, or take its successor (predecessor at the end).
+            if current.pk == deleted_id:
+                target = (
+                    remaining[min(current.position, len(remaining)) - 1]
+                    if remaining
+                    else None
+                )
+            else:
+                target = next(entry for entry in remaining if entry.pk == current.pk)
+            if (
+                not target
+                or target.pk != current.pk
+                or target.position != current.position
+            ):
+                songbook.record_navigation(current, target, "delete")
+                songbook.save()
+
+        transaction.on_commit(lambda: broadcast_songbook_update(session_key))
 
     @action(methods=["put", "delete"], detail=True, url_path="like", url_name="like")
     def like(self, request, pk):

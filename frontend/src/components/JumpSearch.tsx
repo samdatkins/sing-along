@@ -55,7 +55,6 @@ export default function JumpSearch({
     if (!song) return;
 
     setIsSubmitting.on();
-    asyncSongbook.reset();
     const success = await setSongbookSong(sessionKey, song.position);
     if (success) {
       setSearchText("");

@@ -1,14 +1,14 @@
-import { Flex } from "@chakra-ui/react";
+import { Flex, useMediaQuery } from "@chakra-ui/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { UseAsyncReturn, useAsync } from "react-async-hook";
 import {
-  ApplicationState,
   DEFAULT_FONT_SCALE,
   MAX_FONT_ONE_COLUMN,
   Songbook,
   SongCatalogEntry,
   User,
 } from "../models";
+import { usePlayback } from "../hooks/usePlayback";
 import NavBar from "./NavBar";
 import TabContainer from "./TabContainer";
 
@@ -27,9 +27,6 @@ interface CurrentSongViewProps {
 
 function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
   const user = asyncUser.result && asyncUser.result.data;
-  const [applicationState, setApplicationState] = useState(
-    ApplicationState.ShowSong
-  );
   const [fontScale, setFontScale] = useState(DEFAULT_FONT_SCALE);
   const [firstColDispIndex, setFirstColDispIndex] = useState(0);
   const columnsOnScreenUserSetting = user
@@ -58,41 +55,41 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
   /** After PATCH + execute, we wait until songbook.current_song_position matches before clearing preview (avoids flash of stale song data). */
   const committedPositionRef = useRef<number | null>(null);
 
-  const advanceToNextAppState = () => {
-    switch (applicationState) {
-      case ApplicationState.ShowSong:
-        setApplicationState(ApplicationState.ActionPrompt);
-        break;
-      case ApplicationState.ActionPrompt:
-        setFirstColDispIndex(0);
-        setApplicationState(ApplicationState.PrepForSong);
-        break;
-      case ApplicationState.PrepForSong:
-        setApplicationState(ApplicationState.ShowSong);
-        break;
-    }
-  };
-
   const { sessionKey } = useParams();
 
-  const asyncSongbook = useAsync(async () => getCurrentSong(sessionKey), [], {
-    setLoading: (state) => ({ ...state, loading: true }),
-  });
-
-  const resetAppState = () => {
-    setFirstColDispIndex(0);
-    if (asyncSongbook?.result?.data?.is_noodle_mode) {
-      setApplicationState(ApplicationState.ShowSong);
-    } else {
-      setApplicationState(ApplicationState.PrepForSong);
+  // A slow HTTP reload can finish after a newer WebSocket update.
+  const latest = useRef<AxiosResponse<Songbook>>();
+  const acceptSnapshot = (response: AxiosResponse<Songbook>) => {
+    const previous = latest.current;
+    if (
+      previous &&
+      previous.data.session_key === response.data.session_key &&
+      previous.data.playback_version > response.data.playback_version
+    ) {
+      return previous;
     }
+    latest.current = response;
+    return response;
   };
+
+  const asyncSongbook = useAsync(
+    async () => acceptSnapshot(await getCurrentSong(sessionKey)),
+    [],
+    { setLoading: (state) => ({ ...state, loading: true }) }
+  );
 
   const songbook = asyncSongbook?.result?.data;
   const catalog = songbook?.song_catalog ?? [];
 
   const effectivePosition = previewPosition ?? songbook?.current_song_position ?? 0;
   const isPreviewing = previewPosition !== null;
+
+  const [isMobileDevice] = useMediaQuery("(max-width: 900px)");
+  const playback = usePlayback(
+    songbook,
+    isPreviewing || isCommitting || isMobileDevice,
+    asyncSongbook.execute
+  );
 
   const previewCatalogEntry: SongCatalogEntry | undefined =
     isPreviewing && catalog.length > 0
@@ -105,11 +102,17 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
       if (!entry || !sessionKey) return;
       setIsCommitting(true);
       try {
-        await setSongbookSong(sessionKey, entry.position);
-        await asyncSongbook.execute();
+        const success = await setSongbookSong(sessionKey, entry.position);
+        const refreshed = await asyncSongbook.execute();
+        if (!success || refreshed.data.current_song_position !== position) {
+          setPreviewPosition(null);
+          setIsCommitting(false);
+          return;
+        }
         liveSongPositionRef.current = position;
         committedPositionRef.current = position;
       } catch {
+        setPreviewPosition(null);
         committedPositionRef.current = null;
         setIsCommitting(false);
       }
@@ -192,7 +195,9 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
     sessionKey,
     onMessage: (data) => {
       if (!isPreviewing && !isCommitting) {
-        asyncSongbook.merge({ result: { data } as AxiosResponse<Songbook> });
+        asyncSongbook.merge({
+          result: acceptSnapshot({ data } as AxiosResponse<Songbook>),
+        });
       }
     },
   });
@@ -214,10 +219,9 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
       <SongbookContext.Provider value={asyncSongbook?.result?.data}>
         <Flex padding="1rem" paddingTop=".5rem" flexDir="column" height="100%">
           <NavBar
+            playback={playback}
+            isMobileDevice={isMobileDevice}
             asyncSongbook={asyncSongbook}
-            advanceToNextAppState={advanceToNextAppState}
-            resetAppState={resetAppState}
-            applicationState={applicationState}
             firstColDispIndex={firstColDispIndex}
             setFirstColDispIndex={setFirstColDispIndex}
             columnsToDisplay={columnsOnScreen}
@@ -234,7 +238,7 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
             <TabContainer
               asyncSongbook={asyncSongbook}
               asyncUser={asyncUser}
-              applicationState={applicationState}
+              applicationState={playback.phase}
               firstColDispIndex={firstColDispIndex}
               columnsOnScreen={columnsOnScreen}
               fontScale={fontScale}

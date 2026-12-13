@@ -59,15 +59,23 @@ export async function getAllSongbooks() {
   );
 }
 
-export async function nextSongbookSong(sessionKey: string | undefined) {
-  if (!sessionKey) return;
-
+export async function nextSongbookSong(
+  sessionKey: string,
+  entryId: number,
+  version: number
+) {
   try {
-    await axios.patch<Songbook>(`/api/songbooks/${sessionKey}/next-song/`);
-    return true;
+    await axios.patch(`/api/songbooks/${sessionKey}/next-song/`, {
+      expected_song_entry_id: entryId,
+      playback_version: version,
+    });
+    return "advanced";
   } catch (error) {
-    console.error(`Couldn't get next song: ${error}`);
-    return false;
+    if (axios.isAxiosError(error) && error.response?.status === 409) {
+      return error.response.data.reason === "end" ? "end" : "stale";
+    }
+    console.error("Couldn't advance song", error);
+    return "failed";
   }
 }
 

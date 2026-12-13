@@ -748,7 +748,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/react@npm:^18.0.25":
+"@types/react-test-renderer@npm:18":
+  version: 18.3.2
+  resolution: "@types/react-test-renderer@npm:18.3.2"
+  dependencies:
+    "@types/react": "npm:^18"
+  checksum: 10c0/a2cb6bd8785082b0c192fcca5ecd7993ea40367710ce51724047f687117993c9f305d5feca8809ed32395dad8549fe68248e58eec335956b21cba687ea684cc0
+  languageName: node
+  linkType: hard
+
+"@types/react@npm:^18, @types/react@npm:^18.0.25":
   version: 18.3.32
   resolution: "@types/react@npm:18.3.32"
   dependencies:
@@ -1724,7 +1733,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"prop-types@npm:^15.6.2, prop-types@npm:^15.7.2, prop-types@npm:^15.8.1":
+"prop-types@npm:^15.6.2, prop-types@npm:^15.8.1":
   version: 15.8.1
   resolution: "prop-types@npm:15.8.1"
   dependencies:
@@ -1759,18 +1768,6 @@ __metadata:
   peerDependencies:
     react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^19.0.0-rc
   checksum: 10c0/7240cfc64b2b1615d1aa4ea050d8aa9c5a427d871eab94cf7e39dba737d89554edb46a53da26c6096cc04d58a29779222bd3790ffb8d21eaa57a85492eaed31b
-  languageName: node
-  linkType: hard
-
-"react-countdown@npm:^2.3.5":
-  version: 2.3.6
-  resolution: "react-countdown@npm:2.3.6"
-  dependencies:
-    prop-types: "npm:^15.7.2"
-  peerDependencies:
-    react: ">= 15"
-    react-dom: ">= 15"
-  checksum: 10c0/defb75cb9802c499eb0d5f6c8c6e4269de1005f9c05d5162bccf45063782fd2f5f87acd95d11f70e623fa75085a546b9d0fb0df27c5287ed6a86334342d903cf
   languageName: node
   linkType: hard
 
@@ -1826,6 +1823,13 @@ __metadata:
   peerDependencies:
     react: "*"
   checksum: 10c0/2170f43031ee7365539f72d4075cbe6c7fbf9a66d6cf4494aa9393b194272da0564f5b19d1b24dbfc567c0ac89f5fe5b8974d92dd83f61e252388dde6a226fb8
+  languageName: node
+  linkType: hard
+
+"react-is@npm:^16.12.0 || ^17.0.0 || ^18.0.0, react-is@npm:^18.3.1":
+  version: 18.3.1
+  resolution: "react-is@npm:18.3.1"
+  checksum: 10c0/f2f1e60010c683479e74c63f96b09fb41603527cd131a9959e2aee1e5a8b0caf270b365e5ca77d4a6b18aae659b60a86150bb3979073528877029b35aecd2072
   languageName: node
   linkType: hard
 
@@ -1914,6 +1918,18 @@ __metadata:
   languageName: node
   linkType: hard
 
+"react-shallow-renderer@npm:^16.15.0":
+  version: 16.15.0
+  resolution: "react-shallow-renderer@npm:16.15.0"
+  dependencies:
+    object-assign: "npm:^4.1.1"
+    react-is: "npm:^16.12.0 || ^17.0.0 || ^18.0.0"
+  peerDependencies:
+    react: ^16.0.0 || ^17.0.0 || ^18.0.0
+  checksum: 10c0/c194d741792e86043a4ae272f7353c1cb9412bc649945c4220c6a101a6ea5410cceb3d65d5a4d750f11a24f7426e8eec7977e8a4e3ad5d3ee235ca2b18166fa8
+  languageName: node
+  linkType: hard
+
 "react-snowfall@npm:^1.2.1":
   version: 1.2.1
   resolution: "react-snowfall@npm:1.2.1"
@@ -1954,6 +1970,19 @@ __metadata:
     "@types/react":
       optional: true
   checksum: 10c0/841938ff16d16a6b76895f4cb2e1fea957e5fe3b30febbf03a54892dae1c9153f2383e231dea0b3ba41192ad2f2849448fa859caccd288943bce32639e971bee
+  languageName: node
+  linkType: hard
+
+"react-test-renderer@npm:18.3.1":
+  version: 18.3.1
+  resolution: "react-test-renderer@npm:18.3.1"
+  dependencies:
+    react-is: "npm:^18.3.1"
+    react-shallow-renderer: "npm:^16.15.0"
+    scheduler: "npm:^0.23.2"
+  peerDependencies:
+    react: ^18.3.1
+  checksum: 10c0/c633558ef9af33bc68f0c4dbb5163a004c4fb9eade7bd0a7cfc0355fb367f36bd9d96533c90b7e85a146be6c525113a15f58683d269e0177ad77e2b04d4fe51c
   languageName: node
   linkType: hard
 
@@ -2109,6 +2138,7 @@ __metadata:
     "@types/node": "npm:^24.0.0"
     "@types/react": "npm:^18.0.25"
     "@types/react-dom": "npm:^18.0.9"
+    "@types/react-test-renderer": "npm:18"
     "@vitejs/plugin-react": "npm:^6.3.1"
     axios: "npm:^1.22.0"
     dayjs: "npm:^1.11.8"
@@ -2116,13 +2146,13 @@ __metadata:
     prettier: "npm:2.8.1"
     react: "npm:^18.2.0"
     react-async-hook: "npm:^4.0.0"
-    react-countdown: "npm:^2.3.5"
     react-dom: "npm:^18.2.0"
     react-icons: "npm:^4.7.1"
     react-qr-code: "npm:^2.0.8"
     react-router-dom: "npm:^7.18.7"
     react-snowfall: "npm:^1.2.1"
     react-spotify-embed: "npm:^2.0.3"
+    react-test-renderer: "npm:18.3.1"
     reconnecting-websocket: "npm:^4.4.0"
     typescript: "npm:^5.9.3"
     usehooks-ts: "npm:^2.9.1"

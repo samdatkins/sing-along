@@ -47,6 +47,8 @@ export type SongCatalogEntry = {
 };
 
 export type Songbook = {
+  playback_version: number;
+  last_advance_automatic: boolean;
   id: number; // we should remove this from the API and only use session_key eventually
   session_key: string;
   max_active_songs: number;
