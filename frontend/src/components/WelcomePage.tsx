@@ -1,6 +1,8 @@
+import { EditIcon } from "@chakra-ui/icons";
 import {
   Button,
   Card,
+  chakra,
   Container,
   Divider,
   Heading,
@@ -41,6 +43,7 @@ export default function WelcomePage({
   const create = useDisclosure();
   const { colorMode, toggleColorMode } = useColorMode();
   const user = asyncUser.result && asyncUser.result.data;
+  const greetingName = user && (user.display_name || user.first_name);
   const books = useAsync(getAllSongbooks, []);
   const active = books.result?.filter(
     (b) => !b.is_noodle_mode && isSongbookActive(b)
@@ -88,11 +91,39 @@ export default function WelcomePage({
           </Button>
         ) : (
           <>
-            <Heading size="lg" overflowWrap="anywhere">
+            <Heading size="lg">
               Welcome
-              {user && (user.display_name || user.first_name)
-                ? ", " + (user.display_name || user.first_name)
-                : ""}
+              {greetingName && (
+                <>
+                  {", "}
+                  <chakra.button
+                    type="button"
+                    aria-label={`Edit profile for ${greetingName}`}
+                    aria-haspopup="dialog"
+                    onClick={profile.onOpen}
+                    color={colorMode === "light" ? "blue.600" : "blue.200"}
+                    position="relative"
+                    maxW="calc(100% - 1.6em)"
+                    overflowWrap="anywhere"
+                    textAlign="left"
+                    rounded="sm"
+                    _hover={{ textDecoration: "underline" }}
+                    _focusVisible={{ boxShadow: "outline" }}
+                  >
+                    {greetingName}
+                    <EditIcon
+                      aria-hidden
+                      position="absolute"
+                      left="100%"
+                      bottom="0"
+                      boxSize="1.25em"
+                      p="0.3em"
+                      ml="0.35em"
+                      opacity={0.8}
+                    />
+                  </chakra.button>
+                </>
+              )}
               !
             </Heading>
             {active?.map((book) => (
