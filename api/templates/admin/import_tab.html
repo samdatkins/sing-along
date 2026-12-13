@@ -1,0 +1,19 @@
+{% extends "admin/base_site.html" %}
+{% block content %}
+<form method="post">{% csrf_token %}
+{% if preview %}
+  <p>Confirm replacement of the URL and tab content. Artist and title will stay unchanged.</p>
+  <h2>Current · {{ song.url }}</h2>
+  <pre class="tab-preview">{{ song.content|default:"No content" }}</pre>
+  <h2>Replacement · {{ tab.url }}</h2>
+  <pre class="tab-preview">{{ tab.content }}</pre>
+  <input type="hidden" name="preview" value="{{ preview }}">
+  <input type="submit" value="Confirm replacement">
+{% else %}
+  {% if confirmation_error %}<p class="errornote">{{ confirmation_error }}</p>{% endif %}
+  {{ form.as_p }}
+  <input type="submit" value="Preview replacement">
+{% endif %}
+<a href="{% url 'admin:api_song_change' song.pk %}">Cancel</a>
+</form>
+{% endblock %}

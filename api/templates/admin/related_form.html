@@ -1,0 +1,10 @@
+{% extends "admin/change_form.html" %}
+{% block form_top %}
+  {{ block.super }}
+  {% if related_lists or import_url %}
+    <nav aria-label="Related records" class="related-records">
+      {% for url, label in related_lists %}<a href="{{ url }}">{{ label }}</a>{% endfor %}
+      {% if import_url %}<a href="{{ import_url }}">Preview and replace tab</a>{% endif %}
+    </nav>
+  {% endif %}
+{% endblock %}

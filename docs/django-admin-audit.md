@@ -1,0 +1,69 @@
+# Django admin audit
+
+13 December 2026 · Sing Along · Django 5.2.13
+
+> This is the original pre-implementation audit. See the [admin guide](../README.md#working-with-django-admin) for current behavior and permissions, and [admin regression tests](../api/tests/test_admin.py) for coverage.
+
+**First fix the likes sort and protect live sessions from direct edits.** Then expose dates and make every application record findable. All nine concrete models in [api/models.py](../api/models.py) already inherit `CreatedUpdated`. The core visibility work needs no schema change.
+
+## What staff can see today
+
+[api/admin.py](../api/admin.py) registers four lists. All four default to descending primary key, have no date filters and omit both timestamps from lists and forms. None of the three inlines shows dates. Higher IDs often coincide with newer records, but imports and edits make that a poor substitute for an explicit date or playlist order.
+
+| Record | Current experience | Main gap |
+| --- | --- | --- |
+| Song | Artist, title, full URL, rating, votes, transpose. Search includes transpose. Memo inline. | No filters. Long URLs take space and numeric substring matches add noise. |
+| Songbook | Session key, title, noodle mode. Search by key or title, filter by member. Membership inline. | Can't see recent activity, owner, size or theme at a glance. |
+| Song entry | Book title, linked song, artist, play time, likes. Search by book title, song and artist. Filters for flag, theme presence and book. Like inline. | Can't distinguish same-title books, inspect queue order, see flags or identify requesters in the list. Likes sort is incorrect. |
+| Song memo | User, song and entire text. Pending-only shortcut and user filter. | No search. Full text is exposed on every row. No way to isolate completed or empty memos. |
+| Membership and Like | Editable inside one parent at a time | No cross-book, cross-song or per-user history of surviving records. |
+| User profile, wishlist song and songbook user position | No admin view | Preferences, wishlist requests and individual noodle-mode positions are invisible. |
+| User | Stock username order, identity fields and staff column. Staff, superuser, active and group filters. | Date joined and last login are editable under Important dates on the change form only. No profile or activity links. |
+
+## Priority 1 · Correctness and safe editing
+
+1. **Sort by a count.** In `SongEntryAdmin`, `obj.likes.count()` runs per row and `admin_order_field = "likes"` sorts by related users. With three entries having 2, 1 and 0 likes, descending returned IDs **1, 2, 1, 3** despite a result count of three. This can push other entries off a page. Annotate the list queryset with `like_count=Count("like")` using the through model's reverse query name, display that value with `@admin.display(ordering="like_count")`, and keep the existing song/book joins. The annotation returned **(1, 2), (2, 1), (3, 0)** in the same fixture. Use distinct counts if further joins multiply rows. Check both directions and pagination.
+2. **Protect the live queue.** The entry form permits a default position of 1, duplicate positions and moving entries between books. Admin deletes skip renumbering, navigation updates and client notifications in [song_entry.py](../api/views/song_entry.py). Like inline writes also skip broadcasts. Initially make entries and likes inspection-only and disable bulk deletion. If staff need repairs, share transactional operations with the API, including book locks, requester attribution, position maintenance, current-song selection and broadcasts after commit. Provide a dedicated flag action if moderation is needed.
+3. **Protect ownership and playback.** [songbook.py](../api/views/songbook.py) creates an owner and uses membership roles for access. Admin can create an ownerless book or remove its last owner. Require at least one owner across the final inline set, including deletions, and guard standalone membership writes too. Keep the session key, shared position, last navigation time, playback version and automatic-advance marker read-only. Prevent stale metadata saves overwriting concurrent navigation by updating only intended fields or locking and reloading. Route mode changes through shared application logic. The playback fields reflect the current working tree including migration 0040.
+4. **Handle deletion consistently.** Song, songbook, entry, profile and wishlist song use soft deletion. Normal lists hide deleted records. In a local fixture, deleting a song left active entries pointing at the hidden song. Deleting a book hid entries but retained memberships, likes and user positions. Prevent deletion of referenced songs pending a cleanup policy. Exclude archived parents explicitly in active child lists and counts, and label inaccessible links. Offer privileged archived inspection separately, with deletion date and cascade status. Before any restore check active key, artist/title, URL, entry and profile conflicts, then reconcile positions. Avoid blanket undelete actions. For users, prefer deactivation and check references before deletion, especially `requested_by` with `DO_NOTHING`.
+5. **Separate tab replacement from routine edits.** The song form accepts two inputs, silently prefers HTML, then replaces content and URL after form validation. [TabScraper](../sing_along/utils/tabs.py) can return no result or raise parsing/network errors. Require exactly one source for an explicit import, constrain fetching to approved HTTPS tab hosts including redirects, bound time and size, preview the target and changed fields, and validate the resulting URL for uniqueness before saving. Return form errors without data loss. Restrict replacement to authorized editors and record the change without raw HTML.
+6. **Limit sensitive data.** Use explicit profile field allowlists. The token authenticates requests in [token.py](../api/views/authentication/token.py), so exclude it from forms, searches, logs and exports. Show only whether one is configured if needed. Gate personal memos, user data and membership management separately. Apply permissions to inlines, counts, links and autocomplete as well as lists. Keep auth and permission management restricted to trusted admins.
+
+## Priority 2 · List and filter design
+
+These defaults assume catalog lookup for songs, live support for books, queue inspection for entries and recent activity for people and requests. Set `ModelAdmin.ordering` locally so API behavior stays unchanged. Append a unique ID tie-breaker wherever needed. Keep unknown numeric values and never-logged-in users last when sorting by those fields.
+
+**Common to all nine app models** — show Created and Updated in a read-only detail section and on existing inline rows. Include sortable Created on every list, plus sortable Updated for mutable records. Provide date filters for both, with a date hierarchy on the primary date for busy lists. Label the timezone (currently UTC) and show seconds on detail. Include exact record ID lookup everywhere. Each field below should be sortable when it has a meaningful scalar value, including linked labels and annotated counts.
+
+| List | Default order | Useful columns beyond dates | Filters and search |
+| --- | --- | --- | --- |
+| Users | Joined newest first | Username, email, name, active, staff, joined, last login | Keep identity search and existing filters. Add joined, last login, never logged in and missing profile. |
+| Songs | Artist, title A–Z | Artist, title, rating, votes, transpose, has tab, has Spotify ID, active entry count | Search artist, title, URL and Spotify ID. Filter missing content or Spotify ID, exact transpose including unset, rating and vote ranges. Keep full URL on detail. |
+| Songbooks | Updated newest first | Title, key, mode, theme, owner(s), member and active entry counts, shared position, last navigation | Search title, key, theme, owner/member username. Filter mode, theme presence, last navigation, empty books and missing owners. Link to the exact queue. |
+| Song entries | Book title, book ID, position ascending | Book with key, position, song, artist, requester, flagged, likes, play time | Search book key/title, song, artist, requester. Filter exact book, mode, theme presence, flag yes/no/unknown, requester present, likes present and play time set. |
+| Song memos | Pending first, oldest pending first, then most recently updated | Status, user, song, artist, short preview | Search username, song and artist. Allow text search only for authorized readers. Filter pending, written and empty. |
+| Memberships | Newest joined first | Book with key, username, role | Search book title/key and user. Filter owner/participant and mode. Order the book inline by role then username. |
+| Likes | Newest first | User, song, artist, book with key, entry link | Search user, song, artist, book title/key. Filter exact book, song or user via linked lists. |
+| User profiles | Updated newest first | User, chords shown, day mode, columns | Search identity. Filter chords, day mode and column count. Link from User and show preferences there. |
+| Wishlist songs | Newest first | User, artist, title | Search username, artist and title. Filter by user via link. Offer an exact catalog-match filter if useful for fulfillment. |
+| Songbook user positions | Updated newest first | Book with key, user, saved position, mode | Search user and book title/key. Filter mode and stale position. Keep read-only and distinguish saved from effective position. |
+
+Use `date_joined` for the local user account, separate from profile creation and social identity creation. Subclass Django's `UserAdmin`, preserve its password and add forms, and make joined and last login read-only on existing users. There is no stock user update timestamp. Last login does not indicate last app activity.
+
+A book's Updated date tracks saves to the book. Individual noodle-mode navigation updates the user's position instead. Entry reorder and delete use `bulk_update(..., ["position"])`, which leaves entry Updated unchanged. If position changes should count as edits, explicitly set the timestamp on changed rows. The [legacy loader](../api/db_util.py) passes entry creation time to an auto-created field, so verify imported dates before treating them as historic request times. Admin history alone does not cover API writes or deleted likes.
+
+## Priority 3 · Navigation, scale and polish
+
+- Give books a readable title plus session key and entries a book, position and song label. Both currently fall back to generic object IDs. Make the primary link open its own record, with separate links to related records. From User, link to filtered memberships, requests, likes, memos, wishlist and positions. From Song, link to entries and memos. Use immutable IDs in links.
+- Replace the all-books sidebar and full member/user lists with searchable lookups or exact-ID drill-down links. The current book filter loads every active book and labels by title alone. Validate filter inputs. Use autocomplete or raw IDs for large foreign keys, including inline users and memo songs. Keep the existing entry raw IDs until autocomplete is ready. Set inline extras to zero and use filtered lists for large collections.
+- Use explicit related-field ordering for user, song and book labels. Join requester and other displayed foreign keys. Prefetch owner names. Count distinct active entries and members independently to avoid inflated totals. Defer large song content on lists and test search, count and date queries on representative PostgreSQL data before adding indexes.
+- Derive memo status from the exact `"pending"` sentinel in [song.py](../api/views/song.py), treating null and blank separately from written notes. If literal “pending” needs to be valid content, introduce a separate status field. Treat missing tab content as both null and empty. Keep zero transpose distinct from unset.
+- **Other registered screens.** Keep Groups alphabetical and searchable by name. Django groups lack creation dates. If exact creation is required going forward, capture it separately and mark unknown historical dates honestly. Social associations for users already show created and modified dates. Sort by newest created, add date filters and provider UID search, and hide raw provider data. Restrict technical Nonce and Association screens or remove them from routine navigation. If retained, sort by timestamp or issued time descending, format as UTC and exclude secrets. These protocol times have different semantics from account creation.
+
+## Verification and rollout
+
+1. Add admin regression tests before changing writes. Exercise list and detail GETs, both sort directions, tied values, nulls, duplicate book titles, combined date filters, exact IDs, related searches and inline dates. Assert a constant number of list queries as entries grow, with unique rows and correct totals.
+2. Test staff with view-only, editor and administrator permissions, including direct URLs and POSTs. Verify no token exposure, no ownerless saves, no unauthorized bulk actions, safe import errors and correct archived-parent behavior.
+3. Test queue changes against PostgreSQL with concurrent navigation, deletion of the current entry, reorder, noodle mode and after-commit broadcasts. Smoke-test a large catalog and narrow screens before rollout.
+
+**Audit scope.** Reviewed the working tree, installed admin registrations, generated forms, filters and model/view write paths. `manage.py check` passed. Used Django's actual changelist with synthetic records in isolated in-memory SQLite. Reading likes for three unsorted rows took four queries including the list fetch. No dedicated admin tests were found. Production data, deployed role assignments, browser layout and PostgreSQL query plans were not inspected. No application code or database records were changed.

@@ -1,6 +1,6 @@
 import json
 
-from django.db.utils import IntegrityError
+from django.db import IntegrityError, transaction
 
 from api.models import Song, Songbook, SongEntry
 
@@ -48,12 +48,15 @@ def load_songbooks_and_entries(filename, tries=10):
             continue
 
         try:
-            SongEntry.objects.create(
-                songbook=songbook,
-                song=song,
-                play_time=song_entry["play_time"],
-                created_at=song_entry["song_entry_created_at"],
-            )
+            with transaction.atomic():
+                entry = SongEntry.objects.create(
+                    songbook=songbook,
+                    song=song,
+                    play_time=song_entry["play_time"],
+                )
+                # auto_now_add overwrites timestamps supplied to create().
+                if created_at := song_entry["song_entry_created_at"]:
+                    SongEntry.objects.filter(pk=entry.pk).update(created_at=created_at)
         except IntegrityError:
             print(
                 f"Couldn't add duplicate entry for {song_entry['url']}, {song_entry['songbook_title']}"
