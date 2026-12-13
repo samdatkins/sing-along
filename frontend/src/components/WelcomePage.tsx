@@ -210,7 +210,11 @@ export default function WelcomePage({
               <Button onClick={() => books.execute()}>Retry</Button>
             </Text>
           ) : library ? (
-            <ViewAllSongbooks songbooks={books.result} onOpen={create.onOpen} />
+            <ViewAllSongbooks
+              songbooks={books.result}
+              currentUser={user || undefined}
+              onOpen={create.onOpen}
+            />
           ) : (
             <RecentSongbooks songbooks={songbooks} />
           )}
@@ -225,10 +229,7 @@ export default function WelcomePage({
       <SettingsModal
         asyncUser={asyncUser}
         isOpen={profile.isOpen}
-        onClose={() => {
-          profile.onClose();
-          books.execute();
-        }}
+        onClose={profile.onClose}
       />
     </Container>
   );

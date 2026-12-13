@@ -25,7 +25,7 @@ import { BsFillJournalBookmarkFill } from "react-icons/bs";
 
 import { RxLapTimer } from "react-icons/rx";
 import { Link } from "react-router-dom";
-import { SongbookListItem } from "../models";
+import { SongbookListItem, User } from "../models";
 
 dayjs.extend(relativeTime);
 
@@ -101,9 +101,11 @@ type TypeFilter = "all" | "songbooks" | "sing-alongs";
 
 const ViewAllSongbooks = ({
   songbooks,
+  currentUser,
   onOpen,
 }: {
   songbooks?: SongbookListItem[];
+  currentUser?: User;
   onOpen: () => void;
 }) => {
   const [searchText, setSearchText] = useState("");
@@ -188,16 +190,20 @@ const ViewAllSongbooks = ({
         {songbook.is_songbook_owner && (
           <AvatarGroup size="sm" max={6} mt="10px" justifyContent="center">
             {songbook.membership_set?.length &&
-              songbook.membership_set.map((member) => (
-                <Avatar
-                  color={avatarColor}
-                  bg={avatarBg}
-                  key={member.user.id}
-                  name={nameOf(member.user)}
-                  referrerPolicy="no-referrer"
-                  src={photoOf(member.user)}
-                />
-              ))}
+              songbook.membership_set.map(({ user }) => {
+                const profile =
+                  currentUser?.id === user.id ? currentUser : user;
+                return (
+                  <Avatar
+                    color={avatarColor}
+                    bg={avatarBg}
+                    key={user.id}
+                    name={nameOf(profile)}
+                    referrerPolicy="no-referrer"
+                    src={photoOf(profile)}
+                  />
+                );
+              })}
           </AvatarGroup>
         )}
         <Flex direction="column" height="100%" justifyContent="end">
