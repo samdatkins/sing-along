@@ -1,6 +1,7 @@
 from rest_framework import serializers
 
 from api.models import Membership, Songbook, SongbookUserPosition
+from api.serializers.user import PublicUserSerializer
 from api.serializers.membership import MembershipSerializer
 from api.serializers.song_entry import SongEntrySerializer
 
@@ -93,7 +94,14 @@ class SongbookSerializer(serializers.ModelSerializer):
         song_entry = obj.get_current_song_entry(position_override=user_pos)
         if song_entry is None:
             return None
-        return SongEntrySerializer(song_entry).data
+        data = SongEntrySerializer(song_entry).data
+        if not obj.is_noodle_mode and song_entry.requested_by_id:
+            requester = next(
+                (member.user for member in obj.membership_set.all()
+                 if member.user_id == song_entry.requested_by_id), None
+            )
+            data["requester"] = PublicUserSerializer(requester or song_entry.requested_by).data
+        return data
 
     def get_is_songbook_owner(self, obj):
         user = None
@@ -136,6 +144,7 @@ class SongbookSerializer(serializers.ModelSerializer):
 
 
 class SongbookListSerializer(serializers.ModelSerializer):
+    last_used_at = serializers.SerializerMethodField()
     current_song_position = serializers.IntegerField(read_only=False, required=False)
     total_songs = serializers.SerializerMethodField()
     is_songbook_owner = serializers.SerializerMethodField()
@@ -152,13 +161,23 @@ class SongbookListSerializer(serializers.ModelSerializer):
             "is_noodle_mode",
             "current_song_position",
             "created_at",
+            "is_active",
+            "last_used_at",
             "updated_at",
             "total_songs",
             "is_songbook_owner",
             "membership_set",
         ]
 
-        extra_kwargs = {"session_key": {"read_only": True}}
+        read_only_fields = ["session_key", "is_active"]
+
+    def get_last_used_at(self, obj):
+        request = self.context.get("request")
+        if request and obj.is_noodle_mode:
+            for member in obj.membership_set.all():
+                if member.user_id == request.user.pk:
+                    return member.last_seen or member.created_at
+        return None
 
     def get_total_songs(self, obj):
         return obj.get_total_song_count()
@@ -214,9 +233,10 @@ class SongbookDetailSerializer(serializers.ModelSerializer):
             "song_entries",
             "current_song_position",
             "created_at",
+            "is_active",
         ]
 
-        extra_kwargs = {"session_key": {"read_only": True}}
+        read_only_fields = ["session_key", "is_active"]
 
     def get_current_song_position(self, obj):
         if not obj.is_noodle_mode:

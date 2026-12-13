@@ -15,6 +15,7 @@ export type SongMemo = {
 };
 
 export type SongEntry = {
+  requester?: PublicUser;
   id: number;
   created_at: string;
   updated_at: string;
@@ -76,6 +77,7 @@ export type SongbookDetails = {
   session_key: string;
   max_active_songs: number;
   title: string;
+  is_active: boolean;
   is_noodle_mode: boolean;
   song_entries: SongEntry[];
   current_song_position: number;
@@ -83,9 +85,11 @@ export type SongbookDetails = {
 };
 
 export type SongbookListItem = {
+  last_used_at: string | null;
   session_key: string;
   max_active_songs?: number;
   title: string;
+  is_active: boolean;
   is_noodle_mode: boolean;
   current_song_position: number;
   created_at: string;
@@ -122,6 +126,8 @@ export type UserProfile = {
 
 export type User = {
   id: number;
+  display_name?: string;
+  avatar_url?: string | null;
   first_name: string;
   last_name: string;
   email: string;
@@ -141,6 +147,8 @@ export type SongbookStats = {
 
 export type PublicUser = {
   id: number;
+  display_name?: string;
+  avatar_url?: string | null;
   first_name: string;
   last_initial: string;
   social_auth: {

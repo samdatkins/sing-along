@@ -81,6 +81,7 @@ export default function TabDisplay({
 
   const handleKeyPress = useCallback(
     (event: any) => {
+      if (event.target instanceof HTMLElement && event.target.closest("[role=dialog]")) return;
       if (event.key === "+") {
         handleTransposeChange(1);
       } else if (event.key === "-") {

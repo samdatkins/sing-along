@@ -1,3 +1,4 @@
+import { nameOf, photoOf } from "../helpers/identity";
 import { Avatar, AvatarGroup, Flex, useColorModeValue } from "@chakra-ui/react";
 import { Member } from "../models";
 
@@ -18,9 +19,9 @@ const MemberAvatarGroup = ({ membersList }: MemberAvatarGroupProps) => {
             return (
               <Avatar
                 {...avatarBackgroundStyle}
-                name={`${member.user.first_name} ${member.user.last_initial}`}
+                name={nameOf(member.user)}
                 referrerPolicy="no-referrer"
-                src={member.user.social_auth?.[0]?.picture}
+                src={photoOf(member.user)}
                 key={member.user.id}
               />
             );

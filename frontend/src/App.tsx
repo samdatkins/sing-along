@@ -3,15 +3,13 @@ import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import AddSongPage from "./components/AddSongPage";
 import CurrentSongView from "./components/CurrentSongView";
 import WelcomePage from "./components/WelcomePage";
-import { getAllSongbooks, getUserDetails } from "./services/songs";
+import { getUserDetails } from "./services/songs";
 import SongbookPreview from "./components/SongbookPreview";
 
 function App() {
   const asyncUser = useAsync(getUserDetails, [], {
     setLoading: (state) => ({ ...state, loading: true }),
   });
-  const asyncSongbooks = useAsync(async () => getAllSongbooks(), []);
-  const songbooks = asyncSongbooks.result?.data.results;
 
   return (
     <BrowserRouter>
@@ -23,9 +21,10 @@ function App() {
         <Route path="/live/:sessionKey/preview" element={<SongbookPreview />} />
         <Route path="/live/:sessionKey/add-song" element={<AddSongPage />} />
         <Route
-          path="/live/"
-          element={<WelcomePage asyncUser={asyncUser} songbooks={songbooks} />}
+          path="/live/songbooks"
+          element={<WelcomePage asyncUser={asyncUser} library />}
         />
+        <Route path="/live/" element={<WelcomePage asyncUser={asyncUser} />} />
         <Route path="/" element={<Navigate to="/live" />} />
       </Routes>
     </BrowserRouter>

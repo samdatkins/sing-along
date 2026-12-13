@@ -80,7 +80,7 @@ export function QueueUpdates({
           song.position <= entry.position
       ).length;
       toast({
-        title: (member?.user.first_name || "Someone") + " requested a song!",
+        title: (member?.user.display_name || member?.user.first_name || "Someone") + " requested a song!",
         description:
           distance === 0
             ? undefined

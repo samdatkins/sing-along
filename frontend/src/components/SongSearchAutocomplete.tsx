@@ -33,7 +33,7 @@ import {
 
 type SongSearchAutocompleteProps = {
   onSubmit: (song: Song) => Promise<boolean>;
-  session_key: string;
+  session_key?: string;
   songRequestInput: React.MutableRefObject<null>;
 };
 
@@ -107,9 +107,9 @@ export default function SongSearchAutocomplete({
     <>
       <InputGroup size="md">
         <Input
-          m="1rem"
+          m={session_key ? "1rem" : "0"}
           mt="0"
-          placeholder="Lynyrd Skynyrd - Free Bird"
+          placeholder={session_key ? "Lynyrd Skynyrd - Free Bird" : "Search for a song or artist"}
           ref={songRequestInput}
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
@@ -130,7 +130,7 @@ export default function SongSearchAutocomplete({
             }
           }}
         />
-        <InputRightElement m="1rem" mt="0">
+        <InputRightElement m={session_key ? "1rem" : "0"} mt="0">
           {asyncSongSearch.loading ? (
             <Spinner />
           ) : (
@@ -152,7 +152,7 @@ export default function SongSearchAutocomplete({
           bg="gray.100"
           borderRadius="md"
           overflow="hidden"
-          m="1rem"
+          m={session_key ? "1rem" : "0"}
           mt="0"
         >
           {typeof asyncSongSearch?.result !== "string" &&

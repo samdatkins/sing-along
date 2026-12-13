@@ -3,10 +3,13 @@ import { AxiosResponse } from "axios";
 import { UseAsyncReturn } from "react-async-hook";
 import { ApplicationState, Songbook, User } from "../models";
 
+import type { Countdown } from "../hooks/useRequesterCountdown";
+import { NextRequester } from "./Requester";
 import ActionPrompt from "./ActionPrompt";
 import TabDisplay, { useBumpAnimation } from "./TabDisplay";
 
 interface TabsProps {
+  countdown?: Countdown;
   asyncSongbook: UseAsyncReturn<AxiosResponse<Songbook, any>, never[]>;
   applicationState: ApplicationState;
   firstColDispIndex: number;
@@ -20,6 +23,7 @@ interface TabsProps {
 }
 
 function TabContainer({
+  countdown,
   asyncSongbook,
   applicationState,
   firstColDispIndex,
@@ -37,21 +41,24 @@ function TabContainer({
 
   return (
     <>
-      {applicationState === ApplicationState.ActionPrompt && (
+      {(applicationState === ApplicationState.ActionPrompt || countdown) && (
         <ActionPrompt
           text={asyncSongbook.result?.data.action_verb || "DANCE"}
-          animate={true}
+          animate={applicationState === ApplicationState.ActionPrompt}
         />
       )}
       {applicationState === ApplicationState.PrepForSong && (
-        <ActionPrompt text="¡GET READY!" animate={false} />
+        <ActionPrompt text="¡GET READY!" animate={false} preparation />
       )}
-      <Box ref={bumpRef} p="1rem 1rem 0 1rem" width="100%" height="100%" overflow="hidden">
-        <SkeletonText
-          noOfLines={80}
-          isLoaded={!showSkeleton}
-          spacing="4"
-        />
+      <Box
+        ref={bumpRef}
+        position="relative"
+        p="1rem 1rem 0 1rem"
+        width="100%"
+        height="100%"
+        overflow={countdown ? "auto" : "hidden"}
+      >
+        <SkeletonText noOfLines={80} isLoaded={!showSkeleton} spacing="4" />
         {!isPreviewing && (
           <TabDisplay
             tab={tab}
@@ -65,6 +72,7 @@ function TabContainer({
           />
         )}
       </Box>
+      {countdown && <NextRequester user={countdown.requester} />}
     </>
   );
 }

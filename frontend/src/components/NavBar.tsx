@@ -1,4 +1,10 @@
-import { AddIcon, Icon, QuestionOutlineIcon, WarningTwoIcon } from "@chakra-ui/icons";
+import { RequesterAvatar } from "./Requester";
+import {
+  AddIcon,
+  Icon,
+  QuestionOutlineIcon,
+  WarningTwoIcon,
+} from "@chakra-ui/icons";
 import {
   Box,
   Button,
@@ -18,12 +24,7 @@ import {
 import { keyframes } from "@emotion/react";
 import { useEffect, useMemo, useState } from "react";
 import { BsSuitHeartFill } from "react-icons/bs";
-import {
-  LINES_PER_COLUMN,
-  SongCatalogEntry,
-  Songbook,
-  User,
-} from "../models";
+import { LINES_PER_COLUMN, SongCatalogEntry, Songbook, User } from "../models";
 
 import { AxiosResponse } from "axios";
 import { UseAsyncReturn } from "react-async-hook";
@@ -82,9 +83,19 @@ export default function NavBar({
 
   const { showTotals, toggleTotals } = useTimeDisplay();
   const currentSongbook = asyncSongbook.result?.data;
-  const isHost = !isMobileDevice && currentSongbook?.is_songbook_owner && !currentSongbook.is_noodle_mode;
+  const compactHeader =
+    isMobileDevice &&
+    !isPreviewing &&
+    !!currentSongbook?.current_song_entry?.requester;
+  const isHost =
+    !isMobileDevice &&
+    currentSongbook?.is_songbook_owner &&
+    !currentSongbook.is_noodle_mode;
   const progress = currentSongbook && (
-    <>{currentSongbook.title} - (song {effectivePosition} of {currentSongbook.total_songs})</>
+    <>
+      {currentSongbook.title} - (song {effectivePosition} of{" "}
+      {currentSongbook.total_songs})
+    </>
   );
   const likesCount =
     asyncSongbook?.result?.data?.current_song_entry?.likes_count;
@@ -128,7 +139,8 @@ export default function NavBar({
     [fontScale, asyncSongbook.result?.data?.current_song_entry?.song?.content]
   );
 
-  const showStats = isHost && (timerControls.finished || currentSongbook.total_songs === 0);
+  const showStats =
+    isHost && (timerControls.finished || currentSongbook.total_songs === 0);
   useEffect(() => {
     if (showStats) onStatsOpen();
   }, [showStats, onStatsOpen]);
@@ -165,7 +177,13 @@ export default function NavBar({
         justifyContent="space-between"
         width={!isMobileDevice ? "33%" : "12%"}
       >
-        <Flex paddingRight="1rem" gap="0.5rem" alignItems="center">
+        <Flex
+          direction={compactHeader ? "column" : "row"}
+          paddingRight={compactHeader ? 0 : "1rem"}
+          gap="0.5rem"
+          alignItems="center"
+          justify="center"
+        >
           <HamburgerMenu
             onToggleTotals={isHost ? toggleTotals : undefined}
             isMobileDevice={isMobileDevice}
@@ -253,7 +271,7 @@ export default function NavBar({
               <Text
                 as="h2"
                 display="inline-block"
-                fontSize="2xl"
+                fontSize={compactHeader ? "xl" : "2xl"}
                 align="center"
               >
                 <HStack spacing="8px" justifyContent="center">
@@ -261,6 +279,13 @@ export default function NavBar({
                     currentSongbook?.current_song_entry?.is_flagged && (
                       <WarningTwoIcon />
                     )}{" "}
+                  {!isPreviewing &&
+                    currentSongbook.current_song_entry?.requester && (
+                      <RequesterAvatar
+                        key={currentSongbook.current_song_entry.id}
+                        user={currentSongbook.current_song_entry.requester}
+                      />
+                    )}
                   <Link
                     fontWeight="bold"
                     target="_blank"
@@ -325,7 +350,9 @@ export default function NavBar({
                 )}
                 <Box
                   onClick={handleSongbookClick}
-                  cursor={currentSongbook.is_songbook_owner ? "pointer" : "default"}
+                  cursor={
+                    currentSongbook.is_songbook_owner ? "pointer" : "default"
+                  }
                   textAlign="center"
                   fontSize="1.5xl"
                 >
@@ -337,7 +364,9 @@ export default function NavBar({
                     >
                       {progress}
                     </QueueUpdates>
-                  ) : progress}
+                  ) : (
+                    progress
+                  )}
                 </Box>
                 <SongbookList
                   isListOpen={isListOpen}

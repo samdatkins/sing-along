@@ -1,31 +1,19 @@
-import logging
-
 from django.contrib.auth import get_user_model
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import generics
-from social_django.models import UserSocialAuth
 
 from api.models import UserProfile
 from api.serializers.user import UserSerializer
 
-logger = logging.getLogger(__name__)
 
-
+@method_decorator(ensure_csrf_cookie, name="get")
 class UserView(generics.RetrieveUpdateAPIView):
-    """
-    API endpoint that allows all standard interactions with Songs.
-    """
-
-    queryset = get_user_model().objects.select_related("userprofile").all()
+    queryset = get_user_model().objects.select_related("userprofile")
     serializer_class = UserSerializer
 
     def get_object(self):
-        user = self.request.user
-        user.social = UserSocialAuth.objects.get(user_id=user.pk)
-
-        try:
-            profile = user.userprofile
-        except UserProfile.DoesNotExist:
-            profile = UserProfile.objects.create(user=user)
-
+        user = self.get_queryset().get(pk=self.request.user.pk)
+        if not hasattr(user, "userprofile"):
+            user.userprofile, _ = UserProfile.objects.get_or_create(user=user)
         return user
-

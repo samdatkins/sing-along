@@ -2,6 +2,8 @@ import logging
 import random
 import secrets
 import string
+import uuid
+from datetime import timedelta
 
 from django.contrib.auth import get_user_model
 from django.contrib.postgres.indexes import GinIndex
@@ -69,6 +71,15 @@ class Songbook(SafeDeleteModel, CreatedUpdated):
 
     def __str__(self):
         return f"{self.title} ({self.session_key})"
+
+    @property
+    def is_active(self):
+        # Simply opening history touches updated_at, so use playback activity.
+        now = timezone.now()
+        return self.created_at > now - timedelta(hours=4) or (
+            self.last_nav_action_taken_at is not None
+            and self.last_nav_action_taken_at > now - timedelta(minutes=30)
+        )
 
     def _resolve_entry_at_position(self, position):
         """Return the song entry at *position*, clamping to the nearest valid
@@ -236,6 +247,9 @@ class SongEntry(SafeDeleteModel, CreatedUpdated):
 
 
 class Membership(CreatedUpdated):
+    active_seconds = models.PositiveIntegerField(default=0, editable=False)
+    last_seen = models.DateTimeField(null=True, blank=True, editable=False)
+
     class MemberType(models.TextChoices):
         OWNER = "OW"
         PARTICIPANT = "PT"
@@ -273,7 +287,15 @@ class SongbookUserPosition(CreatedUpdated):
     )
 
 
+class Avatar(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    image = models.BinaryField()
+
+
 class UserProfile(SafeDeleteModel, CreatedUpdated):
+    display_name = models.CharField(max_length=40, blank=True)
+    avatar = models.OneToOneField(Avatar, null=True, blank=True, on_delete=models.SET_NULL)
+
     user = models.OneToOneField(get_user_model(), on_delete=models.CASCADE)
     is_showing_chords = models.BooleanField(blank=True, null=False, default=False)
     columns_to_display = models.IntegerField(blank=True, null=False, default=2)

@@ -1,5 +1,10 @@
 import { MyStats } from "./PowerHour";
-import { Flex, useMediaQuery } from "@chakra-ui/react";
+import {
+  RequesterCue,
+  useRequesterCountdown,
+} from "../hooks/useRequesterCountdown";
+import { useAttendance } from "../hooks/useAttendance";
+import { Button, Flex, Text, useMediaQuery } from "@chakra-ui/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { UseAsyncReturn, useAsync } from "react-async-hook";
 import {
@@ -80,9 +85,12 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
   );
 
   const songbook = asyncSongbook?.result?.data;
+  useAttendance(songbook?.session_key);
+  const [cue, setCue] = useState<RequesterCue>();
   const catalog = songbook?.song_catalog ?? [];
 
-  const effectivePosition = previewPosition ?? songbook?.current_song_position ?? 0;
+  const effectivePosition =
+    previewPosition ?? songbook?.current_song_position ?? 0;
   const isPreviewing = previewPosition !== null;
 
   const [isMobileDevice] = useMediaQuery("(max-width: 900px)");
@@ -192,7 +200,8 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
     }
   }, [songbook?.current_song_position, previewPosition]);
 
-  useSongbookWebSocket<Songbook>({
+  const { sendCountdown } = useSongbookWebSocket<Songbook>({
+    onCountdown: setCue,
     sessionKey,
     onMessage: (data) => {
       if (!isPreviewing && !isCommitting) {
@@ -202,6 +211,27 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
       }
     },
   });
+
+  const countdown = useRequesterCountdown(
+    songbook,
+    isMobileDevice || isPreviewing || isCommitting ? null : playback.clock,
+    cue,
+    setCue,
+    sendCountdown
+  );
+  const reveal = !isPreviewing && !isCommitting ? countdown : undefined;
+
+  if (asyncSongbook.error && !songbook)
+    return (
+      <Flex align="center" direction="column" p={8} gap={4}>
+        <Text>
+          Couldn’t join this sing-along. Check your code or try again.
+        </Text>
+        <Button as="a" href="/live/">
+          Back to home
+        </Button>
+      </Flex>
+    );
 
   return (
     <>
@@ -218,7 +248,13 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
         />
       )}
       <SongbookContext.Provider value={asyncSongbook?.result?.data}>
-        <Flex padding="1rem" paddingTop=".5rem" flexDir="column" height="100%">
+        <Flex
+          padding="1rem"
+          paddingTop=".5rem"
+          flexDir="column"
+          height="100%"
+          maxH={reveal ? "100dvh" : undefined}
+        >
           <NavBar
             playback={playback}
             isMobileDevice={isMobileDevice}
@@ -235,11 +271,14 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
             effectivePosition={effectivePosition}
             onBoundaryBump={handleBoundaryBump}
           />
-          {songbook && !songbook.is_noodle_mode && (isMobileDevice || !songbook.is_songbook_owner) && (
-            <MyStats book={songbook} />
-          )}
-          {asyncSongbook?.result?.data.total_songs !== 0 && (
+          {songbook &&
+            !songbook.is_noodle_mode &&
+            (isMobileDevice || !songbook.is_songbook_owner) && (
+              <MyStats book={songbook} />
+            )}
+          {songbook?.total_songs !== 0 && (
             <TabContainer
+              countdown={reveal}
               asyncSongbook={asyncSongbook}
               asyncUser={asyncUser}
               applicationState={playback.phase}

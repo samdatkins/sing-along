@@ -3,16 +3,150 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign in · Live Playlist</title>
+    <title>Sign in · Live Power Hour</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Ubuntu+Mono">
+    <style>
+      /* Match WelcomePage before the authenticated React app loads. */
+      :root {
+        --page: white;
+        --text: #1a202c;
+        --brand: #2b6cb0;
+        --panel: white;
+        --border: #e2e8f0;
+        --muted: #718096;
+        --primary: #3182ce;
+        --primary-hover: #2b6cb0;
+        --on-primary: white;
+        --secondary: #edf2f7;
+        --secondary-hover: #e2e8f0;
+      }
+      :root.dark {
+        color-scheme: dark;
+        --page: #1a202c;
+        --text: #ffffffeb;
+        --brand: #90cdf4;
+        --panel: #2d3748;
+        --border: #ffffff29;
+        --muted: #a0aec0;
+        --primary: #90cdf4;
+        --primary-hover: #63b3ed;
+        --on-primary: #1a202c;
+        --secondary: #ffffff14;
+        --secondary-hover: #ffffff29;
+      }
+      * { box-sizing: border-box; }
+      body {
+        max-width: 48rem;
+        margin: auto;
+        padding: 0 1rem 2.5rem;
+        background: var(--page);
+        color: var(--text);
+        font: 1rem/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+      header, .row { display: flex; align-items: center; gap: .5rem; }
+      header { justify-content: space-between; padding: 1.25rem 0; }
+      header strong { font: bold 1.25rem/1.2 "Ubuntu Mono", monospace; color: var(--brand); }
+      main { max-width: 600px; margin: auto; }
+      h1 { margin: 0 0 1.25rem; font-size: clamp(1.5rem, 4vw, 1.875rem); line-height: 1.33; }
+      section {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        border-radius: .375rem;
+        padding: 1.25rem;
+        box-shadow: 0 1px 2px #0000000d;
+      }
+      label { display: block; font-size: 1.25rem; font-weight: bold; line-height: 1.2; margin-bottom: .75rem; }
+      input, button { font: inherit; height: 2.5rem; border-radius: .375rem; }
+      input {
+        flex: 1;
+        min-width: 0;
+        color: inherit;
+        background: transparent;
+        border: 1px solid var(--border);
+        padding: 0 1rem;
+      }
+      input::placeholder { color: var(--muted); }
+      button {
+        cursor: pointer;
+        font-weight: 600;
+        padding: 0 1rem;
+        border: 0;
+        color: var(--on-primary);
+        background: var(--primary);
+      }
+      button:hover { background: var(--primary-hover); }
+      button:disabled { opacity: .4; cursor: not-allowed; }
+      :focus-visible { outline: 2px solid #3182ce; outline-offset: 2px; }
+      .secondary { color: inherit; background: var(--secondary); margin-top: 1.25rem; }
+      .secondary:hover, #theme:hover { background: var(--secondary-hover); }
+      .full { width: 100%; }
+      #theme { width: 2.5rem; padding: 0; background: transparent; color: inherit; }
+      svg { width: 1rem; height: 1rem; fill: currentColor; vertical-align: middle; }
+      .dark .moon, :root:not(.dark) .sun { display: none; }
+      @media (max-width: 360px) {
+        .row { flex-direction: column; align-items: stretch; }
+        input { flex: none; }
+      }
+    </style>
   </head>
   <body>
+    <script>
+      const root = document.documentElement;
+      const modeKey = "chakra-ui-color-mode";
+      try { root.classList.toggle("dark", localStorage.getItem(modeKey) === "dark"); } catch {}
+    </script>
+    <header>
+      <strong>livepowerhour.com</strong>
+      <button id="theme" type="button" aria-label="Toggle dark mode">
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path class="moon" d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9Z"/>
+          <g class="sun">
+            <circle cx="12" cy="12" r="5"/>
+            <path stroke="currentColor" stroke-width="2" d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>
+          </g>
+        </svg>
+      </button>
+    </header>
     <main>
-      <h1>Live Playlist</h1>
       <form method="post" action="{% url 'social:begin' 'auth0' %}">
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ request.GET.next|default:'/' }}">
-        <button type="submit">Sign in</button>
+        {% if request.GET.next and request.GET.next != '/live/' and request.GET.next != '/live' and request.GET.next != '/' %}
+          <h1>Ready to join?</h1>
+          <button type="submit" class="full">Sign in to continue</button>
+        {% else %}
+          <h1>Welcome!</h1>
+          <section>
+            <label for="code">Join a sing-along</label>
+            <div class="row">
+              <input id="code" required pattern="[A-Za-z]{4}" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="4-letter code">
+              <button type="submit" id="join">Sign in &amp; join</button>
+            </div>
+          </section>
+          <button type="submit" formnovalidate class="secondary full">Sign in without a code</button>
+          <script>
+            const code = document.getElementById("code");
+            const join = document.getElementById("join");
+            function updateCode() {
+              code.value = code.value.toUpperCase().replace(/[^A-Z]/g, "");
+              join.disabled = code.value.length !== 4;
+            }
+            code.addEventListener("input", updateCode);
+            window.addEventListener("pageshow", updateCode);
+            updateCode();
+            code.form.addEventListener("submit", event => {
+              code.form.elements.next.value = event.submitter === join
+                ? "/live/" + code.value + "/" : "/live/";
+            });
+          </script>
+        {% endif %}
       </form>
     </main>
+    <script>
+      document.getElementById("theme").addEventListener("click", () => {
+        const dark = root.classList.toggle("dark");
+        try { localStorage.setItem(modeKey, dark ? "dark" : "light"); } catch {}
+      });
+    </script>
   </body>
 </html>

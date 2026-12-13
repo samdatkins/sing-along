@@ -1,9 +1,11 @@
+import { nameOf, photoOf } from "../helpers/identity";
 import {
   Avatar,
   AvatarGroup,
   Button,
   ButtonGroup,
   Card,
+  Stack,
   Flex,
   Heading,
   Icon,
@@ -14,30 +16,96 @@ import {
   Text,
   Tooltip,
   useColorModeValue,
-  useDisclosure,
   useMediaQuery,
 } from "@chakra-ui/react";
 import dayjs from "dayjs";
 import relativeTime from "dayjs/plugin/relativeTime";
 import { useMemo, useState } from "react";
-import { useAsync } from "react-async-hook";
 import { BsFillJournalBookmarkFill } from "react-icons/bs";
+
 import { RxLapTimer } from "react-icons/rx";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { SongbookListItem } from "../models";
-import { getAllSongbooks } from "../services/songs";
-import CreateEditSongbook from "./CreateEditSongbook";
 
 dayjs.extend(relativeTime);
 
+const songCountLabel = (count: number) => {
+  if (count === 0) return "no songs yet";
+  if (count === 1) return "1 song";
+  return `${count} songs`;
+};
+
+function SongbookRow({ songbook }: { songbook: SongbookListItem }) {
+  const songbookCardBg = useColorModeValue("blue.50", "blue.900");
+  const singAlongCardBg = useColorModeValue("yellow.50", "yellow.900");
+  const countColor = useColorModeValue("gray.600", "gray.200");
+  return (
+    <Card
+      padding="12px 16px"
+      as={Link}
+      to={`/live/${songbook.session_key}/`}
+      cursor="pointer"
+      bg={songbook.is_noodle_mode ? songbookCardBg : singAlongCardBg}
+      direction="row"
+      alignItems="center"
+      gap="12px"
+    >
+      <Icon
+        as={songbook.is_noodle_mode ? BsFillJournalBookmarkFill : RxLapTimer}
+        boxSize="20px"
+        flexShrink={0}
+      />
+      <Text fontWeight="bold" fontSize="sm" isTruncated flex="1">
+        {songbook.title}
+      </Text>
+      <Text fontSize="xs" color={countColor} flexShrink={0}>
+        {songCountLabel(songbook.total_songs)}
+      </Text>
+    </Card>
+  );
+}
+
+const RECENT_LIMIT = 3;
+
+export function RecentSongbooks({
+  songbooks,
+}: {
+  songbooks?: SongbookListItem[];
+}) {
+  if (!songbooks) return <Skeleton height="48px" rounded="md" />;
+  return (
+    <Stack spacing={2}>
+      {!songbooks.length && (
+        <Text fontSize="sm">
+          Create a songbook to collect songs for practice.
+        </Text>
+      )}
+      {songbooks.slice(0, RECENT_LIMIT).map((songbook) => (
+        <SongbookRow key={songbook.session_key} songbook={songbook} />
+      ))}
+      <Button
+        as={Link}
+        to="/live/songbooks"
+        variant="link"
+        size="sm"
+        colorScheme="blue"
+        py={2}
+      >
+        View all
+      </Button>
+    </Stack>
+  );
+}
+
 type TypeFilter = "all" | "songbooks" | "sing-alongs";
 
-const ViewAllSongbooks = () => {
-  const { isOpen, onOpen, onClose } = useDisclosure();
-  const asyncSongbooks = useAsync(async () => getAllSongbooks(), []);
-  const songbooks = asyncSongbooks.result?.data.results;
-  const navigate = useNavigate();
-
+const ViewAllSongbooks = ({
+  songbooks,
+  onOpen,
+}: {
+  songbooks?: SongbookListItem[];
+  onOpen: () => void;
+}) => {
   const [searchText, setSearchText] = useState("");
   const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
 
@@ -74,54 +142,17 @@ const ViewAllSongbooks = () => {
     return filtered;
   }, [songbooks, typeFilter, searchText]);
 
-
-  const songCountLabel = (count: number) => {
-    if (count === 0) return "no songs yet";
-    if (count === 1) return "1 song";
-    return `${count} songs`;
-  };
-
-  const renderMobileCard = (songbook: SongbookListItem, idx: number) => {
-    const bgColor = songbook.is_noodle_mode ? songbookCardBg : singAlongCardBg;
-
-    return (
-      <Card
-        key={idx}
-        padding="12px 16px"
-        onClick={() => navigate(`/live/${songbook.session_key}/`)}
-        cursor="pointer"
-        bg={bgColor}
-        direction="row"
-        alignItems="center"
-        gap="12px"
-      >
-        <Icon
-          as={songbook.is_noodle_mode ? BsFillJournalBookmarkFill : RxLapTimer}
-          boxSize="20px"
-          flexShrink={0}
-        />
-        <Text fontWeight="bold" fontSize="sm" isTruncated flex="1">
-          {songbook.title}
-        </Text>
-        <Text fontSize="xs" color="gray.500" flexShrink={0}>
-          {songCountLabel(songbook.total_songs)}
-        </Text>
-      </Card>
-    );
-  };
-
-  const renderDesktopCard = (songbook: SongbookListItem, idx: number) => {
-    const bgColor = songbook.is_noodle_mode ? songbookCardBg : singAlongCardBg;
-
+  const renderDesktopCard = (songbook: SongbookListItem) => {
     return (
       <Card
         padding="20px"
         width="250px"
         height="250px"
-        key={idx}
-        onClick={() => navigate(`/live/${songbook.session_key}/`)}
+        key={songbook.session_key}
+        as={Link}
+        to={`/live/${songbook.session_key}/`}
         cursor="pointer"
-        bg={bgColor}
+        bg={songbook.is_noodle_mode ? songbookCardBg : singAlongCardBg}
       >
         <Flex
           direction="column"
@@ -162,9 +193,9 @@ const ViewAllSongbooks = () => {
                   color={avatarColor}
                   bg={avatarBg}
                   key={member.user.id}
-                  name={`${member.user.first_name} ${member.user.last_initial}`}
+                  name={nameOf(member.user)}
                   referrerPolicy="no-referrer"
-                  src={member.user.social_auth?.[0]?.picture}
+                  src={photoOf(member.user)}
                 />
               ))}
           </AvatarGroup>
@@ -195,7 +226,11 @@ const ViewAllSongbooks = () => {
             <Skeleton height="48px" borderRadius="md" />
           </Flex>
         ) : (
-          <SimpleGrid columns={[1, 2, 3]} spacing="10px" maxW="900px">
+          <SimpleGrid
+            columns={{ base: 1, sm: 2, lg: 3 }}
+            spacing="10px"
+            maxW="900px"
+          >
             <Skeleton height="250px" padding="20px" width="250px" />
             <Skeleton height="250px" padding="20px" width="250px" />
             <Skeleton height="250px" padding="20px" width="250px" />
@@ -207,13 +242,6 @@ const ViewAllSongbooks = () => {
 
   return (
     <Flex direction="column" alignItems="center" width="100%">
-      <CreateEditSongbook
-        isOpen={isOpen}
-        onClose={onClose}
-        asyncSongbook={null}
-        is_noodle_mode={false}
-      />
-
       <Flex
         direction="column"
         alignItems="center"
@@ -257,6 +285,9 @@ const ViewAllSongbooks = () => {
       {isMobile ? (
         <Flex direction="column" gap="8px" width="100%">
           <Card
+            as="button"
+            type="button"
+            aria-label="New songbook or sing-along"
             padding="12px 16px"
             cursor="pointer"
             direction="row"
@@ -266,18 +297,21 @@ const ViewAllSongbooks = () => {
           >
             <Heading size="md">+ New</Heading>
           </Card>
-          {filteredSongbooks?.map((songbook, idx) =>
-            renderMobileCard(songbook, idx)
-          )}
+          {filteredSongbooks?.map((songbook) => (
+            <SongbookRow key={songbook.session_key} songbook={songbook} />
+          ))}
         </Flex>
       ) : (
         <SimpleGrid
-          columns={[1, 2, 3]}
+          columns={{ base: 1, sm: 2, lg: 3 }}
           spacing="10px"
           maxW="900px"
           justifyItems="center"
         >
           <Card
+            as="button"
+            type="button"
+            aria-label="New songbook or sing-along"
             padding="20px"
             width="250px"
             height="250px"
@@ -288,9 +322,7 @@ const ViewAllSongbooks = () => {
           >
             <Heading size="2xl">+</Heading>
           </Card>
-          {filteredSongbooks?.map((songbook, idx) =>
-            renderDesktopCard(songbook, idx)
-          )}
+          {filteredSongbooks?.map((songbook) => renderDesktopCard(songbook))}
         </SimpleGrid>
       )}
     </Flex>

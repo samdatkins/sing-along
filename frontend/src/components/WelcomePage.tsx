@@ -1,141 +1,235 @@
-import { HamburgerIcon, WarningIcon } from "@chakra-ui/icons";
 import {
   Button,
-  Flex,
+  Card,
+  chakra,
+  Container,
+  Divider,
   Heading,
+  HStack,
+  Icon,
   IconButton,
   Input,
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuList,
-  Tab,
-  TabList,
-  TabPanel,
-  TabPanels,
-  Tabs,
+  Stack,
   Text,
   useColorMode,
+  useDisclosure,
 } from "@chakra-ui/react";
 import { AxiosResponse } from "axios";
 import { useState } from "react";
-import { UseAsyncReturn } from "react-async-hook";
-import { MdDarkMode, MdLightMode } from "react-icons/md";
-import { useNavigate } from "react-router-dom";
-import { SongbookListItem, User } from "../models";
-import UserProfile from "./AvatarProfileLink";
-import ViewAllSongbooks from "./ViewAllSongbooks";
-import WishlistForm from "./WishlistForm";
+import { useAsync, UseAsyncReturn } from "react-async-hook";
+import {
+  MdDarkMode,
+  MdLightMode,
+  MdArrowBack,
+  MdAdd,
+  MdEdit,
+} from "react-icons/md";
+import { Link, useNavigate } from "react-router-dom";
+import { User } from "../models";
+import AvatarProfileLink from "./AvatarProfileLink";
 import { isSongbookActive } from "../helpers/time";
+import { getAllSongbooks } from "../services/songs";
+import CreateEditSongbook from "./CreateEditSongbook";
+import SettingsModal from "./SettingsModal";
+import ViewAllSongbooks, { RecentSongbooks } from "./ViewAllSongbooks";
+import WishlistForm from "./WishlistForm";
 
 interface WelcomePageProps {
+  library?: boolean;
   asyncUser: UseAsyncReturn<false | AxiosResponse<User, any>, never[]>;
-  songbooks: SongbookListItem[] | undefined;
 }
 
 export default function WelcomePage({
-  songbooks,
   asyncUser,
+  library = false,
 }: WelcomePageProps) {
-  const [sessionKey, setSessionKey] = useState<string>("");
+  const [code, setCode] = useState("");
+
+  const profile = useDisclosure();
+  const create = useDisclosure();
   const { colorMode, toggleColorMode } = useColorMode();
-  const activeSingalongs = songbooks?.filter((songbook) => {
-    return songbook.is_noodle_mode === false && isSongbookActive(songbook);
-  });
+  const user = asyncUser.result && asyncUser.result.data;
+  const greetingName = user && (user.display_name || user.first_name);
+  const books = useAsync(getAllSongbooks, []);
+  const active = books.result?.filter(
+    (b) => !b.is_noodle_mode && isSongbookActive(b)
+  );
   const navigate = useNavigate();
+  const songbooks = books.result
+    ?.filter((book) => book.is_noodle_mode)
+    .sort(
+      (a, b) =>
+        Date.parse(b.last_used_at ?? b.created_at) -
+        Date.parse(a.last_used_at ?? a.created_at)
+    );
 
   return (
-    <>
-      <Flex
-        width="100%"
-        justifyContent="space-between"
-        alignItems="baseline"
-        mt="0"
-      >
-        <Menu>
-          <MenuButton
-            as={IconButton}
-            aria-label="Options"
-            icon={<HamburgerIcon />}
-            variant="outline"
-            m=".5rem"
-          />
-          <MenuList>
-            <Flex direction="column" p=".5rem">
-              <Heading size="md" textAlign="center">
-                Join a Sing-Along
-              </Heading>
-              <Flex direction="row">
-                <Input
-                  value={sessionKey}
-                  width="8rem"
-                  m=".5rem"
-                  maxLength={4}
-                  onChange={(e) => setSessionKey(e.target.value.toUpperCase())}
-                />
-                <Button
-                  mt=".5rem"
-                  onClick={() => navigate(`/live/${sessionKey}`)}
-                >
-                  Join
-                </Button>
-              </Flex>
-            </Flex>
-            <MenuItem
-              icon={colorMode === "light" ? <MdDarkMode /> : <MdLightMode />}
-              onClick={toggleColorMode}
-            >
-              {colorMode === "light" ? "Dark Mode" : "Light Mode"}
-            </MenuItem>
-          </MenuList>
-        </Menu>
-
-        <Text
-          fontSize="2rem"
-          fontFamily="Ubuntu Mono"
-          color="blue.600"
-          mb="1rem"
+    <Container maxW={library ? "container.lg" : "3xl"} pb={10}>
+      <HStack py={5} justify="space-between">
+        <Heading
+          fontFamily="Ubuntu Mono, monospace"
+          size="md"
+          color={colorMode === "light" ? "blue.600" : "blue.200"}
         >
           livepowerhour.com
-        </Text>
-        <UserProfile asyncUser={asyncUser} />
-      </Flex>
-
-      <Flex direction="column" alignItems="center" width="100%">
-        {activeSingalongs && activeSingalongs.length > 0 && (
-          <Flex direction="column">
-            {activeSingalongs.map((songbook) => (
+        </Heading>
+        <HStack>
+          <IconButton
+            aria-label="Toggle dark mode"
+            variant="ghost"
+            onClick={toggleColorMode}
+            icon={colorMode === "light" ? <MdDarkMode /> : <MdLightMode />}
+          />
+          <AvatarProfileLink asyncUser={asyncUser} onOpen={profile.onOpen} />
+        </HStack>
+      </HStack>
+      <Stack maxW={library ? "100%" : "600px"} mx="auto" spacing={5}>
+        {library ? (
+          <Button
+            as={Link}
+            to="/live/"
+            alignSelf="start"
+            variant="link"
+            colorScheme="blue"
+            leftIcon={<MdArrowBack />}
+          >
+            Home
+          </Button>
+        ) : (
+          <>
+            <Heading size="lg">
+              Welcome
+              {greetingName && (
+                <>
+                  {", "}
+                  <chakra.button
+                    type="button"
+                    aria-label={`Edit profile for ${greetingName}`}
+                    aria-haspopup="dialog"
+                    onClick={profile.onOpen}
+                    color={colorMode === "light" ? "blue.600" : "blue.200"}
+                    display="inline-flex"
+                    alignItems="center"
+                    gap="0.25em"
+                    maxW="100%"
+                    overflowWrap="anywhere"
+                    textAlign="left"
+                    rounded="sm"
+                    _hover={{ textDecoration: "underline" }}
+                    _focusVisible={{ boxShadow: "outline" }}
+                  >
+                    <span>{greetingName}</span>
+                    <Icon
+                      as={MdEdit}
+                      aria-hidden
+                      boxSize="0.6em"
+                      flexShrink={0}
+                      opacity={0.7}
+                    />
+                  </chakra.button>
+                </>
+              )}
+            </Heading>
+            {active?.map((book) => (
               <Button
-                key={songbook.session_key}
-                margin="1rem"
-                leftIcon={<WarningIcon />}
+                key={book.session_key}
                 colorScheme="yellow"
-                textAlign="center"
-                fontSize={songbook.title.length < 21 ? "small" : "xs"}
-                onClick={() => navigate(`/live/${songbook.session_key}`)}
+                whiteSpace="normal"
+                height="auto"
+                py={4}
+                onClick={() => navigate("/live/" + book.session_key + "/")}
               >
-                "{songbook.title}" is live!
+                Join {book.title} · Live now
               </Button>
             ))}
-          </Flex>
+            <Card
+              p={5}
+              borderWidth="1px"
+              borderColor={
+                colorMode === "light" ? "gray.200" : "whiteAlpha.300"
+              }
+              shadow="sm"
+            >
+              <Heading as="label" htmlFor="join" size="md" mb={3}>
+                Join a sing-along
+              </Heading>
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (code.length === 4) navigate("/live/" + code + "/");
+                }}
+              >
+                <HStack>
+                  <Input
+                    id="join"
+                    placeholder="4-letter code"
+                    autoComplete="off"
+                    value={code}
+                    onChange={(e) =>
+                      setCode(
+                        e.target.value
+                          .toUpperCase()
+                          .replace(/[^A-Z]/g, "")
+                          .slice(0, 4)
+                      )
+                    }
+                  />
+                  <Button
+                    type="submit"
+                    px={7}
+                    colorScheme="blue"
+                    isDisabled={code.length !== 4}
+                  >
+                    Join
+                  </Button>
+                </HStack>
+              </form>
+            </Card>
+            <WishlistForm />
+            <Divider />
+          </>
         )}
-        <Tabs width="100%" defaultIndex={0} isFitted>
-          <TabList>
-            <Tab>Wishlist</Tab>
-            <Tab>Songbooks</Tab>
-          </TabList>
-          <TabPanels>
-            <TabPanel>
-              <Flex direction="column" alignItems="center">
-                <WishlistForm />
-              </Flex>
-            </TabPanel>
-            <TabPanel>
-              <ViewAllSongbooks />
-            </TabPanel>
-          </TabPanels>
-        </Tabs>
-      </Flex>
-    </>
+        <Stack spacing={3}>
+          <HStack justify="space-between">
+            <Heading size={library ? "lg" : "md"}>My songbooks</Heading>
+            {!library && (
+              <Button
+                size="sm"
+                colorScheme="blue"
+                variant="ghost"
+                leftIcon={<MdAdd />}
+                onClick={create.onOpen}
+              >
+                New
+              </Button>
+            )}
+          </HStack>
+          {books.error ? (
+            <Text role="alert">
+              Couldn’t load songbooks.{" "}
+              <Button onClick={() => books.execute()}>Retry</Button>
+            </Text>
+          ) : library ? (
+            <ViewAllSongbooks songbooks={books.result} onOpen={create.onOpen} />
+          ) : (
+            <RecentSongbooks songbooks={songbooks} />
+          )}
+        </Stack>
+      </Stack>
+      <CreateEditSongbook
+        isOpen={create.isOpen}
+        onClose={create.onClose}
+        asyncSongbook={null}
+        is_noodle_mode={true}
+      />
+      <SettingsModal
+        asyncUser={asyncUser}
+        isOpen={profile.isOpen}
+        onClose={() => {
+          profile.onClose();
+          books.execute();
+        }}
+      />
+    </Container>
   );
 }

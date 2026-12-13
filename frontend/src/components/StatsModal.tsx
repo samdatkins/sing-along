@@ -1,3 +1,4 @@
+import { nameOf, photoOf } from "../helpers/identity";
 import {
   Avatar,
   Flex,
@@ -131,16 +132,15 @@ const StatsModal = ({
                                 mr="10px"
                                 referrerPolicy="no-referrer"
                                 {...avatarBackgroundStyle}
-                                name={`${member.user.first_name} ${member.user.last_initial}`}
-                                src={member.user.social_auth?.[0]?.picture}
+                                name={nameOf(member.user)}
+                                src={photoOf(member.user)}
                               />{" "}
                               <Heading
                                 size="md"
                                 verticalAlign="center"
                                 ml="5px"
                               >
-                                {member.user.first_name}{" "}
-                                {member.user.last_initial}.
+                                {nameOf(member.user)}
                               </Heading>
                             </Flex>
                           </GridItem>
@@ -170,11 +170,11 @@ const StatsModal = ({
                               mr="10px"
                               referrerPolicy="no-referrer"
                               {...avatarBackgroundStyle}
-                              name={`${stat.user.first_name} ${stat.user.last_initial}`}
-                              src={stat.user.social_auth?.[0]?.picture}
+                              name={nameOf(stat.user)}
+                              src={photoOf(stat.user)}
                             />{" "}
                             <Heading size="md" verticalAlign="center" ml="5px">
-                              {stat.user.first_name} {stat.user.last_initial}.
+                              {nameOf(stat.user)}
                             </Heading>
                           </Flex>
                           <Heading

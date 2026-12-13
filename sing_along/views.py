@@ -29,7 +29,7 @@ def test(request):
 
 def react(request):
     if settings.DEBUG:
-        return redirect("http://localhost:3000/live")
+        return redirect("http://localhost:3000" + request.get_full_path())
     else:
         return render(request, "index.html")
 
