@@ -157,6 +157,9 @@ class SongbookViewSet(
 
     def perform_update(self, serializer):
         instance = serializer.instance
+        mode = serializer.validated_data.get("is_noodle_mode", instance.is_noodle_mode)
+        if mode != instance.is_noodle_mode:
+            instance.invalidate_playback()
         if instance.is_noodle_mode:
             song_pos = serializer.validated_data.pop("current_song_position", None)
             if song_pos is not None:
@@ -257,9 +260,7 @@ class SongbookViewSet(
             )
 
         current = instance.get_current_song_entry()
-        for new_position, entry_id in enumerate(entry_ids, start=1):
-            entries[entry_id].position = new_position
-        SongEntry.objects.bulk_update(entries.values(), ["position"])
+        SongEntry.renumber(entries[entry_id] for entry_id in entry_ids)
         if current and not instance.is_noodle_mode:
             instance.record_navigation(current, entries[current.pk], "reorder")
             instance.save()

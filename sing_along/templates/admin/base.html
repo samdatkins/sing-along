@@ -1,11 +1,48 @@
 {% extends 'admin/base.html' %}
 
 {% block extrastyle %}
+{{ block.super }}
 <style>
-  #id_content {
-    font-family: "courier new";
-    height: 90em;
-    width: 90em;
+  #id_content, #id_tab_html, .field-content .readonly, .tab-preview {
+    font-family: ui-monospace, monospace;
+    max-width: 100%;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
   }
+  #id_content, #id_tab_html {
+    width: min(90ch, 100%);
+    height: min(60vh, 45em);
+  }
+  .tab-preview, .field-content .readonly {
+    overflow: auto;
+    max-height: 50vh;
+  }
+  .tab-preview { white-space: pre-wrap; }
+  .field-created_utc, .field-updated_utc { font-variant-numeric: tabular-nums; }
+  #result_list td { overflow-wrap: break-word; }
+  #result_list td.field-created_utc, #result_list td.field-updated_utc { min-width: 6em; }
+  #result_list td.field-song_link, #result_list td.field-artist,
+  #result_list td.field-title, #result_list td.field-entry { min-width: 8em; }
+  #result_list td.field-preview { min-width: 14em; max-width: 32em; }
+  #changelist-search #searchbar_helptext { flex-wrap: wrap; }
+  @media (max-width: 767px) {
+    #header #user-tools { white-space: normal; text-align: center; }
+    #changelist .changelist-form-container { max-width: calc(100vw - 30px); }
+  }
+  #result_list th.field-book, #result_list th.field-account,
+  #result_list th.field-artist, #result_list th.field-title {
+    min-width: 9em;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  #changelist-filter .exact-id { padding: .25rem 1rem .75rem; }
+  #changelist-filter .exact-id a { display: inline; }
+  .related-records {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    margin: 0 0 1rem;
+  }
+  .related-records a { text-decoration: underline; }
 </style>
 {% endblock %}

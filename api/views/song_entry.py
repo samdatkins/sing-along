@@ -122,10 +122,7 @@ class SongEntryViewSet(
 
         # Renumber remaining entries to keep positions contiguous.
         remaining = list(songbook.song_entries.order_by("position"))
-        for idx, entry in enumerate(remaining, start=1):
-            if entry.position != idx:
-                entry.position = idx
-        SongEntry.objects.bulk_update(remaining, ["position"])
+        SongEntry.renumber(remaining)
 
         if current and not songbook.is_noodle_mode:
             # Keep the same entry, or take its successor (predecessor at the end).
