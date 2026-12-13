@@ -30,13 +30,14 @@ import { UseAsyncReturn } from "react-async-hook";
 import { FaFastBackward, FaFastForward } from "react-icons/fa";
 import { Link as RouterLink, useOutlet } from "react-router-dom";
 import { countTabColumns } from "../helpers/tab";
+import { useTimeDisplay } from "../hooks/useTimeDisplay";
 import type { usePlayback } from "../hooks/usePlayback";
 import ColumnMap from "./ColumnMap";
 import HamburgerMenu from "./HamburgerMenu";
 import MemberAvatarGroup from "./MemberAvatarGroup";
 import SongbookList from "./SongbookList";
 import StatsModal from "./StatsModal";
-import { QueueUpdates, SessionTime } from "./PowerHour";
+import { QueueUpdates, SessionTotals } from "./PowerHour";
 import Timer from "./Timer";
 import HeartButton from "./LikeButton";
 import KeyboardShortcutsModal from "./KeyboardShortcutsModal";
@@ -79,6 +80,7 @@ export default function NavBar({
   const addSongModalOutlet = useOutlet();
   const [shouldAnimateHeart, setShouldAnimateHeart] = useState(false);
 
+  const { showTotals, toggleTotals } = useTimeDisplay();
   const currentSongbook = asyncSongbook.result?.data;
   const isHost = !isMobileDevice && currentSongbook?.is_songbook_owner && !currentSongbook.is_noodle_mode;
   const progress = currentSongbook && (
@@ -165,6 +167,7 @@ export default function NavBar({
       >
         <Flex paddingRight="1rem" gap="0.5rem" alignItems="center">
           <HamburgerMenu
+            onToggleTotals={isHost ? toggleTotals : undefined}
             isMobileDevice={isMobileDevice}
             timerControls={timerControls}
             isLive={!!timerControls.clock?.deadline}
@@ -191,6 +194,7 @@ export default function NavBar({
             onClick={onHelpOpen}
           />
           <KeyboardShortcutsModal
+            isHost={!!isHost}
             isOpen={isHelpOpen}
             onClose={onHelpClose}
             isSongbookOwner={
@@ -370,9 +374,9 @@ export default function NavBar({
         width={!isMobileDevice ? "33%" : "10%"}
         justifyContent="space-between"
       >
-        <Flex flex="1" alignItems="center" justifyContent="flex-end">
-          {isHost && timerControls.clock && (
-            <SessionTime clock={timerControls.clock} />
+        <Flex flex="1" alignItems="center" justifyContent="flex-end" pr="4">
+          {isHost && showTotals && timerControls.clock && (
+            <SessionTotals clock={timerControls.clock} />
           )}
         </Flex>
         <Flex justifyContent="center" minW="4rem" mr="3">

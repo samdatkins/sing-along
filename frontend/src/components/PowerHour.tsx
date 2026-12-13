@@ -3,22 +3,14 @@ import {
   Button,
   Collapse,
   Flex,
-  IconButton,
-  Tooltip,
   SlideFade,
   Text,
   useColorModeValue,
   useDisclosure,
   useToast,
 } from "@chakra-ui/react";
-import {
-  ChevronDownIcon,
-  ChevronUpIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-} from "@chakra-ui/icons";
+import { ChevronDownIcon, ChevronUpIcon } from "@chakra-ui/icons";
 import { useEffect, useRef, useState } from "react";
-import { useTimeDisplay } from "../hooks/useTimeDisplay";
 import { Songbook } from "../models";
 import { type Clock, sessionTotals } from "../hooks/usePlayback";
 
@@ -33,36 +25,7 @@ function minutes(ms: number) {
   return Math.max(0, Math.floor(ms / 60000)) + " min";
 }
 
-export function SessionTime({ clock }: { clock: Clock }) {
-  const { showTotals, toggleTotals } = useTimeDisplay();
-  const label = showTotals ? "Hide session totals" : "Show session totals";
-  return (
-    <>
-      {showTotals && <SessionTotals clock={clock} />}
-      <Tooltip label={label} hasArrow closeOnClick>
-        <IconButton
-          aria-label={label}
-          aria-expanded={showTotals}
-          size="sm"
-          variant="ghost"
-          fontSize="xl"
-          icon={showTotals ? <ChevronRightIcon /> : <ChevronLeftIcon />}
-          onClick={(event) => {
-            toggleTotals();
-            // Return Space to playback after a pointer click.
-            if (event.detail > 0) event.currentTarget.blur();
-          }}
-          onKeyDown={(event) => {
-            // Space on the button should not also pause playback.
-            if (event.code === "Space") event.stopPropagation();
-          }}
-        />
-      </Tooltip>
-    </>
-  );
-}
-
-function SessionTotals({ clock }: { clock: Clock }) {
+export function SessionTotals({ clock }: { clock: Clock }) {
   const [now, setNow] = useState(Date.now);
   const totals = sessionTotals(
     clock,

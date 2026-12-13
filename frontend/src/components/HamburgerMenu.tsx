@@ -81,6 +81,7 @@ interface HamburgerMenuProps {
   navigatePreview: (delta: number) => void;
   isPreviewing: boolean;
   onHelpOpen: () => void;
+  onToggleTotals?: () => void;
   effectivePosition: number;
   onBoundaryBump: (direction: "left" | "right") => void;
 }
@@ -100,6 +101,7 @@ export default function HamburgerMenu({
   navigatePreview,
   isPreviewing,
   onHelpOpen,
+  onToggleTotals,
   effectivePosition,
   onBoundaryBump,
 }: HamburgerMenuProps) {
@@ -315,6 +317,16 @@ export default function HamburgerMenu({
           }
         }
       }
+    } else if (event.code === "KeyT" && onToggleTotals) {
+      if (
+        event.repeat ||
+        event.shiftKey ||
+        event.isComposing ||
+        (event.target instanceof HTMLElement &&
+          (event.target.isContentEditable ||
+            event.target.closest("input, textarea, select, [role=dialog]")))
+      ) return;
+      onToggleTotals();
     } else if (event.code === "KeyR") {
       timerControls.refresh();
     } else if (event.code === "KeyF") {
