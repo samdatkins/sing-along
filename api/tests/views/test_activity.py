@@ -3,9 +3,10 @@ from io import BytesIO
 from unittest.mock import patch
 
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import override_settings
 from django.utils import timezone
 from PIL import Image
-from rest_framework.test import APITestCase
+from rest_framework.test import APIClient, APITestCase
 
 from api.models import Avatar, Like, Membership, Songbook, UserProfile
 from api.tests.factories.song_entry import SongEntryFactory
@@ -19,6 +20,31 @@ class ProfileTests(APITestCase):
         self.book = Songbook.objects.create(title="Friday")
         self.member = Membership.objects.create(user=self.me, songbook=self.book)
         self.client.force_authenticate(self.me)
+
+    @override_settings(CSRF_TRUSTED_ORIGINS=["http://localhost:3000"])
+    def test_profile_patch_requires_cookie_header_and_trusted_origin(self):
+        client = APIClient(enforce_csrf_checks=True)
+        client.force_login(self.me)
+        client.get("/api/users/")
+        token = client.cookies["csrftoken"].value
+
+        def save(origin, **headers):
+            return client.patch(
+                "/api/user_profiles/",
+                {"display_name": "Drew"},
+                format="multipart",
+                HTTP_HOST="localhost:8080",
+                HTTP_ORIGIN=origin,
+                **headers,
+            )
+
+        self.assertEqual(save("http://localhost:3000").status_code, 403)
+        self.assertEqual(
+            save("https://untrusted.example", HTTP_X_CSRFTOKEN=token).status_code, 403
+        )
+        response = save("http://localhost:3000", HTTP_X_CSRFTOKEN=token)
+        self.assertEqual(response.status_code, 200, response.data)
+        self.assertEqual(response.data["display_name"], "Drew")
 
     def test_photo_and_name(self):
         buf = BytesIO()
