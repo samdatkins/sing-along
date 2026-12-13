@@ -10,21 +10,90 @@ export type Clock = {
   phase: Phase;
   deadline: number | null;
   remaining: number;
+  startedAt: number;
+  pausedAt: number | null;
+  pausedMs: number;
 };
 
-function startPhase(phase: Phase, paused = false): Clock {
+function startPhase(phase: Phase, previous?: Clock, now = Date.now()): Clock {
   const remaining = AppStateToTimerMap[phase] * 1000;
-  return { phase, remaining, deadline: paused ? null : Date.now() + remaining };
+  const pausedAt = previous?.pausedAt ?? null;
+  return {
+    phase,
+    remaining,
+    deadline: pausedAt === null ? now + remaining : null,
+    startedAt: previous?.startedAt ?? now,
+    pausedMs: previous?.pausedMs ?? 0,
+    pausedAt,
+  };
+}
+
+function resume(clock: Clock, now: number): Clock {
+  return {
+    ...clock,
+    deadline: now + clock.remaining,
+    pausedMs: clock.pausedMs + (now - (clock.pausedAt ?? now)),
+    pausedAt: null,
+  };
 }
 
 function togglePause(clock: Clock): Clock {
+  const now = Date.now();
   return clock.deadline === null
-    ? { ...clock, deadline: Date.now() + clock.remaining }
+    ? resume(clock, now)
     : {
         ...clock,
         deadline: null,
-        remaining: Math.max(0, clock.deadline - Date.now()),
+        pausedAt: now,
+        remaining: Math.max(0, clock.deadline - now),
       };
+}
+
+export function sessionTotals(clock: Clock, now: number) {
+  const pausedMs = clock.pausedMs + (now - (clock.pausedAt ?? now));
+  return { pausedMs, runtimeMs: now - clock.startedAt - pausedMs };
+}
+
+// Only hand playback to a reload of this tab. A normal visit must never
+// start advancing songs by itself, even if a previous visit saved a clock.
+const storageKey = "power-hour:reload:v1";
+
+function restoreClock(
+  session: string,
+  entry: number,
+  version: number
+): Clock | null {
+  try {
+    const raw = sessionStorage.getItem(storageKey);
+    if (!raw) return null;
+    sessionStorage.removeItem(storageKey);
+    const navigation = performance.getEntriesByType(
+      "navigation"
+    )[0] as PerformanceNavigationTiming;
+    if (navigation?.type !== "reload") return null;
+    const saved = JSON.parse(raw);
+    if (
+      saved.session !== session ||
+      saved.entry !== entry ||
+      saved.version !== version
+    )
+      return null;
+    const clock: Clock = saved.clock;
+    if (
+      !clock ||
+      !Number.isFinite(clock.startedAt) ||
+      !Number.isFinite(clock.pausedMs) ||
+      !Number.isFinite(clock.remaining) ||
+      !AppStateToTimerMap[clock.phase] ||
+      (clock.deadline === null
+        ? !Number.isFinite(clock.pausedAt)
+        : !Number.isFinite(clock.deadline) || clock.pausedAt !== null)
+    )
+      return null;
+    return clock;
+  } catch {
+    return null;
+  }
 }
 
 // Each timeout belongs to exactly one phase and one server snapshot.
@@ -40,7 +109,8 @@ function schedulePhase(
     } else {
       change(
         startPhase(
-          clock.phase === Phase.ShowSong ? Phase.ActionPrompt : Phase.ShowSong
+          clock.phase === Phase.ShowSong ? Phase.ActionPrompt : Phase.ShowSong,
+          clock
         )
       );
     }
@@ -54,6 +124,9 @@ export function usePlayback(
   reload: () => Promise<{ data: Songbook }>
 ) {
   const [clock, setClock] = useState<Clock | null>(null);
+  const [finalTotals, setFinalTotals] =
+    useState<ReturnType<typeof sessionTotals>>();
+  const lastSession = useRef<string>();
   const submitted = useRef<number>();
   const session = book?.session_key;
   const entry = book?.current_song_entry?.id;
@@ -64,15 +137,38 @@ export function usePlayback(
 
   useLayoutEffect(() => {
     submitted.current = undefined;
+    setFinalTotals(undefined);
+    if (session && lastSession.current !== session) {
+      lastSession.current = session;
+      setClock(
+        enabled && entry && version !== undefined
+          ? restoreClock(session, entry, version)
+          : null
+      );
+      return;
+    }
     // Only a confirmed automatic advance gets the 8-second preparation phase.
     setClock((old) => {
       if (!old || !enabled) return null;
-      return startPhase(
-        automatic ? Phase.PrepForSong : Phase.ShowSong,
-        old.deadline === null
-      );
+      return startPhase(automatic ? Phase.PrepForSong : Phase.ShowSong, old);
     });
   }, [session, entry, version, automatic, enabled]);
+
+  useEffect(() => {
+    if (!clock || !enabled || typeof window === "undefined") return;
+    const save = () => {
+      try {
+        sessionStorage.setItem(
+          storageKey,
+          JSON.stringify({ session, entry, version, clock })
+        );
+      } catch {
+        // Storage can be disabled. Playback still works until the next reload.
+      }
+    };
+    window.addEventListener("pagehide", save);
+    return () => window.removeEventListener("pagehide", save);
+  }, [clock, enabled, session, entry, version]);
 
   useLayoutEffect(() => {
     if (
@@ -96,7 +192,10 @@ export function usePlayback(
       try {
         const result = await nextSongbookSong(session, entry, version);
         // A WebSocket update may already have installed the next clock.
-        if (result === "end") stop();
+        if (result === "end" && submitted.current === version) {
+          stop();
+          setFinalTotals(sessionTotals(clock, Date.now()));
+        }
         const { data } = await reload();
         // If neither the socket nor reload supplied a new version, stop safely.
         if (data.playback_version === version) stop();
@@ -119,8 +218,16 @@ export function usePlayback(
   return {
     clock,
     phase,
-    start: () => setClock(startPhase(Phase.ShowSong)),
-    refresh: () => setClock((old) => old && startPhase(Phase.ShowSong)),
+    finished: !!finalTotals,
+    finalTotals,
+    start: () => {
+      setFinalTotals(undefined);
+      setClock(startPhase(Phase.ShowSong));
+    },
+    refresh: () =>
+      setClock(
+        (old) => old && startPhase(Phase.ShowSong, resume(old, Date.now()))
+      ),
     playPauseToggle: () => setClock((old) => old && togglePause(old)),
   };
 }

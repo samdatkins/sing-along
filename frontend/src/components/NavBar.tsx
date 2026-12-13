@@ -11,6 +11,7 @@ import {
   Portal,
   Skeleton,
   Text,
+  Tooltip,
   useDisclosure,
   usePrevious,
 } from "@chakra-ui/react";
@@ -35,6 +36,7 @@ import HamburgerMenu from "./HamburgerMenu";
 import MemberAvatarGroup from "./MemberAvatarGroup";
 import SongbookList from "./SongbookList";
 import StatsModal from "./StatsModal";
+import { QueueUpdates, SessionTime } from "./PowerHour";
 import Timer from "./Timer";
 import HeartButton from "./LikeButton";
 import KeyboardShortcutsModal from "./KeyboardShortcutsModal";
@@ -78,6 +80,10 @@ export default function NavBar({
   const [shouldAnimateHeart, setShouldAnimateHeart] = useState(false);
 
   const currentSongbook = asyncSongbook.result?.data;
+  const isHost = !isMobileDevice && currentSongbook?.is_songbook_owner && !currentSongbook.is_noodle_mode;
+  const progress = currentSongbook && (
+    <>{currentSongbook.title} - (song {effectivePosition} of {currentSongbook.total_songs})</>
+  );
   const likesCount =
     asyncSongbook?.result?.data?.current_song_entry?.likes_count;
   const previousLikesCount = usePrevious(
@@ -120,18 +126,10 @@ export default function NavBar({
     [fontScale, asyncSongbook.result?.data?.current_song_entry?.song?.content]
   );
 
+  const showStats = isHost && (timerControls.finished || currentSongbook.total_songs === 0);
   useEffect(() => {
-    if (
-      asyncSongbook?.result?.data.total_songs === 0 &&
-      currentSongbook?.is_songbook_owner
-    ) {
-      onStatsOpen();
-    }
-  }, [
-    asyncSongbook.result?.data.total_songs,
-    onStatsOpen,
-    currentSongbook?.is_songbook_owner,
-  ]);
+    if (showStats) onStatsOpen();
+  }, [showStats, onStatsOpen]);
 
   const addIconStyle = {
     opacity: "65%",
@@ -213,16 +211,28 @@ export default function NavBar({
           )}
         </Box>
 
-        {currentSongbook?.is_songbook_owner &&
-        !currentSongbook?.is_noodle_mode &&
-        !isMobileDevice ? (
-          <Box>
-            <Heading fontFamily="Ubuntu Mono">
+        {isHost ? (
+          <Tooltip label="Open songbook stats" hasArrow>
+            <Heading
+              as="button"
+              type="button"
+              aria-label={`Open songbook stats for ${currentSongbook.session_key}`}
+              fontFamily="Ubuntu Mono"
+              alignSelf="flex-start"
+              rounded="md"
+              _hover={{ color: "teal.500" }}
+              _focusVisible={{ boxShadow: "outline" }}
+              onClick={onStatsOpen}
+              onKeyDown={(event) => {
+                // Let Space activate the button without toggling playback.
+                if (event.code === "Space") event.stopPropagation();
+              }}
+            >
               {currentSongbook.session_key.split("").map((char, keyIdx) => (
                 <Kbd key={keyIdx}>{char}</Kbd>
               ))}
             </Heading>
-          </Box>
+          </Tooltip>
         ) : (
           <Flex></Flex>
         )}
@@ -309,19 +319,22 @@ export default function NavBar({
                     <FaFastBackward />
                   </Button>
                 )}
-                <Text
+                <Box
                   onClick={handleSongbookClick}
-                  cursor={
-                    currentSongbook?.is_songbook_owner ? "pointer" : "default"
-                  }
-                  align="center"
+                  cursor={currentSongbook.is_songbook_owner ? "pointer" : "default"}
+                  textAlign="center"
                   fontSize="1.5xl"
                 >
-                  {currentSongbook.title}
-                  {" - "} ({"song "}
-                  {effectivePosition} of{" "}
-                  {currentSongbook.total_songs})
-                </Text>
+                  {isHost ? (
+                    <QueueUpdates
+                      key={currentSongbook.session_key}
+                      book={currentSongbook}
+                      running={!!timerControls.clock?.deadline && !isPreviewing}
+                    >
+                      {progress}
+                    </QueueUpdates>
+                  ) : progress}
+                </Box>
                 <SongbookList
                   isListOpen={isListOpen}
                   onListClose={onListClose}
@@ -357,7 +370,9 @@ export default function NavBar({
         width={!isMobileDevice ? "33%" : "10%"}
         justifyContent="space-between"
       >
-        <Flex></Flex>
+        {isHost ? (
+          <SessionTime clock={timerControls.clock} />
+        ) : <Flex />}
         <Flex>
           <Flex justifyContent="center">
             {!isMobileDevice &&
@@ -386,14 +401,18 @@ export default function NavBar({
                   membersList={currentSongbook.membership_set}
                 />
               </Flex>
-              <StatsModal
-                isOpen={isStatsOpen}
-                onClose={onStatsClose}
-                sessionKey={currentSongbook.session_key}
-                songbookTitle={currentSongbook.title}
-                totalSongs={currentSongbook.total_songs}
-                membersList={currentSongbook.membership_set}
-              />
+              {isStatsOpen && (
+                <StatsModal
+                  key={String(timerControls.finished)}
+                  finalTotals={timerControls.finalTotals}
+                  isOpen={isStatsOpen}
+                  onClose={onStatsClose}
+                  sessionKey={currentSongbook.session_key}
+                  songbookTitle={currentSongbook.title}
+                  totalSongs={currentSongbook.total_songs}
+                  membersList={currentSongbook.membership_set}
+                />
+              )}
             </>
           )
         ) : (

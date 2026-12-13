@@ -16,14 +16,17 @@ import {
   TabPanel,
   TabPanels,
   Tabs,
+  Text,
   useColorModeValue,
 } from "@chakra-ui/react";
 import { useAsync } from "react-async-hook";
 import QRCode from "react-qr-code";
+import { duration } from "./PowerHour";
 import { Member } from "../models";
 import { getSongbookStats } from "../services/songs";
 
 interface StatsModalProps {
+  finalTotals?: { runtimeMs: number; pausedMs: number };
   isOpen: boolean;
   onClose: () => void;
   sessionKey: string;
@@ -33,6 +36,7 @@ interface StatsModalProps {
 }
 
 const StatsModal = ({
+  finalTotals,
   isOpen,
   onClose,
   sessionKey,
@@ -64,8 +68,13 @@ const StatsModal = ({
           <ModalCloseButton />
           <ModalBody>
             <Heading textAlign="center" margin="1rem">
-              {songbookTitle}
+              {finalTotals ? "Power hour complete! • " : ""}{songbookTitle}
             </Heading>
+            {finalTotals && (
+              <Text textAlign="center" fontWeight="semibold">
+                Runtime {duration(finalTotals.runtimeMs)} • Total paused {duration(finalTotals.pausedMs)}
+              </Text>
+            )}
             <Flex direction="column" alignItems="center">
               <Flex direction="row" alignItems="center">
                 <Heading
@@ -97,7 +106,7 @@ const StatsModal = ({
                 </Heading>
               </Flex>
             </Flex>
-            <Tabs variant="soft-rounded" colorScheme="blue" mt="20px">
+            <Tabs defaultIndex={finalTotals ? 1 : 0} variant="soft-rounded" colorScheme="blue" mt="20px">
               <TabList justifyContent="center">
                 <Tab>Songbook Members</Tab>
                 <Tab>Requests Leaderboard</Tab>
