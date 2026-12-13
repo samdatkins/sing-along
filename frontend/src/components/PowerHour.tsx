@@ -50,13 +50,12 @@ export function SessionTime({ clock }: { clock: Clock | null }) {
         </Text>
       )}
       {totals && (totals.pausedMs > 0 || clock?.pausedAt != null) && (
-        <Text fontSize="sm" fontWeight="semibold">
+        <Text
+          fontSize="sm"
+          fontWeight="semibold"
+          color={clock?.pausedAt != null ? warning : undefined}
+        >
           Total paused {duration(totals.pausedMs)}
-        </Text>
-      )}
-      {clock && clock.pausedAt !== null && (
-        <Text color={warning} fontWeight="bold">
-          This pause {duration(now - clock.pausedAt)}
         </Text>
       )}
     </Box>
