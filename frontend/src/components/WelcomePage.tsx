@@ -1,4 +1,3 @@
-import { EditIcon } from "@chakra-ui/icons";
 import {
   Button,
   Card,
@@ -7,6 +6,7 @@ import {
   Divider,
   Heading,
   HStack,
+  Icon,
   IconButton,
   Input,
   Stack,
@@ -17,7 +17,13 @@ import {
 import { AxiosResponse } from "axios";
 import { useState } from "react";
 import { useAsync, UseAsyncReturn } from "react-async-hook";
-import { MdDarkMode, MdLightMode, MdArrowBack, MdAdd } from "react-icons/md";
+import {
+  MdDarkMode,
+  MdLightMode,
+  MdArrowBack,
+  MdAdd,
+  MdEdit,
+} from "react-icons/md";
 import { Link, useNavigate } from "react-router-dom";
 import { User } from "../models";
 import AvatarProfileLink from "./AvatarProfileLink";
@@ -102,8 +108,7 @@ export default function WelcomePage({
                     aria-haspopup="dialog"
                     onClick={profile.onOpen}
                     color={colorMode === "light" ? "blue.600" : "blue.200"}
-                    position="relative"
-                    maxW="calc(100% - 1.6em)"
+                    maxW="calc(100% - 0.4em)"
                     overflowWrap="anywhere"
                     textAlign="left"
                     rounded="sm"
@@ -111,14 +116,12 @@ export default function WelcomePage({
                     _focusVisible={{ boxShadow: "outline" }}
                   >
                     {greetingName}
-                    <EditIcon
+                    <Icon
+                      as={MdEdit}
                       aria-hidden
-                      position="absolute"
-                      left="100%"
-                      bottom="0"
-                      boxSize="1.25em"
-                      p="0.3em"
-                      ml="0.35em"
+                      boxSize="0.55em"
+                      ml="2px"
+                      verticalAlign="0.25em"
                       opacity={0.8}
                     />
                   </chakra.button>
