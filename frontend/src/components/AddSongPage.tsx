@@ -1,3 +1,4 @@
+import { MyStats } from "./PowerHour";
 import { ArrowBackIcon } from "@chakra-ui/icons";
 import {
   Alert,
@@ -98,6 +99,9 @@ const AddSongPage = () => {
             }
           }}
         />
+      )}
+      {asyncSongbook.result && !asyncSongbook.result.data.is_noodle_mode && (
+        <MyStats book={asyncSongbook.result.data} />
       )}
       <Flex direction="column" m="1rem">
         <SlideFade in={!!alertText} style={{ zIndex: 10 }} offsetY="20px">

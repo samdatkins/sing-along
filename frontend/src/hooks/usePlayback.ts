@@ -10,20 +10,40 @@ export type Clock = {
   phase: Phase;
   deadline: number | null;
   remaining: number;
+  startedAt: number;
+  pausedAt: number | null;
 };
 
-function startPhase(phase: Phase, paused = false): Clock {
+function startPhase(phase: Phase, previous?: Clock, now = Date.now()): Clock {
   const remaining = AppStateToTimerMap[phase] * 1000;
-  return { phase, remaining, deadline: paused ? null : Date.now() + remaining };
+  const pausedAt = previous?.pausedAt ?? null;
+  return {
+    phase,
+    remaining,
+    deadline: pausedAt === null ? now + remaining : null,
+    startedAt: previous?.startedAt ?? now,
+    pausedAt,
+  };
+}
+
+function resume(clock: Clock, now: number): Clock {
+  return {
+    ...clock,
+    deadline: now + clock.remaining,
+    startedAt: clock.startedAt + (now - (clock.pausedAt ?? now)),
+    pausedAt: null,
+  };
 }
 
 function togglePause(clock: Clock): Clock {
+  const now = Date.now();
   return clock.deadline === null
-    ? { ...clock, deadline: Date.now() + clock.remaining }
+    ? resume(clock, now)
     : {
         ...clock,
         deadline: null,
-        remaining: Math.max(0, clock.deadline - Date.now()),
+        pausedAt: now,
+        remaining: Math.max(0, clock.deadline - now),
       };
 }
 
@@ -40,7 +60,8 @@ function schedulePhase(
     } else {
       change(
         startPhase(
-          clock.phase === Phase.ShowSong ? Phase.ActionPrompt : Phase.ShowSong
+          clock.phase === Phase.ShowSong ? Phase.ActionPrompt : Phase.ShowSong,
+          clock
         )
       );
     }
@@ -54,6 +75,7 @@ export function usePlayback(
   reload: () => Promise<{ data: Songbook }>
 ) {
   const [clock, setClock] = useState<Clock | null>(null);
+  const [finished, setFinished] = useState(false);
   const submitted = useRef<number>();
   const session = book?.session_key;
   const entry = book?.current_song_entry?.id;
@@ -64,13 +86,11 @@ export function usePlayback(
 
   useLayoutEffect(() => {
     submitted.current = undefined;
+    setFinished(false);
     // Only a confirmed automatic advance gets the 8-second preparation phase.
     setClock((old) => {
       if (!old || !enabled) return null;
-      return startPhase(
-        automatic ? Phase.PrepForSong : Phase.ShowSong,
-        old.deadline === null
-      );
+      return startPhase(automatic ? Phase.PrepForSong : Phase.ShowSong, old);
     });
   }, [session, entry, version, automatic, enabled]);
 
@@ -96,7 +116,10 @@ export function usePlayback(
       try {
         const result = await nextSongbookSong(session, entry, version);
         // A WebSocket update may already have installed the next clock.
-        if (result === "end") stop();
+        if (result === "end" && submitted.current === version) {
+          stop();
+          setFinished(true);
+        }
         const { data } = await reload();
         // If neither the socket nor reload supplied a new version, stop safely.
         if (data.playback_version === version) stop();
@@ -119,8 +142,15 @@ export function usePlayback(
   return {
     clock,
     phase,
-    start: () => setClock(startPhase(Phase.ShowSong)),
-    refresh: () => setClock((old) => old && startPhase(Phase.ShowSong)),
+    finished,
+    start: () => {
+      setFinished(false);
+      setClock(startPhase(Phase.ShowSong));
+    },
+    refresh: () =>
+      setClock(
+        (old) => old && startPhase(Phase.ShowSong, resume(old, Date.now()))
+      ),
     playPauseToggle: () => setClock((old) => old && togglePause(old)),
   };
 }

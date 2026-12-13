@@ -40,6 +40,8 @@ export type Recommendation = {
 };
 
 export type SongCatalogEntry = {
+  is_mine: boolean;
+  requested_by_id: number | null;
   id: number;
   position: number;
   artist: string;
@@ -51,7 +53,7 @@ export type Songbook = {
   last_advance_automatic: boolean;
   id: number; // we should remove this from the API and only use session_key eventually
   session_key: string;
-  max_active_songs: number;
+  max_active_songs: number | null;
   title: string;
   is_noodle_mode: boolean;
   total_songs: number;

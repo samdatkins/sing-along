@@ -24,6 +24,7 @@ import { Member } from "../models";
 import { getSongbookStats } from "../services/songs";
 
 interface StatsModalProps {
+  finished: boolean;
   isOpen: boolean;
   onClose: () => void;
   sessionKey: string;
@@ -33,6 +34,7 @@ interface StatsModalProps {
 }
 
 const StatsModal = ({
+  finished,
   isOpen,
   onClose,
   sessionKey,
@@ -64,7 +66,7 @@ const StatsModal = ({
           <ModalCloseButton />
           <ModalBody>
             <Heading textAlign="center" margin="1rem">
-              {songbookTitle}
+              {finished ? "Power hour complete! • " : ""}{songbookTitle}
             </Heading>
             <Flex direction="column" alignItems="center">
               <Flex direction="row" alignItems="center">
@@ -97,7 +99,7 @@ const StatsModal = ({
                 </Heading>
               </Flex>
             </Flex>
-            <Tabs variant="soft-rounded" colorScheme="blue" mt="20px">
+            <Tabs defaultIndex={finished ? 1 : 0} variant="soft-rounded" colorScheme="blue" mt="20px">
               <TabList justifyContent="center">
                 <Tab>Songbook Members</Tab>
                 <Tab>Requests Leaderboard</Tab>

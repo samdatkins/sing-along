@@ -246,6 +246,19 @@ class TestSongbookView(APITestCase):
             self.nonempty_songbook.get_current_song_position(),
         )
 
+    def test_passenger_catalog_only_identifies_own_requests(self):
+        book = self.participant_songbook
+        SongEntryFactory.create(songbook=book, requested_by=self.user, position=1)
+        SongEntryFactory.create(songbook=book, requested_by=self.user2, position=2)
+        self.client.force_authenticate(user=self.user)
+        response = self.client.get(
+            reverse("songbook-detail", kwargs={"session_key": book.session_key})
+        )
+        mine, other = response.data["song_catalog"]
+        self.assertTrue(mine["is_mine"])
+        self.assertFalse(other["is_mine"])
+        self.assertIsNone(other["requested_by_id"])
+
     def test_detail_song_catalog_order_and_content(self):
         # Arrange
         session_key = self.nonempty_songbook.session_key
@@ -263,6 +276,8 @@ class TestSongbookView(APITestCase):
         catalog = response.data["song_catalog"]
         self.assertEqual(len(catalog), 3)
         self.assertEqual(catalog[0]["id"], self.first_song_entry.id)
+        self.assertEqual(catalog[0]["requested_by_id"], self.user.id)
+        self.assertTrue(catalog[0]["is_mine"])
         self.assertEqual(catalog[0]["artist"], self.first_song_entry.song.artist)
         self.assertEqual(catalog[0]["title"], self.first_song_entry.song.title)
         self.assertEqual(catalog[1]["id"], self.second_song_entry.id)

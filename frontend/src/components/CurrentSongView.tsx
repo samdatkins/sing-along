@@ -1,3 +1,4 @@
+import { MyStats } from "./PowerHour";
 import { Flex, useMediaQuery } from "@chakra-ui/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { UseAsyncReturn, useAsync } from "react-async-hook";
@@ -234,6 +235,9 @@ function CurrentSongView({ asyncUser }: CurrentSongViewProps) {
             effectivePosition={effectivePosition}
             onBoundaryBump={handleBoundaryBump}
           />
+          {songbook && !songbook.is_noodle_mode && (isMobileDevice || !songbook.is_songbook_owner) && (
+            <MyStats book={songbook} />
+          )}
           {asyncSongbook?.result?.data.total_songs !== 0 && (
             <TabContainer
               asyncSongbook={asyncSongbook}

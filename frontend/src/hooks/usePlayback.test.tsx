@@ -83,10 +83,14 @@ it("cancels an imminent advance during preview and grants a full song on manual 
 });
 
 it("preserves pause time, ignores unrelated updates and resets without navigation", () => {
+  const start = playback.clock!.startedAt;
   tick(55000);
   act(() => playback.playPauseToggle());
+  expect(playback.clock!.pausedAt).toBe(start + 55000);
   tick(90000);
   act(() => playback.playPauseToggle());
+  expect(playback.clock!.startedAt).toBe(start + 90000);
+  expect(playback.clock!.pausedAt).toBeNull();
   tick(4000);
   act(() => root.update(<Host book={snapshot(0)} />));
   tick(1000);
@@ -105,7 +109,10 @@ it("stops at the end instead of repeatedly advancing", async () => {
     await vi.advanceTimersByTimeAsync(7000);
   });
   expect(playback.clock).toBeNull();
+  expect(playback.finished).toBe(true);
   tick(150000);
+  act(() => playback.start());
+  expect(playback.finished).toBe(false);
   expect(nextSongbookSong).toHaveBeenCalledOnce();
 });
 

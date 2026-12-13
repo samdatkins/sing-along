@@ -117,12 +117,19 @@ class SongbookSerializer(serializers.ModelSerializer):
         return song_entry.likes.filter(pk=user.pk).exists()
 
     def get_song_catalog(self, obj):
+        request = self.context.get("request")
+        viewer_id = request.user.pk if request else None
+        owner = request and self._get_is_user_songbook_owner(
+            obj.membership_set.all(), request
+        )
         return [
             {
                 "id": entry.id,
                 "position": entry.position,
                 "artist": entry.song.artist,
                 "title": entry.song.title,
+                "is_mine": viewer_id is not None and entry.requested_by_id == viewer_id,
+                "requested_by_id": entry.requested_by_id if owner else None,
             }
             for entry in obj.song_entries.all()
         ]
